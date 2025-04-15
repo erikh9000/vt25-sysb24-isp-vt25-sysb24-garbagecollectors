@@ -62,7 +62,5 @@ public class Payment {
 	}
 	public void setFinanceAgreement(FinanceAgreement financeAgreement) {
 		this.financeAgreement = financeAgreement;
-	}
-	
-	
+	}	
 }
