@@ -1,0 +1,12 @@
+package org.ics.eao;
+
+import jakarta.ejb.Local;
+import org.ics.ejb.Customer;
+
+@Local
+public interface CustomerEAOLocal {
+	public Customer findByNumber(String customerNumber);
+	public Customer createCustomer(Customer customer);
+	public Customer updateCustomer(Customer customer);
+	public void deleteCustomer(String customerNumber);
+}
