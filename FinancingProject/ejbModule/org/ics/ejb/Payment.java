@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
@@ -17,6 +18,10 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name="Payment")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
+@NamedQuery(
+	    name = "Payment.findPaymentsForCustomer",
+	    query = "SELECT p FROM Payment p WHERE p.financeAgreement.customer.custNo = :custNo"
+	)
 public class Payment {
 	//Variables from the database:
 	private int id;
