@@ -39,11 +39,5 @@ public class PaymentEAOImpl implements PaymentEAOImplLocal {
 			em.remove(payment);
 		}  
 	}
-	
-	public List<Payment> findAllPayments(String custNo) {
-	    return em.createNamedQuery("Payment.findPaymentsForCustomer", Payment.class)
-	             .setParameter("custNo", custNo)
-	             .getResultList();
-	}
 
 }
