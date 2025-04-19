@@ -1,7 +1,5 @@
 package org.ics.eao;
 
-import java.util.List;
-
 import org.ics.ejb.Payment;
 
 import jakarta.ejb.Local;
@@ -12,6 +10,5 @@ public interface PaymentEAOImplLocal {
 	 public Payment findPaymentById(Long paymentId);
 	 public void updatePayment(Payment payment);
 	 public void deletePayment(Long paymentId);
-	 public List<Payment> findAllPayments(String custNo);
 
 }
