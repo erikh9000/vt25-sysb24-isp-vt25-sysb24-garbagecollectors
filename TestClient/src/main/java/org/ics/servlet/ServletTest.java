@@ -60,14 +60,6 @@ public class ServletTest extends HttpServlet {
 		out.println("Customer ID: " + customer.getId() + "<br>");
 		out.println("Customer salary: " + customer.getSalary() + "<br>");
 		
-		//update the customer salary
-		customer.setSalary(new BigDecimal("600000"));
-		facade.updateCustomer(customer);
-		out.println("Customer salary updated: " + customer.getSalary() + "<br>");
-		
-		
-		
-		
 		out.println("</body></html>");
 	}
 
