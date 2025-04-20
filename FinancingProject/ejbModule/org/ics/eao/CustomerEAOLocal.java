@@ -8,5 +8,5 @@ public interface CustomerEAOLocal {
 	public Customer findByNumber(int id);
 	public Customer createCustomer(Customer customer);
 	public Customer updateCustomer(Customer customer);
-	public void deleteCustomer(String customerNumber);
+	public void deleteCustomer(int id);
 }

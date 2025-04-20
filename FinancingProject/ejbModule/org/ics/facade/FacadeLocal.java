@@ -15,16 +15,16 @@ public interface FacadeLocal {
 
 	public void updateCustomer(Customer customer);
 
-	public void deleteCustomer(String customerNumber);
+	public void deleteCustomer(int id);
 
 	// Payment
 	public void createPayment(Payment payment);
 
-	public Payment getPaymentById(Long paymentId);
+	public Payment getPaymentById(int paymentId);
 
 	public void updatePayment(Payment payment);
 
-	public void deletePayment(Long paymentId);
+	public void deletePayment(int paymentId);
 
 	// Finance Agreement
 	public void createFinanceAgreement(FinanceAgreement financeAgreement);

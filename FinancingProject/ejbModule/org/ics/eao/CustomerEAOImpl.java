@@ -33,8 +33,8 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
 		return customer;
 	}
 	
-	public void deleteCustomer(String customerNumber) {
-		Customer customer = em.find(Customer.class, customerNumber);
+	public void deleteCustomer(int id) {
+		Customer customer = em.find(Customer.class, id);
 		if (customer != null) {
 			em.remove(customer);
 		}

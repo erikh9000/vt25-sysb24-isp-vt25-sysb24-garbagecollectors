@@ -33,7 +33,7 @@ public class Facade implements FacadeLocal {
 		return customerEAO.findByNumber(id);
 	}
 
-	public Payment getPaymentById(Long paymentId) {
+	public Payment getPaymentById(int paymentId) {
 		return paymentEAO.findPaymentById(paymentId);
 	}
 
@@ -65,11 +65,11 @@ public class Facade implements FacadeLocal {
 		financeAgreementEAO.updateFinanceAgreement(financeAgreement);
 	}
 
-	public void deleteCustomer(String customerNumber) {
-		customerEAO.deleteCustomer(customerNumber);
+	public void deleteCustomer(int id) {
+		customerEAO.deleteCustomer(id);
 	}
 
-	public void deletePayment(Long paymentId) {
+	public void deletePayment(int paymentId) {
 		paymentEAO.deletePayment(paymentId);
 	}
 

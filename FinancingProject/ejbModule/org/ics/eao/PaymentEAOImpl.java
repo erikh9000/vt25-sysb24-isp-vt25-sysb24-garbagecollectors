@@ -25,7 +25,7 @@ public class PaymentEAOImpl implements PaymentEAOImplLocal {
 		em.persist(payment);
 	}
     
-    public Payment findPaymentById(Long paymentId) {
+    public Payment findPaymentById(int paymentId) {
 		return em.find(Payment.class, paymentId);
 	}
 	
@@ -33,7 +33,7 @@ public class PaymentEAOImpl implements PaymentEAOImplLocal {
 		em.merge(payment);
 	}
 	
-	public void deletePayment(Long paymentId) {
+	public void deletePayment(int paymentId) {
 		Payment payment = em.find(Payment.class, paymentId);
 		if (payment != null) {
 			em.remove(payment);
