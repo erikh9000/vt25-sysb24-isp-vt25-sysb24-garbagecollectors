@@ -18,10 +18,6 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name="Payment")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
-@NamedQuery(
-	    name = "Payment.findPaymentsForCustomer",
-	    query = "SELECT p FROM Payment p WHERE p.financeAgreement.customer.custNo = :custNo"
-	)
 public class Payment {
 	//Variables from the database:
 	private int id;
@@ -41,7 +37,7 @@ public class Payment {
 		this.id = id;
 	}
 
-	@Column(name="PaymentDate", nullable=false)
+	@Column(name="PayDate", nullable=false)
 	@NotNull
 	public LocalDate getDate() {
 		return date;
@@ -50,7 +46,7 @@ public class Payment {
 		this.date = date;
 	}
 
-	@Column(name="Amount", precision=10, scale=2, nullable=false)
+	@Column(name="PayAmount", precision=10, scale=2, nullable=false)
 	@NotNull
 	public BigDecimal getAmount() {
 		return amount;

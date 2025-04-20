@@ -11,7 +11,7 @@ public interface FacadeLocal {
 	// Customer
 	public void createCustomer(Customer customer);
 
-	public Customer getCustomerById(String customerNumber);
+	public Customer getCustomerById(int id);
 
 	public void updateCustomer(Customer customer);
 

@@ -5,7 +5,7 @@ import org.ics.ejb.Customer;
 
 @Local
 public interface CustomerEAOLocal {
-	public Customer findByNumber(String customerNumber);
+	public Customer findByNumber(int id);
 	public Customer createCustomer(Customer customer);
 	public Customer updateCustomer(Customer customer);
 	public void deleteCustomer(String customerNumber);
