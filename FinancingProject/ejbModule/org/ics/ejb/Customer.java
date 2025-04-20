@@ -17,6 +17,7 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @Table(name="Customer")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
+
 public class Customer {
 	//Variables from the database:
 	private int id;
@@ -48,7 +49,7 @@ public class Customer {
 		this.number = number;
 	}
 	
-	@Column(name="Age", nullable=false)
+	@Column(name="CustAge", nullable=false)
 	@NotNull
 	public int getAge() {
 		return age;
@@ -57,7 +58,7 @@ public class Customer {
 		this.age = age;
 	}
 	
-	@Column(name="Name", length=100, nullable=false)
+	@Column(name="CustName", length=100, nullable=false)
 	@NotNull
 	public String getName() {
 		return name;
@@ -66,7 +67,7 @@ public class Customer {
 		this.name = name;
 	}
 	
-	@Column(name="PhoneNumber", length=100)
+	@Column(name="CustPhoneNo", length=100)
 	public String getPhoneNumber() {
 		return phoneNumber;
 	}
@@ -74,7 +75,7 @@ public class Customer {
 		this.phoneNumber = phoneNumber;
 	}
 	
-	@Column(name="Salary", precision=8, scale=1)
+	@Column(name="CustSalary", precision=8, scale=1)
 	public BigDecimal getSalary() {
 		return salary;
 	}

@@ -18,8 +18,8 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
         // TODO Auto-generated constructor stub
     }
     
-    public Customer findByNumber(String customerNumber) {
-    	Customer customer = em.find(Customer.class, customerNumber);
+    public Customer findByNumber(int id) {
+    	Customer customer = em.find(Customer.class, id);
     	return customer;
     }
     

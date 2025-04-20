@@ -29,8 +29,8 @@ public class Facade implements FacadeLocal {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Customer getCustomerById(String customerNumber) {
-		return customerEAO.findByNumber(customerNumber);
+	public Customer getCustomerById(int id) {
+		return customerEAO.findByNumber(id);
 	}
 
 	public Payment getPaymentById(Long paymentId) {
