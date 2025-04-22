@@ -8,6 +8,7 @@ import org.ics.ejb.FinanceAgreement;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.NoResultException;
 
 /**
  * Session Bean implementation class FinanceAgreementEAOImpl
@@ -41,7 +42,8 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 						.setParameter("number", number)
 						.getSingleResult();
 		return financeAgreement;
-	} catch (jakarta.persistence.NoResultException e) {
+    	}
+        catch (NoResultException e) {
             return null; // No matching FinanceAgreement found
         }
     }
