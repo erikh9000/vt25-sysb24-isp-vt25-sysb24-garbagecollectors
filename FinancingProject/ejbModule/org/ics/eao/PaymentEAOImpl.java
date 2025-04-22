@@ -1,19 +1,20 @@
 package org.ics.eao;
 
 
-import java.util.List;
-
+import java.time.LocalDate;
+import java.util.ArrayList;
+import org.ics.ejb.FinanceAgreement;
 import org.ics.ejb.Payment;
-
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.NoResultException;
 
 /**
  * Session Bean implementation class PaymentEAOImpl
  */
 @Stateless
-public class PaymentEAOImpl implements PaymentEAOImplLocal {
+public class PaymentEAOImpl implements PaymentEAOLocal {
 	@PersistenceContext(unitName="IspEJBSql")
 	private EntityManager em;
    
@@ -21,23 +22,53 @@ public class PaymentEAOImpl implements PaymentEAOImplLocal {
         // TODO Auto-generated constructor stub
     }
     
-    public void createPayment(Payment payment) {
+    public Payment createPayment(Payment payment) {
 		em.persist(payment);
+		return payment;
 	}
     
-    public Payment findPaymentById(int paymentId) {
-		return em.find(Payment.class, paymentId);
+    public Payment findById(int id) {
+		Payment payment = em.find(Payment.class, id);
+		return payment;
 	}
+    
+    public Payment findByAgreementAndDate(FinanceAgreement financeAgreement, LocalDate date) {
+        try {
+            Payment payment = em.createNamedQuery("Payment.findByAgreementAndDate", Payment.class)
+                    .setParameter("financeAgreement", financeAgreement)
+                    .setParameter("date", date)
+                    .getSingleResult();
+            return payment;
+        }
+        catch (NoResultException e) {
+            return null; // No matching Payment found
+        }
+    }
+    
+    public ArrayList<Payment> findAllByAgreement(FinanceAgreement financeAgreement) {
+    	ArrayList<Payment> payments = new ArrayList<Payment>(
+    			em.createNamedQuery("Payment.findAllByAgreement", Payment.class)
+    			.setParameter("financeAgreement", financeAgreement)
+    			.getResultList());
+    	return payments;
+    }
 	
-	public void updatePayment(Payment payment) {
+	public Payment updatePayment(Payment payment) {
 		em.merge(payment);
+		return payment;
 	}
 	
-	public void deletePayment(int paymentId) {
-		Payment payment = em.find(Payment.class, paymentId);
+	public void deletePayment(int id) {
+		Payment payment = findById(id);
 		if (payment != null) {
 			em.remove(payment);
 		}  
 	}
-
+	
+	public void deletePayment(FinanceAgreement financeAgreement, LocalDate date) {
+		Payment payment = findByAgreementAndDate(financeAgreement, date);
+		if (payment != null) {
+			em.remove(payment);
+		}
+	}
 }

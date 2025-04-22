@@ -12,12 +12,20 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@NamedQueries({
+	@NamedQuery(name="FinanceAgreement.findByNumber",
+				query="SELECT f FROM FinanceAgreement f WHERE f.number = :number"),
+	@NamedQuery(name="FinanceAgreement.findAllByCustomer",
+				query="SELECT f FROM FinanceAgreement f WHERE f.customer = :customer")
+})
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
 public class FinanceAgreement {

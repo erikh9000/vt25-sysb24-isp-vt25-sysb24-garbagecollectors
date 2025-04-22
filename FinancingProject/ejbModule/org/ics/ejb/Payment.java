@@ -10,13 +10,21 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-@Table(name="Payment")
+@NamedQueries({
+	@NamedQuery(name="Payment.findByAgreementAndDate",
+				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement AND p.date = :date"),
+	@NamedQuery(name="Payment.findAllByAgreement",
+				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement")
+})
+@Table(name="Payment", uniqueConstraints = {@UniqueConstraint(columnNames = {"PayDate", "FinanceAgreementID"})})
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
 public class Payment {
 	//Variables from the database:
