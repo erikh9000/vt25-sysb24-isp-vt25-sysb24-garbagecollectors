@@ -8,6 +8,7 @@ import org.ics.ejb.Payment;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.NoResultException;
 
 /**
  * Session Bean implementation class PaymentEAOImpl
@@ -38,7 +39,8 @@ public class PaymentEAOImpl implements PaymentEAOLocal {
                     .setParameter("date", date)
                     .getSingleResult();
             return payment;
-        } catch (jakarta.persistence.NoResultException e) {
+        }
+        catch (NoResultException e) {
             return null; // No matching Payment found
         }
     }

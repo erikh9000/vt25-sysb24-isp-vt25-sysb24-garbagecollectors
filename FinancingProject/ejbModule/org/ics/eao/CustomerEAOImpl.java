@@ -5,6 +5,7 @@ import org.ics.ejb.Customer;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.NoResultException;
 
 /**
  * Session Bean implementation class CustomerEAOImpl
@@ -29,7 +30,8 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
                     .setParameter("number", number)
                     .getSingleResult();
             return customer;
-        } catch (jakarta.persistence.NoResultException e) {
+        }
+        catch (NoResultException e) {
             return null;
         }
     }
