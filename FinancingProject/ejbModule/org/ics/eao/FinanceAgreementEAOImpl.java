@@ -36,10 +36,14 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 	}
     
     public FinanceAgreement findByNumber(String number) {
-    	FinanceAgreement financeAgreement = em.createNamedQuery("FinanceAgreement.findByNumber", FinanceAgreement.class)
+        try {
+        	FinanceAgreement financeAgreement = em.createNamedQuery("FinanceAgreement.findByNumber", FinanceAgreement.class)
 						.setParameter("number", number)
 						.getSingleResult();
 		return financeAgreement;
+	} catch (jakarta.persistence.NoResultException e) {
+            return null; // No matching FinanceAgreement found
+        }
     }
     
     public ArrayList<FinanceAgreement> findAllByCustomer(Customer customer) {
