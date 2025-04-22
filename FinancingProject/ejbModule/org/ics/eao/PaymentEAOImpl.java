@@ -32,11 +32,15 @@ public class PaymentEAOImpl implements PaymentEAOLocal {
 	}
     
     public Payment findByAgreementAndDate(FinanceAgreement financeAgreement, LocalDate date) {
-		Payment payment = em.createNamedQuery("Payment.findByAgreementAndDate", Payment.class)
-				.setParameter("financeAgreement", financeAgreement)
-				.setParameter("date", date)
-				.getSingleResult();
-		return payment;
+        try {
+            Payment payment = em.createNamedQuery("Payment.findByAgreementAndDate", Payment.class)
+                    .setParameter("financeAgreement", financeAgreement)
+                    .setParameter("date", date)
+                    .getSingleResult();
+            return payment;
+        } catch (jakarta.persistence.NoResultException e) {
+            return null; // No matching Payment found
+        }
     }
     
     public ArrayList<Payment> findAllByAgreement(FinanceAgreement financeAgreement) {
