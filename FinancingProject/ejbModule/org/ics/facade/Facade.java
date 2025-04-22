@@ -1,5 +1,8 @@
 package org.ics.facade;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
+
 import org.ics.eao.CustomerEAOLocal;
 import org.ics.eao.FinanceAgreementEAOImplLocal;
 import org.ics.eao.PaymentEAOImplLocal;
@@ -29,16 +32,36 @@ public class Facade implements FacadeLocal {
 		// TODO Auto-generated constructor stub
 	}
 
-	public Customer getCustomerById(int id) {
-		return customerEAO.findByNumber(id);
+	public Customer getCustomerById(int customerId) {
+		return customerEAO.findById(customerId);
+	}
+	
+	public Customer getCustomerByNumber(String customerNumber) {
+		return customerEAO.findByNumber(customerNumber);
 	}
 
 	public Payment getPaymentById(int paymentId) {
-		return paymentEAO.findPaymentById(paymentId);
+		return paymentEAO.findById(paymentId);
+	}
+	
+	public Payment getPaymentByFinanceAgreementAndDate(FinanceAgreement financeAgreement, LocalDate date) {
+		return paymentEAO.findByAgreementAndDate(financeAgreement, date);
+	}
+	
+	public ArrayList<Payment> getPaymentsByFinanceAgreement(FinanceAgreement financeAgreement) {
+		return paymentEAO.findAllByAgreement(financeAgreement);
 	}
 
-	public FinanceAgreement getFinanceAgreementById(int id) {
-		return financeAgreementEAO.findFinanceAgreementById(id);
+	public FinanceAgreement getFinanceAgreementById(int financeAgreementId) {
+		return financeAgreementEAO.findById(financeAgreementId);
+	}
+	
+	public FinanceAgreement getFinanceAgreementByNumber(String financeAgreementNumber) {
+		return financeAgreementEAO.findByNumber(financeAgreementNumber);
+	}
+	
+	public ArrayList<FinanceAgreement> getFinanceAgreementsByCustomer(Customer customer) {
+		return financeAgreementEAO.findAllByCustomer(customer);
 	}
 
 	public void createCustomer(Customer customer) {
@@ -65,17 +88,27 @@ public class Facade implements FacadeLocal {
 		financeAgreementEAO.updateFinanceAgreement(financeAgreement);
 	}
 
-	public void deleteCustomer(int id) {
-		customerEAO.deleteCustomer(id);
+	public void deleteCustomerById(int customerId) {
+		customerEAO.deleteCustomer(customerId);
+	}
+	
+	public void deleteCustomerByNumber(String customerNumber) {
+		customerEAO.deleteCustomer(customerNumber);
 	}
 
-	public void deletePayment(int paymentId) {
+	public void deletePaymentById(int paymentId) {
 		paymentEAO.deletePayment(paymentId);
 	}
-
-	public void deleteFinanceAgreement(int id) {
-		financeAgreementEAO.deleteFinanceAgreement(id);
+	
+	public void deletePaymentByFinanceAgreementAndDate(FinanceAgreement financeAgreement, LocalDate date) {
+		paymentEAO.deletePayment(financeAgreement, date);
 	}
 
-
+	public void deleteFinanceAgreementById(int financeAgreementId) {
+		financeAgreementEAO.deleteFinanceAgreement(financeAgreementId);
+	}
+	
+	public void deleteFinanceAgreementByNumber(String financeAgreementNumber) {
+		financeAgreementEAO.deleteFinanceAgreement(financeAgreementNumber);
+	}
 }

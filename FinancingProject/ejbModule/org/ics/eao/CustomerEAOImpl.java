@@ -18,10 +18,17 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
         // TODO Auto-generated constructor stub
     }
     
-    public Customer findByNumber(int id) {
+    public Customer findById(int id) {
     	Customer customer = em.find(Customer.class, id);
     	return customer;
     }
+    
+    public Customer findByNumber(String number) {
+		Customer customer = em.createNamedQuery("Customer.findByNumber", Customer.class)
+				.setParameter("number", number)
+				.getSingleResult();
+		return customer;
+	}
     
     public Customer createCustomer(Customer customer) {
 		em.persist(customer);
@@ -34,7 +41,14 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
 	}
 	
 	public void deleteCustomer(int id) {
-		Customer customer = em.find(Customer.class, id);
+		Customer customer = findById(id);
+		if (customer != null) {
+			em.remove(customer);
+		}
+	}
+	
+	public void deleteCustomer(String number) {
+		Customer customer = findByNumber(number);
 		if (customer != null) {
 			em.remove(customer);
 		}

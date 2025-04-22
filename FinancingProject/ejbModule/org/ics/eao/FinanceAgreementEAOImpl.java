@@ -1,5 +1,8 @@
 package org.ics.eao;
 
+import java.util.ArrayList;
+
+import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
 
 import jakarta.ejb.Stateless;
@@ -27,20 +30,42 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOImplLocal {
 		
 	}
     
-    public FinanceAgreement findFinanceAgreementById(int id) {
+    public FinanceAgreement findById(int id) {
 		FinanceAgreement fa = em.find(FinanceAgreement.class, id);
 		return fa;
 	}
+    
+    public FinanceAgreement findByNumber(String number) {
+    	FinanceAgreement financeAgreement = em.createNamedQuery("FinanceAgreement.findByNumber", FinanceAgreement.class)
+						.setParameter("number", number)
+						.getSingleResult();
+		return financeAgreement;
+    }
+    
+    public ArrayList<FinanceAgreement> findAllByCustomer(Customer customer) {
+		ArrayList<FinanceAgreement> financeAgreements = new ArrayList<FinanceAgreement>( 
+				em.createNamedQuery("FinanceAgreement.findAllByCustomer", FinanceAgreement.class)
+				.setParameter("customer", customer)
+				.getResultList());
+		return financeAgreements;
+    }
 	
-	public void updateFinanceAgreement(FinanceAgreement financeAgreement) {
+	public FinanceAgreement updateFinanceAgreement(FinanceAgreement financeAgreement) {
 		em.merge(financeAgreement);
+		return financeAgreement;
 	}
 	
 	public void deleteFinanceAgreement(int id) {
-		FinanceAgreement financeAgreement = em.find(FinanceAgreement.class, id);
+		FinanceAgreement financeAgreement = findById(id);
 		if (financeAgreement != null) {
 			em.remove(financeAgreement);
 		}
 	}
-
+	
+	public void deleteFinanceAgreement(String number) {
+		FinanceAgreement financeAgreement = findByNumber(number);
+		if (financeAgreement != null) {
+			em.remove(financeAgreement);
+		}
+	}
 }
