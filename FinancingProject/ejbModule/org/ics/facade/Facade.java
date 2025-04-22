@@ -4,8 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 import org.ics.eao.CustomerEAOLocal;
-import org.ics.eao.FinanceAgreementEAOImplLocal;
-import org.ics.eao.PaymentEAOImplLocal;
+import org.ics.eao.FinanceAgreementEAOLocal;
+import org.ics.eao.PaymentEAOLocal;
 import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
 import org.ics.ejb.Payment;
@@ -21,9 +21,9 @@ public class Facade implements FacadeLocal {
 	@EJB
 	CustomerEAOLocal customerEAO;
 	@EJB
-	FinanceAgreementEAOImplLocal financeAgreementEAO;
+	FinanceAgreementEAOLocal financeAgreementEAO;
 	@EJB
-	PaymentEAOImplLocal paymentEAO;
+	PaymentEAOLocal paymentEAO;
 
 	/**
 	 * Default constructor.

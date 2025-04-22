@@ -9,7 +9,7 @@ import org.ics.ejb.Payment;
 import jakarta.ejb.Local;
 
 @Local
-public interface PaymentEAOImplLocal {
+public interface PaymentEAOLocal {
 	 public Payment createPayment(Payment payment);
 	 public Payment findById(int id);
 	 public Payment findByAgreementAndDate(FinanceAgreement financeAgreement, LocalDate date);

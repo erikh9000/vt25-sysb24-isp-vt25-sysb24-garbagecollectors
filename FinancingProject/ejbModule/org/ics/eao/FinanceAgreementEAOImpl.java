@@ -13,7 +13,7 @@ import jakarta.persistence.PersistenceContext;
  * Session Bean implementation class FinanceAgreementEAOImpl
  */
 @Stateless
-public class FinanceAgreementEAOImpl implements FinanceAgreementEAOImplLocal {
+public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 	@PersistenceContext(unitName="IspEJBSql")
 	private EntityManager em;
 	

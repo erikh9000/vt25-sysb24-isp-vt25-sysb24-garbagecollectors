@@ -8,7 +8,7 @@ import org.ics.ejb.FinanceAgreement;
 import jakarta.ejb.Local;
 
 @Local
-public interface FinanceAgreementEAOImplLocal {
+public interface FinanceAgreementEAOLocal {
 	
 	public FinanceAgreement createFinanceAgreement(FinanceAgreement financeAgreement);
 	public FinanceAgreement findById(int id);

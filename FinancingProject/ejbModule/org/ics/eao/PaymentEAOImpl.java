@@ -3,11 +3,8 @@ package org.ics.eao;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
-
 import org.ics.ejb.FinanceAgreement;
 import org.ics.ejb.Payment;
-
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -16,7 +13,7 @@ import jakarta.persistence.PersistenceContext;
  * Session Bean implementation class PaymentEAOImpl
  */
 @Stateless
-public class PaymentEAOImpl implements PaymentEAOImplLocal {
+public class PaymentEAOImpl implements PaymentEAOLocal {
 	@PersistenceContext(unitName="IspEJBSql")
 	private EntityManager em;
    
