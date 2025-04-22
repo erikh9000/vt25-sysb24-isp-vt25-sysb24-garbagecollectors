@@ -24,11 +24,15 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
     }
     
     public Customer findByNumber(String number) {
-		Customer customer = em.createNamedQuery("Customer.findByNumber", Customer.class)
-				.setParameter("number", number)
-				.getSingleResult();
-		return customer;
-	}
+        try {
+            Customer customer = em.createNamedQuery("Customer.findByNumber", Customer.class)
+                    .setParameter("number", number)
+                    .getSingleResult();
+            return customer;
+        } catch (jakarta.persistence.NoResultException e) {
+            return null;
+        }
+    }
     
     public Customer createCustomer(Customer customer) {
 		em.persist(customer);
