@@ -10,18 +10,23 @@
 <body>
 <!-- Header navigation bar -->
 <header>
-     <ul>
-         <li><a href="index.jsp">Home</a></li>
-         <li><a href="LoginPage.jsp">Payments</a></li>
-         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
-         <li><a id="selectednav" href="AboutPage.jsp">About</a></li>
-     </ul>
+	<div id="logo">
+	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+	</div>
+	<div id="navbar">
+	     <ul>
+	         <li><a href="index.jsp">Home</a></li>
+	         <li><a href="LoginPage.jsp">Payments</a></li>
+	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+	         <li><a id="selectednav" href="AboutPage.jsp">About</a></li>
+	     </ul>
+    </div>
 </header>
 <div id="main">
 	<div id ="section">
 	    <h1>About us</h1>
 	    <p>Welcome to RapidAutos, your trusted partner for hassle-free car financing in Malmö, Sweden. 
-	    Whether you're buying your first car or upgrading to something new, we are here to make the process fast, simple, and transparent.<br>
+	    Whether you're buying your first car or upgrading to something new, we are here to make the process fast, simple, and transparent.<br><br>
 	    At RapidAutos, we understand that securing the right financing is crucial to making the car buying experience seamless and stress-free.
 	    Our team of experts works closely with you to tailor financing solutions that fit your budget and lifestyle, 
 	    with flexible payment plans and competitive rates.<br><br>

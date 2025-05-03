@@ -10,12 +10,17 @@
 <body>
 <!-- Header navigation bar -->
 <header>
-     <ul>
-         <li><a href="index.jsp">Home</a></li>
-         <li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
-         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
-         <li><a href="AboutPage.jsp">About</a></li>
-     </ul>
+	<div id="logo">
+	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+	</div>
+	<div id="navbar">
+	     <ul>
+	         <li><a href="index.jsp">Home</a></li>
+	         <li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
+	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+	         <li><a href="AboutPage.jsp">About</a></li>
+	     </ul>
+    </div>
 </header>
 <div id="main">
 	<div id="logincontainer">
