@@ -5,28 +5,37 @@ body {
     background-image: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDJ8fGdyYXkxfGVufDB8fHx8MTY5MjA3NTQ1Ng&ixlib=rb-1.2.1&q=80&w=1080');
     background-size: cover;
     background-position: center;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
     color: white;
     padding: 0px;
     margin: 0px;
-}
-#container {
-    width: fit-content;
-    height: 100%;
-    background: rgba(116, 116, 116, 0.8);
-    max-width: calc(100% - 50px);
-    padding: 22px;
-  	margin-left: auto;
-  	margin-right: 100px;;
-  	margin-top: 50px;
-  	border-radius: 8px;
+    min-height: 100vh;
 }
 
-#container form {
+#main {
+	padding-left: 2vw;
+}
+
+#logincontainer {
+    width: 375px;
+    height: fit-content;
+    background: rgba(116, 116, 116, 0.8);
+    max-width: 94vw;
+    padding: 22px;
+  	margin-left: auto;
+  	margin-right: 12%;
+  	margin-top: 6%;
+  	border-radius: 8px;
+  	box-sizing: border-box;
+}
+
+#logincontainer form {
   	display: flex;
     flex-direction: column;
 }
 
-#container h1 {
+#logincontainer h1 {
     text-align: center;
     color: white;
     margin-top: 0;
@@ -34,14 +43,14 @@ body {
     font-size: 2.8em;
 }
 
-#container label {
+#logincontainer label {
 	margin-top: 15px;
     color: white;
     font-size: 1.3em;
 }
 
 #username {
-    width: 100%;
+	width: 100%;
     margin-top: 8px;
     margin-left: -4px;
     margin-right: 4px;
@@ -86,7 +95,8 @@ header li a {
     display: block;
     color: white;
     text-align: center;
-    padding: 14px 16px;
+    padding: 14px 20px;
+    font-size: 1.15em;
     text-decoration: none;
 }
 
@@ -96,4 +106,20 @@ header li a {
 
 header li a:hover {
     background-color: #111;
+}
+
+footer {
+    background-color: rgb(74, 12, 107);
+    color: white;
+    text-align: center;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.footercolumn {
+    padding: 10px;
+    margin: 0px;
+    text-align: center;
+    font-size: 1em;
 }

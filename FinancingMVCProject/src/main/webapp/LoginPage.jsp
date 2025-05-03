@@ -14,17 +14,32 @@
          <li><a href="index.jsp">Home</a></li>
          <li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
          <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
-         <li><a href="FinancingMVCProject/MainServlet?operation=updatecustomer">About</a></li>
+         <li><a href="AboutPage.jsp">About</a></li>
      </ul>
 </header>
-<div id="container">
-    <h1>Sign in</h1>
-    <form action="FinancingMVCProject/MainServlet" method="post">
-        <label for="username">Customer Number</label>
-        <input type="text" id="username" name="username" id="username">
-        <input type="submit" value="Submit" id="submit">
-        <input name="operation" value="searchcustomer" type="hidden">
-    </form>
+<div id="main">
+	<div id="logincontainer">
+	    <h1>Sign in</h1>
+	    <form action="FinancingMVCProject/MainServlet" method="post">
+	        <label for="username">Customer Number</label>
+	        <input type="text" id="username" name="username" id="username">
+	        <input type="submit" value="Submit" id="submit">
+	        <input name="operation" value="searchcustomer" type="hidden">
+	    </form>
+	</div>
 </div>
+<footer>
+	<div class="footercolumn">
+		<br>
+		<p>&copy; 2025 RapidAutos. All rights reserved.</p>
+		<p><i>Fast and reliable financing solutions for your automotive needs.</i></p>
+		
+	</div>
+	<div class="footercolumn">
+		<p>Lundavägen 44B</p>
+		<p>212 19, Malmö</p>
+		<p>Sweden</p>
+	</div>
+</footer>
 </body>
 </html>
