@@ -8,6 +8,9 @@
 <link rel="stylesheet" type="text/css" href="css/login-style.css">
 </head>
 <body>
+
+<% String errorMessage = (String)request.getAttribute("errorMessage"); %>
+
 <!-- Header navigation bar -->
 <header>
 	<div id="logo">
@@ -25,10 +28,19 @@
 <div id="main">
 	<div id="logincontainer">
 	    <h1>Sign in</h1>
-	    <form action="FinancingMVCProject/MainServlet" method="post">
-	        <label for="username">Customer Number</label>
-	        <input type="text" id="username" name="username" id="username">
-	        <input type="submit" value="Submit" id="submit">
+	    <form action="/FinancingMVCProject/MainServlet" method="post">
+				<label for="customernumber" id="customernumberlabel">Customer
+					Number</label>
+				<div class="input-wrapper">
+					<input type="text" id="customernumber" name="customerNumber">
+					<label for="customernumber" id="errormessage"> <%
+						 if (errorMessage != null) {
+						 	out.print(errorMessage);
+						 }
+					 %>
+					</label>
+				</div>
+				<input type="submit" value="Submit" id="submit">
 	        <input name="operation" value="searchcustomer" type="hidden">
 	    </form>
 	</div>

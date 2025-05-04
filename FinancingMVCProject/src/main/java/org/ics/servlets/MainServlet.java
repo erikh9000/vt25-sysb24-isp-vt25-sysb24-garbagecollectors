@@ -63,8 +63,8 @@ public class MainServlet extends HttpServlet {
 					request.setAttribute("customer", customer);
 					url = "/ShowAgreements.jsp";
 				} else {
-					request.setAttribute("errorMessage", "Customer not found");
-					url = "/ErrorPage.jsp";
+					request.setAttribute("errorMessage", "&#x26A0 Customer not found!");
+					url = "/LoginPage.jsp";
 				}
 				break;
 			case "searchfinanceagreement":
