@@ -39,6 +39,7 @@
 </header>
 <div id="main">
 	<div id ="section">
+		<% if (!agreements.isEmpty()) { %>
 	    <h1>Select a finance agreement</h1>
 	    <div id="innersection">
 	        <table>
@@ -62,6 +63,13 @@
 	            <% } %>
 	        </table>
         </div>
+        <% } else { %>
+        <h1 id="noagreementstitle">No finance agreements found</h1>
+        <div id="innersection">
+            <p id="noagreementsparagraph">You have no finance agreements. Please contact a sales representative to set up a financing plan.</p>
+        </div>
+        <button id="backbutton" onclick="window.location.href='LoginPage.jsp'">Back</button>
+        <% } %>
     </div>
 </div>
 <footer>
