@@ -1,0 +1,81 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="org.ics.ejb.Customer" %>
+<%@ page import="org.ics.ejb.FinanceAgreement" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Select Agreement</title>
+<link rel="stylesheet" type="text/css" href="css/agreements-style.css">
+</head>
+<body>
+
+<% Customer customer = (Customer) request.getAttribute("customer");
+	ArrayList<FinanceAgreement> agreements = new ArrayList<FinanceAgreement>();
+   if (customer == null) {
+        response.sendRedirect("LoginPage.jsp");
+        return;
+   } else {
+	   agreements.addAll(customer.getFinanceAgreements());
+   }
+%>
+
+<!-- Header navigation bar -->
+<header>
+	<div id="logo">
+	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+	</div>
+	<div id="navbar">
+	     <ul>
+	         <li><a href="index.jsp">Home</a></li>
+	         <li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
+	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+	         <li><a href="AboutPage.jsp">About</a></li>
+	     </ul>
+    </div>
+</header>
+<div id="main">
+	<div id ="section">
+	    <h1>Select a finance agreement</h1>
+	    <div id="innersection">
+	        <table>
+	            <% 
+	            	for (int i = 0; i < agreements.size(); i++) {
+	            		FinanceAgreement agreement = agreements.get(i);
+	            %>
+	            <tr>
+	            	<td>
+	                <form action="MainServlet" method="post" class="agreementcontainer">
+	                        <input name="operation" value="showagreement" type="hidden">
+	                        <div class="agreementdetails">
+	                            <p class="agreementnumbertitle"><%= agreement.getNumber() %></p>
+	                            <p class="agreementdetail">&#x24;<%= agreement.getTotalPayAmount() %></p>
+	                            <p class="agreementdetail">Pay by: <%= agreement.getLastPayDate().toString() %></p>
+	                        </div>
+	                        <button type="submit" name="agreementNumber" value="<%= agreement.getNumber() %>" class="agreementbutton"></button>
+	                </form>                   
+	                </td>
+	            </tr>
+	            <% } %>
+	        </table>
+        </div>
+    </div>
+</div>
+<footer>
+	<div class="footercolumn">
+		<br>
+		<p>&copy; 2025 RapidAutos. All rights reserved.</p>
+		<p><i>Fast and reliable financing solutions for your automotive needs.</i></p>
+		
+	</div>
+	<div class="footercolumn">
+		<p>Lundavägen 44B</p>
+		<p>212 19, Malmö</p>
+		<p>Sweden</p>
+	</div>
+</footer>
+</body>
+</html>
