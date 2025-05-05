@@ -1,0 +1,103 @@
+@charset "UTF-8";
+
+/* CSS Document */
+body {
+    background-image: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDJ8fGdyYXkxfGVufDB8fHx8MTY5MjA3NTQ1Ng&ixlib=rb-1.2.1&q=80&w=1080');
+    background-size: cover;
+    background-position: center;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    color: white;
+    padding: 0px;
+    margin: 0px;
+    min-height: 100vh;
+}
+
+#section {
+    background: rgba(116, 116, 116, 0.8);
+    width: calc(100% - 160px);
+    min-width: 80%;;
+    padding: 3px 22px 22px 22px;
+  	margin-left: auto;
+  	margin-right: auto;
+  	margin-top: 50px;
+  	margin-bottom: 30px;
+  	border-radius: 8px;
+}
+
+#section h1 {
+    font-size: 2.4em;
+}
+
+#section p {
+    font-size: 1.2em;
+    line-height: 1.1em;
+    margin-top: 10px;
+}
+
+#logo {
+    width: 100%;
+	background-color: rgb(252, 252, 249);
+}
+
+#logo img {
+    width: 24em;
+    height: auto;
+    max-width: calc(100% - 20px);
+    max-height: 100%;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+#navbar {
+    background-color: rgb(74, 12, 107);
+    color: white;
+    padding: 0px;;
+}
+
+#navbar ul {
+    list-style-type: none;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    max-width: fit-content;
+  	margin-left: auto;
+  	margin-right: auto;
+}
+
+#navbar li {
+    float: left;
+}
+
+#navbar li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 1.15em;
+    text-decoration: none;
+}
+
+#selectednav {
+    background-color: rgb(116, 18, 169);
+}
+
+#navbar li a:hover {
+    background-color: #111;
+}
+
+footer {
+    background-color: rgb(74, 12, 107);
+    color: white;
+    text-align: center;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.footercolumn {
+    padding: 10px;
+    margin: 0px;
+    text-align: center;
+    font-size: 1em;
+}

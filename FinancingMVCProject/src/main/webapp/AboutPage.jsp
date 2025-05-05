@@ -1,0 +1,54 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>About</title>
+<link rel="stylesheet" type="text/css" href="css/about-style.css">
+</head>
+<body>
+<!-- Header navigation bar -->
+<header>
+	<div id="logo">
+	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+	</div>
+	<div id="navbar">
+	     <ul>
+	         <li><a href="index.jsp">Home</a></li>
+	         <li><a href="LoginPage.jsp">Payments</a></li>
+	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+	         <li><a id="selectednav" href="AboutPage.jsp">About</a></li>
+	     </ul>
+    </div>
+</header>
+<div id="main">
+	<div id ="section">
+	    <h1>About us</h1>
+	    <p>Welcome to RapidAutos, your trusted partner for hassle-free car financing in Malmö, Sweden. 
+	    Whether you're buying your first car or upgrading to something new, we are here to make the process fast, simple, and transparent.<br><br>
+	    At RapidAutos, we understand that securing the right financing is crucial to making the car buying experience seamless and stress-free.
+	    Our team of experts works closely with you to tailor financing solutions that fit your budget and lifestyle, 
+	    with flexible payment plans and competitive rates.<br><br>
+	    Based in Malmö, we pride ourselves on our local expertise and commitment to serving the community. 
+	    Whether you're interested in a new or used vehicle, our extensive network of dealerships ensures that you have access to 
+	    a wide range of high-quality cars.<br><br>
+	    With RapidAutos, you can drive away with confidence, knowing that we’ve got you covered every step of the way. 
+	    Let us help you get behind the wheel of your dream car — quickly and affordably.</p>
+    </div>
+</div>
+<footer>
+	<div class="footercolumn">
+		<br>
+		<p>&copy; 2025 RapidAutos. All rights reserved.</p>
+		<p><i>Fast and reliable financing solutions for your automotive needs.</i></p>
+		
+	</div>
+	<div class="footercolumn">
+		<p>Lundavägen 44B</p>
+		<p>212 19, Malmö</p>
+		<p>Sweden</p>
+	</div>
+</footer>
+</body>
+</html>
