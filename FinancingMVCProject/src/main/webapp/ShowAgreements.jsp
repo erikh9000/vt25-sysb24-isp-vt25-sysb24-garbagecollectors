@@ -50,7 +50,8 @@
 	            <tr>
 	            	<td>
 	                <form action="MainServlet" method="post" class="agreementcontainer">
-	                        <input name="operation" value="showagreement" type="hidden">
+	                        <input name="operation" value="searchfinanceagreement" type="hidden">
+	                        <input name="financeAgreementNumber" value="<%out.print(agreement.getNumber());%>" type="hidden">
 	                        <div class="agreementdetails">
 	                            <p class="agreementnumbertitle"><%= agreement.getNumber() %></p>
 	                            <p class="agreementdetail">&#x24;<%= agreement.getTotalPayAmount() %></p>
