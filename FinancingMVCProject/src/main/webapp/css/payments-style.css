@@ -73,7 +73,7 @@ body {
     max-width: 90vw;
     height: 40em;
     min-height: 44.75vh;
-    padding: 12px 0 0 0;
+    padding: 12px 0 1.2em 0;
     border-radius: 16px;
 }
 
@@ -169,16 +169,23 @@ body {
 }
 
 #addbutton {
-    top: 0;
-    left: 0;
+    width: calc(100% - 80px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     font-size: 1.6em;
-    padding: 0.5em 0.5em 0.5em 0.5em;
+    padding: 0.4em 1em 0.4em 1em;
     margin: 0 40px 18px auto;
     background: rgb(74, 12, 107);
     border: none;
     cursor: pointer;
     color: white;
     border-radius: 5px;
+}
+
+#addbutton p {
+	margin: 0;
 }
 
 .paymentamounttitle {
@@ -323,7 +330,11 @@ footer {
 @media (max-width: 1278px) {
     #contentsection ul {
         justify-content: center;
-        gap: 30px; /* spacing when stacked */
+        gap: 30px;
+    }
+    
+    #detailslistitem {
+    	height: fit-content;
     }
 }
 

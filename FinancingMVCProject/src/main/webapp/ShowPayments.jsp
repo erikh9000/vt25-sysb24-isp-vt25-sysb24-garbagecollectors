@@ -86,6 +86,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 			    <div id ="paymentssection">
 					<h1>Payments</h1>
 					<hr class="divider">
+			        <button id="addbutton" type="button" onclick=""><p>Add Payment</p><p>+</p></button>
 					<% if (!payments.isEmpty()) { %>
 					<div id="innersection">
 				        <table>
@@ -104,7 +105,6 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 				            <% } %>
 				        </table>
 			        </div>
-			        <button id="addbutton" type="button" onclick="">Add Payment</button>
 			        <% } else { %>
 			        <div id="innersection">
 			        	<!-- Maybe add icon here later -->
