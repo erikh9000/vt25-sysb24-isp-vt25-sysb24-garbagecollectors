@@ -19,25 +19,35 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title><%out.print(financeAgreement.getNumber());%> Details | RapidAutos</title>
+<script
+src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+</script>
+<script src="js/weather.js"></script>
+<script src="js/header_sizing.js"></script>
 <link rel="stylesheet" type="text/css" href="css/payments-style.css">
+<title><%out.print(financeAgreement.getNumber());%> Details | RapidAutos</title>
 </head>
 <body>
 
-<!-- Header navigation bar -->
+<!-- Header and navigation bar -->
 <header>
 	<div id="logo">
 	    <img src="images/logo_white.png" alt="RapidAutos Logo">
 	</div>
-	<div id="navbar">
+	<div id="weather">
+        <img id="weathericon" src="images/weather_icon.png" alt="Weather Icon">
+        <p id="weatherdescription"><strong id="weathername"></strong></p>
+        <p id="weatherlocation"></p>
+    </div>
+</header>
+<div id="navbar">
 	     <ul>
 	         <li><a href="index.jsp">Home</a></li>
 	         <li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
 	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
 	         <li><a href="AboutPage.jsp">About</a></li>
 	     </ul>
-    </div>
-</header>
+</div>
 <div id="main">
 	<div id="titlebar">
         <h1 id="agreementnumbertitle"><%out.print(financeAgreement.getNumber());%></h1>
