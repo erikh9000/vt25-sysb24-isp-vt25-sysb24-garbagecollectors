@@ -18,4 +18,12 @@
       <context-root>FinancingMVCProject</context-root>
     </web>
   </module>
+  
+  <module>
+    <web>
+      <web-uri>RestServerCustomerInfo.war</web-uri>
+      <context-root>RestServerCustomerInfo</context-root>
+    </web>
+    </module>
+  
 </application>
