@@ -102,7 +102,8 @@ public class Customers extends HttpServlet {
 	        out.print("\"custNo\":\"" + customer.getNumber() + "\",");
 	        out.print("\"custName\":\"" + customer.getName() + "\",");
 	        out.print("\"custPhoneNo\":\"" + customer.getPhoneNumber() + "\",");
-	        out.print("\"custSalary\":" + customer.getSalary());
+	        out.print("\"custSalary\":" + customer.getSalary() + ",");
+	        out.print("\"custAge\":" + customer.getAge());
 	    } else if (object instanceof List<?> list) {
 	        out.print("\"customers\":[");
 	        for (int i = 0; i < list.size(); i++) {
@@ -111,7 +112,8 @@ public class Customers extends HttpServlet {
 	            out.print("\"custNo\":\"" + c.getNumber() + "\",");
 	            out.print("\"custName\":\"" + c.getName() + "\",");
 	            out.print("\"custPhoneNo\":\"" + c.getPhoneNumber() + "\",");
-	            out.print("\"custSalary\":" + c.getSalary());
+	            out.print("\"custSalary\":" + c.getSalary() + ",");
+	            out.print("\"custAge\":" + c.getAge());
 	            out.print("}");
 	            if (i < list.size() - 1) {
 	                out.print(",");
