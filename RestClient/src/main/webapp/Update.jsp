@@ -10,26 +10,26 @@
  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h2>KundInfo – ID: <span id="displayCustomerId">123</span></h2>
+  <h2>KundInfo – ID: <span id="displayCustomerId"></span></h2>
 
   <div id="formContainer">
     <label for="name">Namn:</label>
-    <input type="text" id="name" value="Anna Andersson">
+    <input type="text" id="name">
 
     <label for="phone">Telefonnummer:</label>
-    <input type="tel" id="phone" value="0701234567">
+    <input type="tel" id="phone">
 
     <label for="salary">Lön:</label>
-    <input type="number" id="salary" value="34000">
+    <input type="number" id="salary">
 
     <label for="age">Ålder:</label>
-    <input type="text" id="age" disabled class="readonly" value="34">
+    <input type="text" id="age">
 
     <label for="debt">Aktuell skuld (kr):</label>
-    <input type="text" id="debt" disabled class="readonly" value="12500">
+    <input type="text" id="debt" disabled class="readonly">
 
     <label for="monthsLeft">Månader kvar:</label>
-    <input type="text" id="monthsLeft" disabled class="readonly" value="6">
+    <input type="text" id="monthsLeft" disabled class="readonly">
 
     <div class="button-group">
       <button type="button" id="deleteBtn">Ta bort kund</button>

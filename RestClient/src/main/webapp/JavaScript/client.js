@@ -1,10 +1,36 @@
 $(document).ready(function () {
-  fetchCustomers();
+  const path = window.location.pathname;
+
+  if (path.includes("Main.jsp")) {
+    initMainPage();
+  } else if (path.includes("Update.jsp")) {
+    initUpdatePage();
+  } else if (path.includes("Create.jsp")) {
+    initCreatePage(); // framtida funktion
+  }
 });
+
+function initMainPage() {
+  fetchCustomers();
+  $('#AddBtn').click(createCustomer);
+  $('#FindBtn').click(search);
+}
+
+function initUpdatePage() {
+	fetchCustomerByNo();
+	
+	
+}
+
+
+function initCreatePage() {
+  // Lägg till logik för nykundsformulär vid behov
+}
+
 
 function fetchCustomers() {
   $.ajax({
-    url: "http://localhost:8080/RestServerCustomerInfo/Customers", 
+    url: "http://localhost:8080/RestServerCustomerInfo/Customers",
     method: "GET",
     dataType: "json",
     success: function (data) {
@@ -12,7 +38,6 @@ function fetchCustomers() {
       $('#customerSelect').append('<option value="">-- Välj en kund --</option>');
 
       const customers = data.customers || data;
-
       $.each(customers, function (i, customer) {
         $('#customerSelect').append(
           $('<option>', {
@@ -27,3 +52,49 @@ function fetchCustomers() {
     }
   });
 }
+
+function fetchCustomerByNo() {
+	custNo = getQueryParam("custNo");    
+	$.ajax({
+	    url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + custNo,
+	    method: "GET",
+	    dataType: "json",
+	    success: function (data) {
+	      // Sätt in värdena i input-fälten
+	      $('#displayCustomerId').text(data.custNo);
+	      $('#name').val(data.custName);
+	      $('#phone').val(data.custPhoneNo);
+	      $('#salary').val(data.custSalary);
+	      $('#age').val(data.custAge);
+	      $('#debt').val(data.debt);           // om det finns
+	      $('#monthsLeft').val(data.monthsLeft); // om det finns
+
+	      console.log("Kunddata laddad:", data);
+	    },
+	    error: function (xhr, status, error) {
+	      console.error("Fel vid hämtning av kund:", error);
+	    }
+	  });
+}
+
+
+function createCustomer() {
+  window.location.href = "Create.jsp";
+}
+
+
+function search() {
+  const customerNo = $('#customerSelect').val();
+  if (!customerNo) {
+	alert("Vänligen välj en kund."); //endast test i början, kom ihåg att mats inte gillar alerts!!
+    return;
+  }
+
+  // Navigera till update.jsp med kundnummer i query string
+  window.location.href = "Update.jsp?custNo=" + encodeURIComponent(customerNo);
+}
+
+function getQueryParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+  }
