@@ -1,11 +1,16 @@
 package org.ics.ejb.restserver;
 
 import jakarta.ejb.EJB;
+import jakarta.json.Json;
+import jakarta.json.JsonObject;
+import jakarta.json.JsonReader;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
@@ -76,14 +81,45 @@ public class Customers extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPut(HttpServletRequest, HttpServletResponse)
 	 */
-	protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	    
-	}
+	protected void doPut(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		String pathInfo = request.getPathInfo();
+		if (pathInfo == null || pathInfo.equals("/")) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+			return;
+		}
 
+		String[] splits = pathInfo.split("/");
+		if (splits.length != 2) {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+			return;
+		}
+
+		String custNo = splits[1]; 
+
+		Customer existing = facade.getCustomerByNumber(custNo);
+		if (existing == null) {
+			response.sendError(HttpServletResponse.SC_NOT_FOUND, "Kund finns inte.");
+			return;
+		}
+
+		BufferedReader reader = request.getReader();
+		Customer updated = parseJsonCustomer(reader);
+
+		updated.setNumber(custNo);
+
+		try {
+			facade.updateCustomer(updated);
+			response.setStatus(HttpServletResponse.SC_NO_CONTENT);
+		} catch (Exception e) {
+			response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Uppdatering misslyckades.");
+		}
+	}
 
 	/**
 	 * @see HttpServlet#doDelete(HttpServletRequest, HttpServletResponse)
 	 */
+
 	@Override
 	protected void doDelete(HttpServletRequest request, HttpServletResponse response)
 	        throws ServletException, IOException {
@@ -108,11 +144,18 @@ public class Customers extends HttpServlet {
 	        return;
 	    }
 
+	    BigDecimal totalDebt = facade.getTotalDebtForCustomer(custNo);
+	    if (totalDebt != null && totalDebt.compareTo(BigDecimal.ZERO) > 0) {
+	        response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Kunden har en utestående skuld.");
+	        return;
+	    }
+
 	    try {
 	        facade.deleteCustomerByNumber(custNo);
-	        response.setStatus(HttpServletResponse.SC_NO_CONTENT); // 204 No Content
+	        response.setStatus(HttpServletResponse.SC_NO_CONTENT);
 	    } catch (Exception e) {
-	        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Kunde inte ta bort kund: " + e.getMessage());
+	        response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
+	                "Kunde inte ta bort kund: " + e.getMessage());
 	    }
 	}
 
@@ -125,6 +168,7 @@ public class Customers extends HttpServlet {
 		if (object instanceof Customer customer) {
 			BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
 			out.print("{");
+			out.print("\"custId\":" + customer.getId() + ",");
 			out.print("\"custNo\":\"" + customer.getNumber() + "\",");
 			out.print("\"custName\":\"" + customer.getName() + "\",");
 			out.print("\"custPhoneNo\":\"" + customer.getPhoneNumber() + "\",");
@@ -140,6 +184,7 @@ public class Customers extends HttpServlet {
 				BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
 
 				out.print("{");
+				out.print("\"custId\":" + c.getId() + ",");
 				out.print("\"custNo\":\"" + c.getNumber() + "\",");
 				out.print("\"custName\":\"" + c.getName() + "\",");
 				out.print("\"custPhoneNo\":\"" + c.getPhoneNumber() + "\",");
@@ -156,6 +201,21 @@ public class Customers extends HttpServlet {
 
 		}
 	}
-	
-	
+
+	private Customer parseJsonCustomer(BufferedReader br) {
+
+		JsonReader jsonReader = null;
+		JsonObject jsonRoot = null;
+		jsonReader = Json.createReader(br);
+		jsonRoot = jsonReader.readObject();
+		System.out.println("JsonRoot: " + jsonRoot);
+		Customer c = new Customer();	
+		c.setId(jsonRoot.getInt("custId"));
+		c.setAge(jsonRoot.getInt("custAge"));
+		c.setName(jsonRoot.getString("custName"));
+		c.setPhoneNumber(jsonRoot.getString("custPhoneNo"));
+		c.setSalary(jsonRoot.getJsonNumber("custSalary").bigDecimalValue());
+		return c;
+	}
+
 }
