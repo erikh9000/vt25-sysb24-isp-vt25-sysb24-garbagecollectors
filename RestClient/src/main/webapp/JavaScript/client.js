@@ -61,6 +61,7 @@ function fetchCustomerByNo() {
 		dataType: "json",
 		success: function(data) {
 			originalCustomer = data;
+			$('#custId').val(data.custId);
 			$('#displayCustomerId').text(data.custNo);
 			$('#name').val(data.custName);
 			$('#phone').val(data.custPhoneNo);
@@ -82,11 +83,38 @@ function createCustomer() {
 }
 
 function updateCustomer() {
-	alert("Uppdatera kund"); // TODO: Implementera uppdateringslogik
+    const customerNo = getQueryParam("custNo");
+	const updatedCustomer = {
+		custId: parseInt($('#custId').val()),
+		custName: $('#name').val(),
+		custPhoneNo: $('#phone').val(),
+		custAge: parseInt($('#age').val()),
+		custSalary: parseFloat($('#salary').val())
+		
+	};
+
+    $.ajax({
+        url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
+        method: "PUT",
+        contentType: "application/json",  
+        data: JSON.stringify(updatedCustomer),
+        success: function () {
+            window.location.href = "Main.jsp";
+        },
+        error: function (xhr) {
+            alert("Fel vid uppdatering: " + xhr.responseText);
+        }
+    });
 }
+
 
 function deleteCustomer() {
     const customerNo = getQueryParam("custNo"); // Hämta kundnummer från URL
+	const totalDebt = parseFloat($('#debt').val());
+	if (totalDebt > 0) {
+	    alert("Kunden har en skuld och kan inte tas bort.");
+	    return;
+	}
     if (!customerNo) {
         alert("Kundnummer saknas.");
         return;

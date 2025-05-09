@@ -27,6 +27,8 @@
 
     <label for="debt">Aktuell skuld (kr):</label>
     <input type="text" id="debt" disabled class="readonly">
+    
+    <input type="hidden" id="custId" />
 
 
     <div class="button-group">

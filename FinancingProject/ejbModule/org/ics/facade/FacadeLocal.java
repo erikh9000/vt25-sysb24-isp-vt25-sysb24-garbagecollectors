@@ -20,7 +20,7 @@ public interface FacadeLocal {
 	
 	public Customer getCustomerByNumber(String customerNumber);
 	
-	public void updateCustomer(Customer customer);
+	public Customer updateCustomer(Customer customer);
 	
 	public void deleteCustomerById(int customerId);
 	

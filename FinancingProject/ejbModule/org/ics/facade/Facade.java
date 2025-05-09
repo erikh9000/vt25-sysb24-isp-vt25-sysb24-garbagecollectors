@@ -81,8 +81,9 @@ public class Facade implements FacadeLocal {
 		financeAgreementEAO.createFinanceAgreement(financeAgreement);
 	}
 
-	public void updateCustomer(Customer customer) {
+	public Customer updateCustomer(Customer customer) {
 		customerEAO.updateCustomer(customer);
+		return customer;
 	}
 
 	public void updatePayment(Payment payment) {
