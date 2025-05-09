@@ -172,9 +172,8 @@ public class Customers extends HttpServlet {
 	}
 
 	private void sendAsJson(HttpServletResponse response, Object object) throws IOException {
-		response.setContentType("application/json");
+		response.setContentType("application/json; charset=UTF-8");
 		response.setCharacterEncoding("UTF-8");
-
 		PrintWriter out = response.getWriter();
 
 		if (object instanceof Customer customer) {
