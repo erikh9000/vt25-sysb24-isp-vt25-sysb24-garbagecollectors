@@ -12,7 +12,7 @@ import jakarta.ejb.Local;
 @Local
 public interface FacadeLocal {
 	// Customer
-	public void createCustomer(Customer customer);
+	public Customer createCustomer(Customer customer);
 	
 	public ArrayList<Customer> getAllCustomers();
 
@@ -57,4 +57,7 @@ public interface FacadeLocal {
 	public void deleteFinanceAgreementByNumber(String number);
 	
 	public BigDecimal getTotalDebtForCustomer(String custNo);
+	
+	public String generateNextCustomerNumber();
+	
 }

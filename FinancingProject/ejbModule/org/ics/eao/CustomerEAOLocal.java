@@ -16,4 +16,5 @@ public interface CustomerEAOLocal {
 	public void deleteCustomer(int id);
 	public void deleteCustomer(String number);
 	public ArrayList<Customer> findAll();
+	public String getNextAvailableCustomerNumber();
 }

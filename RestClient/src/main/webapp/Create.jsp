@@ -13,10 +13,6 @@
   <div id="formContainer">
     <h2>Skapa ny kund</h2>
 
-    <!-- Kund ID – läses från databas senare -->
-    <label for="customerId">Kund ID:</label>
-    <input type="text" id="customerId" name="customerId" disabled placeholder="Genereras automatiskt">
-
     <label for="name">Namn:</label>
     <input type="text" id="name" name="name" placeholder="För- och efternamn">
 

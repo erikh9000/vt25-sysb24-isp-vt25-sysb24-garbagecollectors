@@ -69,8 +69,9 @@ public class Facade implements FacadeLocal {
 		return financeAgreementEAO.findAllByCustomer(customer);
 	}
 
-	public void createCustomer(Customer customer) {
+	public Customer createCustomer(Customer customer) {
 		customerEAO.createCustomer(customer);
+		return customer;
 	}
 
 	public void createPayment(Payment payment) {
@@ -127,5 +128,9 @@ public class Facade implements FacadeLocal {
 	        total = total.add(fa.getTotalPayAmount()); 
 	    }
 	    return total;
+	}
+
+	public String generateNextCustomerNumber() {
+	    return customerEAO.getNextAvailableCustomerNumber();
 	}
 }
