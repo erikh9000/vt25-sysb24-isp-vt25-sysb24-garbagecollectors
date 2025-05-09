@@ -24,7 +24,7 @@
     <input type="tel" id="phone" name="phone" placeholder="0701234567">
 
     <label for="Ålder"> Ålder:</label>
-    <input type="number" id="ålder" name="ålder">
+    <input type="number" id="age" name="ålder">
 
     <label for="salary">Lön:</label>
     <input type="number" id="salary" name="salary" placeholder="Ex: 35000" min="0">
