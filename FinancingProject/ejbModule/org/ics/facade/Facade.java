@@ -1,5 +1,6 @@
 package org.ics.facade;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -114,5 +115,16 @@ public class Facade implements FacadeLocal {
 	
 	public void deleteFinanceAgreementByNumber(String financeAgreementNumber) {
 		financeAgreementEAO.deleteFinanceAgreement(financeAgreementNumber);
+	}
+	
+	public BigDecimal getTotalDebtForCustomer(String custNo) {
+	    Customer customer = customerEAO.findByNumber(custNo);
+	    if (customer == null) return BigDecimal.ZERO;
+
+	    BigDecimal total = BigDecimal.ZERO;
+	    for (FinanceAgreement fa : customer.getFinanceAgreements()) {
+	        total = total.add(fa.getTotalPayAmount()); 
+	    }
+	    return total;
 	}
 }

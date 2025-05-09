@@ -28,8 +28,6 @@
     <label for="debt">Aktuell skuld (kr):</label>
     <input type="text" id="debt" disabled class="readonly">
 
-    <label for="monthsLeft">Månader kvar:</label>
-    <input type="text" id="monthsLeft" disabled class="readonly">
 
     <div class="button-group">
       <button type="button" id="deleteBtn">Ta bort kund</button>

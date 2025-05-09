@@ -1,5 +1,6 @@
 package org.ics.facade;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
@@ -54,4 +55,6 @@ public interface FacadeLocal {
 	public void deleteFinanceAgreementById(int id);
 	
 	public void deleteFinanceAgreementByNumber(String number);
+	
+	public BigDecimal getTotalDebtForCustomer(String custNo);
 }
