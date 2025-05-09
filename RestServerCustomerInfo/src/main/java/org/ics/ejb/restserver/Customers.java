@@ -220,6 +220,12 @@ public class Customers extends HttpServlet {
 		System.out.println("JsonRoot: " + jsonRoot);
 
 		Customer c = new Customer();
+		
+		if (jsonRoot.containsKey("custSalary") && !jsonRoot.isNull("custSalary")) {
+			    c.setSalary(jsonRoot.getJsonNumber("custSalary").bigDecimalValue());
+			} else {
+			    c.setSalary(null); 
+			}
 
 		if (jsonRoot.containsKey("custId")) {
 			c.setId(jsonRoot.getInt("custId"));
@@ -228,7 +234,6 @@ public class Customers extends HttpServlet {
 		c.setAge(jsonRoot.getInt("custAge"));
 		c.setName(jsonRoot.getString("custName"));
 		c.setPhoneNumber(jsonRoot.getString("custPhoneNo"));
-		c.setSalary(jsonRoot.getJsonNumber("custSalary").bigDecimalValue());
 
 		return c;
 	}

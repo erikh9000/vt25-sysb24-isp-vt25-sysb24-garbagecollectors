@@ -22,9 +22,19 @@ function initUpdatePage() {
 	$('#deleteBtn').click(deleteCustomer);
 }
 
-
 function initCreatePage() {
+    generateAgeOptions();
     $('#createBtn').click(createNewCustomer);
+}
+
+function generateAgeOptions() {
+    const ageSelect = $('#age');
+    for (let i = 18; i <= 120; i++) {
+        ageSelect.append($('<option>', {
+            value: i,
+            text: i
+        }));
+    }
 }
 
 
@@ -83,25 +93,48 @@ function createCustomer() {
 }
 
 function createNewCustomer() {
-	const newCustomer = {
-		custName: $('#name').val(),
-		custPhoneNo: $('#phone').val(),
-		custAge: parseInt($('#age').val()),
-		custSalary: parseFloat($('#salary').val())
-	};
+    const nameField = $('#name');
+    const ageField = $('#age');
+    const nameLabel = $('#label-name');
+    const ageLabel = $('#label-age');
+    let valid = true;
 
-	$.ajax({
-		url: "http://localhost:8080/RestServerCustomerInfo/Customers",
-		method: "POST",
-		contentType: "application/json",
-		data: JSON.stringify(newCustomer),
-		success: function() {
-			window.location.href = "Main.jsp";
-		},
-		error: function(xhr) {
-			alert("Fel vid skapande av kund: " + xhr.responseText);
-		}
-	});
+    // Återställ färg
+    nameField.removeClass('invalid');
+    ageField.removeClass('invalid');
+
+    if (!nameField.val().trim()) {
+        nameField.addClass('invalid');
+        valid = false;
+    }
+
+    if (!ageField.val()) {
+        ageField.addClass('invalid');
+        valid = false;
+   
+	}
+
+    if (!valid) return;
+
+    const newCustomer = {
+        custName: nameField.val(),
+        custPhoneNo: $('#phone').val(),
+        custAge: parseInt(ageField.val()),
+        custSalary: $('#salary').val() ? parseFloat($('#salary').val()) : null
+    };
+
+    $.ajax({
+        url: "http://localhost:8080/RestServerCustomerInfo/Customers",
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(newCustomer),
+        success: function () {
+            window.location.href = "Main.jsp";
+        },
+        error: function (xhr) {
+            alert("Fel vid skapande av kund.");
+        }
+    });
 }
 	
 	
@@ -114,7 +147,7 @@ function updateCustomer() {
 		custName: $('#name').val(),
 		custPhoneNo: $('#phone').val(),
 		custAge: parseInt($('#age').val()),
-		custSalary: parseFloat($('#salary').val())
+		custSalary: $('#salary').val() ? parseFloat($('#salary').val()) : null,
 
 	};
 

@@ -46,3 +46,17 @@ button {
   font-size: 16px;
   cursor: pointer;
 }
+
+.label-error {
+  color: red;
+  font-weight: bold;
+}
+
+.invalid {
+  border: 2px solid red;
+}
+
+input.invalid::placeholder,
+select.invalid option:first-child {
+  color: red;
+}
