@@ -36,6 +36,10 @@ public class Facade implements FacadeLocal {
 		return customerEAO.findById(customerId);
 	}
 	
+	public ArrayList<Customer> getAllCustomers() {
+		return customerEAO.findAll();
+	}
+	
 	public Customer getCustomerByNumber(String customerNumber) {
 		return customerEAO.findByNumber(customerNumber);
 	}

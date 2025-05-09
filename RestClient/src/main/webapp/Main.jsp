@@ -6,8 +6,8 @@
   <meta charset="UTF-8">
   <title>Uppdatering av kunddata</title>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="JavaScript/client.js"></script>
-<link rel="stylesheet" href="css/style.css">
+  <script src="JavaScript/client.js"></script> 
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <div id="formContainer">
@@ -16,10 +16,6 @@
     <label for="customerSelect">Välj kund-ID:</label><br>
     <select id="customerSelect" name="customerId">
       <option value="">-- Välj en kund --</option>
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-      <!-- Fylls dynamiskt med Java/JSP eller REST senare -->
     </select>
 
     <br><br>

@@ -12,6 +12,8 @@ import jakarta.ejb.Local;
 public interface FacadeLocal {
 	// Customer
 	public void createCustomer(Customer customer);
+	
+	public ArrayList<Customer> getAllCustomers();
 
 	public Customer getCustomerById(int customerId);
 	
