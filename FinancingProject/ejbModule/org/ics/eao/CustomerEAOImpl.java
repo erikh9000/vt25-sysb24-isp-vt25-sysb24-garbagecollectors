@@ -1,10 +1,14 @@
 package org.ics.eao;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.ics.ejb.Customer;
 
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
 
 /**
@@ -23,6 +27,13 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
     	Customer customer = em.find(Customer.class, id);
     	return customer;
     }
+    
+    //find all customers
+    public ArrayList<Customer> findAll() {
+		TypedQuery <Customer> query = em.createNamedQuery("Customer.findAll", Customer.class);
+		List<Customer> customers = query.getResultList();
+		return new ArrayList<>(customers);
+	}
     
     public Customer findByNumber(String number) {
         try {
