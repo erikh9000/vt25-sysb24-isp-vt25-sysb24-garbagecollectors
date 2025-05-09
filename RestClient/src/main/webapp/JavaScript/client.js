@@ -43,6 +43,7 @@ function fetchCustomers() {
 		url: "http://localhost:8080/RestServerCustomerInfo/Customers",
 		method: "GET",
 		dataType: "json",
+		contentType: "application/json; charset=utf-8",
 		success: function(data) {
 			$('#customerSelect').empty();
 			$('#customerSelect').append('<option value="">-- Välj en kund --</option>');
@@ -69,6 +70,7 @@ function fetchCustomerByNo() {
 		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + custNo,
 		method: "GET",
 		dataType: "json",
+		contentType: "application/json; charset=utf-8",
 		success: function(data) {
 			originalCustomer = data;
 			$('#custId').val(data.custId);
@@ -126,7 +128,7 @@ function createNewCustomer() {
     $.ajax({
         url: "http://localhost:8080/RestServerCustomerInfo/Customers",
         method: "POST",
-        contentType: "application/json",
+       contentType: "application/json; charset=utf-8",
         data: JSON.stringify(newCustomer),
         success: function () {
             window.location.href = "Main.jsp";
@@ -154,7 +156,7 @@ function updateCustomer() {
 	$.ajax({
 		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
 		method: "PUT",
-		contentType: "application/json",
+		contentType: "application/json; charset=utf-8",
 		data: JSON.stringify(updatedCustomer),
 		success: function() {
 			window.location.href = "Main.jsp";
