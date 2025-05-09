@@ -69,5 +69,20 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
 		if (customer != null) {
 			em.remove(customer);
 		}
+		
 	}
+	
+	public String getNextAvailableCustomerNumber() {
+        List<String> existingNumbers = em.createQuery("SELECT c.number FROM Customer c", String.class).getResultList();
+
+        int i = 1;
+        String custNo = String.format("S%04d", i);
+
+        while (existingNumbers.contains(custNo)) {
+            i++;
+            custNo = String.format("S%04d", i);
+        }
+
+        return custNo;
+    }
 }

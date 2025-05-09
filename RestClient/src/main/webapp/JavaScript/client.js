@@ -6,7 +6,7 @@ $(document).ready(function() {
 	} else if (path.includes("Update.jsp")) {
 		initUpdatePage();
 	} else if (path.includes("Create.jsp")) {
-		initCreatePage(); // framtida funktion
+		initCreatePage();
 	}
 });
 
@@ -24,7 +24,7 @@ function initUpdatePage() {
 
 
 function initCreatePage() {
-	// Lägg till logik för nykundsformulär vid behov
+    $('#createBtn').click(createNewCustomer);
 }
 
 
@@ -82,54 +82,79 @@ function createCustomer() {
 	window.location.href = "Create.jsp";
 }
 
+function createNewCustomer() {
+	const newCustomer = {
+		custName: $('#name').val(),
+		custPhoneNo: $('#phone').val(),
+		custAge: parseInt($('#age').val()),
+		custSalary: parseFloat($('#salary').val())
+	};
+
+	$.ajax({
+		url: "http://localhost:8080/RestServerCustomerInfo/Customers",
+		method: "POST",
+		contentType: "application/json",
+		data: JSON.stringify(newCustomer),
+		success: function() {
+			window.location.href = "Main.jsp";
+		},
+		error: function(xhr) {
+			alert("Fel vid skapande av kund: " + xhr.responseText);
+		}
+	});
+}
+	
+	
+
+
 function updateCustomer() {
-    const customerNo = getQueryParam("custNo");
+	const customerNo = getQueryParam("custNo");
 	const updatedCustomer = {
 		custId: parseInt($('#custId').val()),
 		custName: $('#name').val(),
 		custPhoneNo: $('#phone').val(),
 		custAge: parseInt($('#age').val()),
 		custSalary: parseFloat($('#salary').val())
-		
+
 	};
 
-    $.ajax({
-        url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
-        method: "PUT",
-        contentType: "application/json",  
-        data: JSON.stringify(updatedCustomer),
-        success: function () {
-            window.location.href = "Main.jsp";
-        },
-        error: function (xhr) {
-            alert("Fel vid uppdatering: " + xhr.responseText);
-        }
-    });
+	$.ajax({
+		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
+		method: "PUT",
+		contentType: "application/json",
+		data: JSON.stringify(updatedCustomer),
+		success: function() {
+			window.location.href = "Main.jsp";
+		},
+		error: function(xhr) {
+			alert("Fel vid uppdatering: " + xhr.responseText);
+		}
+	});
 }
 
 
 function deleteCustomer() {
-    const customerNo = getQueryParam("custNo"); // Hämta kundnummer från URL
+	const customerNo = getQueryParam("custNo"); // Hämta kundnummer från URL
 	const totalDebt = parseFloat($('#debt').val());
 	if (totalDebt > 0) {
-	    alert("Kunden har en skuld och kan inte tas bort.");
-	    return;
+		alert("Kunden har en skuld och kan inte tas bort.");
+		return;
 	}
-    if (!customerNo) {
-        alert("Kundnummer saknas.");
-        return;
-    }
+	if (!customerNo) {
+		alert("Kundnummer saknas.");
+		return;
+	}
 
-    $.ajax({
-        url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
-        method: "DELETE",
-        success: function () {
-            window.location.href = "Main.jsp";
-        },
-        error: function (xhr) {
-            alert("Misslyckades att ta bort kund: " + xhr.responseText);
-        }
-    });
+	$.ajax({
+		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
+		method: "DELETE",
+		success: function() {
+			window.location.href = "Main.jsp";
+		},
+		error: function(xhr) {
+			alert("Misslyckades att ta bort kund: " + xhr.responseText);
+		}
+	});
 }
 
 
