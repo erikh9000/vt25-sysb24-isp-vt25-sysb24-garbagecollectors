@@ -142,7 +142,7 @@ if (financeAgreement == null) {
 													<input name="originalPaymentDate" type="hidden" value="<%=payment.getDate()%>">
 													<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
 													<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
-													<button class="editcancel">Cancel</button>
+													<button type="button" class="editcancel">Cancel</button>
 													<input type="submit" class="editsubmit" value="Save">
 												</form>
 											</div>

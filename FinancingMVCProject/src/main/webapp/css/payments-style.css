@@ -283,8 +283,8 @@ body {
     margin: 0;
 }
 
-.paymentcontainer form {
-    display: block;
+.editform {
+    display: none;
     width: fit-content;
 }
 
