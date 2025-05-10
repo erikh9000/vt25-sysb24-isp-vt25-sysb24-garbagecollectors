@@ -24,7 +24,7 @@ import jakarta.validation.constraints.NotNull;
 	@NamedQuery(name="FinanceAgreement.findByNumber",
 				query="SELECT f FROM FinanceAgreement f WHERE f.number = :number"),
 	@NamedQuery(name="FinanceAgreement.findAllByCustomer",
-				query="SELECT f FROM FinanceAgreement f WHERE f.customer = :customer")
+				query="SELECT f FROM FinanceAgreement f WHERE f.customer = :customer ORDER BY f.number ASC")
 })
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
