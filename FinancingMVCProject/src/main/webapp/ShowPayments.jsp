@@ -5,7 +5,6 @@
 <%@ page import="org.ics.ejb.Payment"%>
 
 <%
-System.out.println(request.getAttribute("errorMessage"));
 FinanceAgreement financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
 ArrayList<Payment> payments = new ArrayList<Payment>();
 if (financeAgreement == null) {
@@ -26,7 +25,8 @@ if (financeAgreement == null) {
 	
 </script>
 <script src="js/weather.js"></script>
-<script src="js/responsive_sizing.js"></script>
+<script src="js/header_sizing.js"></script>
+<script src="js/payments_responsive_sizing.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/payments_crud.js"></script>
 <link rel="stylesheet" type="text/css" href="css/payments-style.css">
