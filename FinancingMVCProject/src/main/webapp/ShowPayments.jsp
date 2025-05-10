@@ -112,7 +112,7 @@ if (financeAgreement == null) {
 								<input name="operation" value="createpayment" type="hidden">
 								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
 								<label for="amount">Amount</label><br>
-								<input name="paymentAmount" type="text"><br>
+								<input name="paymentAmount" type="text" autocomplete="off"><br>
 								<label for="date">Date</label><br>
 								<input name="paymentDate" type="date"><br>
 								<button id="submitbutton">Add</button>
@@ -142,7 +142,7 @@ if (financeAgreement == null) {
 													<input name="originalPaymentDate" type="hidden" value="<%=payment.getDate()%>">
 													<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
 													<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
-													<button class="editcancel">Cancel</button>
+													<button type="button" class="editcancel">Cancel</button>
 													<input type="submit" class="editsubmit" value="Save">
 												</form>
 											</div>
@@ -164,6 +164,7 @@ if (financeAgreement == null) {
 						<%
 						}
 						%>
+						<p id="errorMessage"></p>
 					</div>
 				</li>
 			</ul>

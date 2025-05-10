@@ -1,5 +1,6 @@
 package org.ics.ejb;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -22,11 +23,11 @@ import jakarta.validation.constraints.NotNull;
 	@NamedQuery(name="Payment.findByAgreementAndDate",
 				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement AND p.date = :date"),
 	@NamedQuery(name="Payment.findAllByAgreement",
-				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement")
+				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement ORDER BY p.date ASC")
 })
 @Table(name="Payment", uniqueConstraints = {@UniqueConstraint(columnNames = {"PayDate", "FinanceAgreementID"})})
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
-public class Payment {
+public class Payment implements Serializable {
 	//Variables from the database:
 	private int id;
 	private LocalDate date;
