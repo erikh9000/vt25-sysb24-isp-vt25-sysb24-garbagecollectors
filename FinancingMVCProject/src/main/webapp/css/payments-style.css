@@ -333,6 +333,17 @@ body {
     cursor: pointer;
 }
 
+#errorMessage {
+    color: rgb(255, 0, 0);
+    width: calc(100% - 110px);
+    min-width: 106px;
+    padding: 0 15px 14px 15px;
+    margin: 0 auto 0 auto;
+    border-radius: 5px;
+    font-size: 1.3em;
+    word-break: break-word;
+}
+
 header {
 	height: fit-content;
 	display: flex;
@@ -476,8 +487,12 @@ footer {
 
 @media (max-width: 500px) {
 	#innersection {
-		width: 95%;;
+		width: 95%;
 	}
+	
+	#errorMessage {
+        width: calc(95% - 30px);
+    }
 	
 	.editform {
 		padding: 0px 0 0px 25px;
@@ -518,6 +533,10 @@ footer {
         margin: 5px auto 0 auto;
         text-align: center;
 	}	
+	
+	.paymentrow {
+		margin: 0 auto 0 auto;
+	}
 	
 	.editdate {
         font-size: 1em;

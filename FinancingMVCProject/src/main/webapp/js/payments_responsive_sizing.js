@@ -1,4 +1,4 @@
-$(window).on('load resize', adjustEditButtonsMargins);
+//$(window).on('load resize', adjustEditButtonsMargins);
 
 function adjustEditButtonsMargins() {
 	const $editButtons = $('.editbutton');

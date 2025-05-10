@@ -164,6 +164,7 @@ if (financeAgreement == null) {
 						<%
 						}
 						%>
+						<p id="errorMessage"></p>
 					</div>
 				</li>
 			</ul>
