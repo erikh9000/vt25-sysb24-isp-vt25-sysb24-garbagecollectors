@@ -138,7 +138,10 @@ body {
 	flex-direction: column;
     flex: 1;
     overflow-y: auto;
-    margin: 0 40px 20px 40px;
+    overflow-x: hidden;
+    width: calc(100% - 80px);
+    min-width: 106px;
+    margin: 0 auto 20px auto;
     border: 0.15em solid white;
     border-radius: 8px;
 }
@@ -284,6 +287,7 @@ body {
 }
 
 .editform {
+	padding: 0px 25px 0px 25px;
     display: none;
     width: fit-content;
 }
@@ -295,7 +299,39 @@ body {
 	text-align: center;
 }
 
+.editdate {
+	float: left;
+    font-size: 1.4em;
+    margin: 11px 20px 0 0;
+    padding: 0px;
+    text-align: center;
+}
 
+.editcancel {
+	float: left;
+    background-color: rgb(74, 12, 107);
+    color: white;
+    width: fit-content;
+    padding: 4px 30px;
+    margin: 10px 8px 0 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.editsubmit {
+	float: left;
+    background-color: rgb(74, 12, 107);
+    color: white;
+    width: fit-content;
+    padding: 4px 30px;
+    margin: 10px 0 0 0;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
 
 header {
 	height: fit-content;
@@ -435,6 +471,24 @@ footer {
         padding: 0.3em 3px 0.3em 4px;
         margin: 0 auto 0 auto;
         justify-content: center;
+    }
+}
+
+@media (max-width: 500px) {
+	#innersection {
+		width: 95%;;
+	}
+	
+	.editform {
+		padding: 0px 0 0px 25px;
+	}
+	
+	.editdate {
+        margin: 11px 0 0 0;
+	}
+	
+	.editcancel {
+        margin: 10px 0 0 0;
     }
 }
 
