@@ -112,7 +112,7 @@ if (financeAgreement == null) {
 								<input name="operation" value="createpayment" type="hidden">
 								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
 								<label for="amount">Amount</label><br>
-								<input name="paymentAmount" type="text"><br>
+								<input name="paymentAmount" type="text" autocomplete="off"><br>
 								<label for="date">Date</label><br>
 								<input name="paymentDate" type="date"><br>
 								<button id="submitbutton">Add</button>
