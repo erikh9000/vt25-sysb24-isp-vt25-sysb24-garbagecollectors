@@ -24,6 +24,11 @@ public class PaymentEAOImpl implements PaymentEAOLocal {
     
     public Payment createPayment(Payment payment) {
 		em.persist(payment);
+		
+		//Flush and clear the EntityManager to ensure that the
+		//transaction is completed and the entity is detached in
+		//order to immediately return the updated entity to the client:
+		em.flush();
 		return payment;
 	}
     

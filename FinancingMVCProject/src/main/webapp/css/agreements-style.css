@@ -6,7 +6,7 @@ body {
     background-size: cover;
     background-position: center;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     color: white;
     padding: 0px;
     margin: 0px;
@@ -118,9 +118,19 @@ body {
     cursor: pointer;
 }
 
-#logo {
-    width: 100%;
+header {
+	height: fit-content;
+	display: flex;
+	flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0;
 	background-color: rgb(252, 252, 249);
+	color: black;
+}
+
+#logo {
+    width: fit-content;
 }
 
 #logo img {
@@ -132,10 +142,47 @@ body {
     margin-left: 10px;
 }
 
+#weather {
+	height: 100%;
+	max-width: 19.4em;
+	padding: 0 10px 0 10px;
+	background-color: rgba(255, 255, 255, 0.4);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 0 10px;
+}
+
+#weathericon {
+	opacity: 0;
+    width: 4.7em;
+    grid-row: 1 / span 2;
+}
+
+#weathername {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0 10px 0 0;
+}
+
+#weatherdescription {
+    font-size: 1.4em;
+    margin: auto 0 0 0;
+}
+
+#weatherlocation {
+    font-size: 1.2em;
+    margin: 1px 0 auto 0;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
 #navbar {
     background-color: rgb(74, 12, 107);
     color: white;
-    padding: 0px;;
+    padding: 0px;
+    height: fit-content;
 }
 
 #navbar ul {
