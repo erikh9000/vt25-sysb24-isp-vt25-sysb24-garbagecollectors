@@ -1,5 +1,6 @@
 package org.ics.ejb;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Set;
@@ -28,7 +29,7 @@ import jakarta.validation.constraints.NotNull;
 })
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
-public class FinanceAgreement {
+public class FinanceAgreement implements Serializable {
 	//Variables from the database:
 	private int id;
 	private String number;

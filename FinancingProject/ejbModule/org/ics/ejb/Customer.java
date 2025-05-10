@@ -1,5 +1,6 @@
 package org.ics.ejb;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Set;
 
@@ -23,8 +24,7 @@ import jakarta.validation.constraints.NotNull;
 })
 @Table(name="Customer")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
-
-public class Customer {
+public class Customer implements Serializable {
 	//Variables from the database:
 	private int id;
 	private String number;
