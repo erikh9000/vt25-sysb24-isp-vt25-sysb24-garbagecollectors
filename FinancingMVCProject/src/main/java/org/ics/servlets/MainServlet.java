@@ -46,9 +46,12 @@ public class MainServlet extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		Customer customer;
+		String financeAgreementNumber;
 		FinanceAgreement financeAgreement;
 		Payment payment;
+		BigDecimal paymentAmount;
 		LocalDate paymentDate;
+		LocalDate originalPaymentDate;
 		String url = null;
 		
 		//Handle the request based on operation:
@@ -67,9 +70,10 @@ public class MainServlet extends HttpServlet {
 					url = "/LoginPage.jsp";
 				}
 				break;
+				
 			case "searchfinanceagreement":
 				System.out.println("MainServlet-searchfinanceagreement");
-				String financeAgreementNumber = request.getParameter("financeAgreementNumber");
+				financeAgreementNumber = request.getParameter("financeAgreementNumber");
 				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 				
 				if (financeAgreement != null) {
@@ -80,94 +84,68 @@ public class MainServlet extends HttpServlet {
 					url = "/ErrorPage.jsp";
 				}
 				break;
-			case "searchpayment":
-				System.out.println("MainServlet-searchpayment");
-				financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
 				
-				try {
-					paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
-				} catch (Exception e) {
-					request.setAttribute("errorMessage", "Invalid date format");
-					url = "/ErrorPage.jsp";
-					break;
-				}		
-				
-				payment = facade.getPaymentByFinanceAgreementAndDate(financeAgreement, null);
-				
-				if (payment != null) {
-					request.setAttribute("payment", payment);
-					url = "/ViewPayment.jsp";
-				} else {
-					request.setAttribute("errorMessage", "Payment not found");
-					url = "/ErrorPage.jsp";
-				}
-				break;
 			case "createpayment":
 				System.out.println("MainServlet-createpayment");
-				financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
-				BigDecimal paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
-				LocalDate newPaymentDate;
+				financeAgreementNumber = request.getParameter("financeAgreementNumber");
+				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 				
-				try {
-					newPaymentDate = LocalDate.parse(request.getParameter("paymentDate"));
-				} catch (Exception e) {
-					request.setAttribute("errorMessage", "Invalid date format");
-					url = "/ErrorPage.jsp";
-					break;
-				}
-				
-				Payment newPayment = new Payment();
-				newPayment.setFinanceAgreement(financeAgreement);
-				newPayment.setDate(newPaymentDate);
-				newPayment.setAmount(paymentAmount);
-				
-				facade.createPayment(newPayment);
-				
-				request.setAttribute("payment", newPayment);
-				url = "/ViewPayment.jsp";
-				break;
-			case "deletepayment":
-				System.out.println("MainServlet-deletepayment");
-				payment = (Payment) request.getAttribute("payment");
-				
-				if (payment != null) {
-					financeAgreement = payment.getFinanceAgreement();
-					paymentDate = payment.getDate();
-					facade.deletePaymentByFinanceAgreementAndDate(financeAgreement, paymentDate);
-					request.setAttribute("financeAgreement", financeAgreement);
-					url = "/ShowPayments.jsp";
-				} else {
-					request.setAttribute("errorMessage", "Payment not found");
-					url = "/ErrorPage.jsp";
-				}
-				break;
-			case "updatepayment":
-				System.out.println("MainServlet-updatepayment");
-				payment = (Payment) request.getAttribute("payment");
-				
-				if (payment != null) {
-					BigDecimal updatedAmount = new BigDecimal(request.getParameter("updatedAmount"));
-					
+				if (financeAgreement == null) {
+					request.setAttribute("errorMessage", "Finance Agreement not found");
+				} else {					
 					try {
-						paymentDate = LocalDate.parse(request.getParameter("updatedDate"));
+						paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 					} catch (Exception e) {
 						request.setAttribute("errorMessage", "Invalid date format");
-						url = "/ErrorPage.jsp";
+						url = "/ShowPayments.jsp";
 						break;
 					}
 					
-					payment.setAmount(updatedAmount);
-					payment.setDate(paymentDate);
-					
-					facade.updatePayment(payment);
-					
-					request.setAttribute("payment", payment);
-					url = "/ViewPayment.jsp";
-				} else {
-					request.setAttribute("errorMessage", "Payment not found");
-					url = "/ErrorPage.jsp";
-				}
+					Payment newPayment = new Payment();
+					newPayment.setFinanceAgreement(financeAgreement);
+					newPayment.setAmount(paymentAmount);
+					newPayment.setDate(paymentDate);			
+					facade.createPayment(newPayment);
+				}				
+				
+
+				//Reload the finance agreement to show updated payments:
+				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				request.setAttribute("financeAgreement", financeAgreement);
+				url = "/ShowPayments.jsp";
 				break;
+				
+			case "updatepayment":
+				System.out.println("MainServlet-updatepayment");
+				financeAgreementNumber = request.getParameter("financeAgreementNumber");
+				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				
+				try {
+					originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
+					paymentDate = LocalDate.parse(request.getParameter("date"));
+				} catch (Exception e) {
+					request.setAttribute("errorMessage", "Invalid date format");
+					url = "/ShowPayments.jsp";
+					break;
+				}
+				
+				payment = facade.getPaymentByFinanceAgreementAndDate(financeAgreement, originalPaymentDate);
+				
+				if (payment == null) {		
+					request.setAttribute("errorMessage", "Payment not found");
+				} else {		
+					payment.setDate(paymentDate);					
+					facade.updatePayment(payment);
+				}
+								
+
+				//Reload the finance agreement to show updated payments:
+				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				request.setAttribute("financeAgreement", financeAgreement);
+				url = "/ShowPayments.jsp";
+				break;
+				
 			default:
 				url = "/ErrorPage.jsp";
 		}

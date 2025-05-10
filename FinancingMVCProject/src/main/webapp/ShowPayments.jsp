@@ -5,6 +5,7 @@
 <%@ page import="org.ics.ejb.Payment"%>
 
 <%
+System.out.println(request.getAttribute("errorMessage"));
 FinanceAgreement financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
 ArrayList<Payment> payments = new ArrayList<Payment>();
 if (financeAgreement == null) {
@@ -27,6 +28,7 @@ if (financeAgreement == null) {
 <script src="js/weather.js"></script>
 <script src="js/responsive_sizing.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/payments_crud.js"></script>
 <link rel="stylesheet" type="text/css" href="css/payments-style.css">
 <title>
 	<%
@@ -106,15 +108,14 @@ if (financeAgreement == null) {
 							<p id="collapsiblestatus">+</p>
 						</button>
 						<div id="addpaymentcontainer">
-							<form action="MainServlet" method="post">
-								<input name="operation" value="addpayment" type="hidden">
-								<input name="financeAgreementNumber"
-									value="<%out.print(financeAgreement.getNumber());%>"
-									type="hidden"> <label for="amount">Amount</label><br>
-								<input name="amount" type="text" required><br> <label
-									for="date">Date</label><br> <input name="date" type="date"
-									required><br> <input id="submitbutton"
-									type="submit" value="Add">
+							<form action="MainServlet" method="post" id ="addPaymentForm">
+								<input name="operation" value="createpayment" type="hidden">
+								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
+								<label for="amount">Amount</label><br>
+								<input name="paymentAmount" type="text"><br>
+								<label for="date">Date</label><br>
+								<input name="paymentDate" type="date"><br>
+								<button id="submitbutton">Add</button>
 							</form>
 						</div>
 						<%
@@ -137,12 +138,12 @@ if (financeAgreement == null) {
 													<img src="images/edit_icon.png" alt="Edit Button">
 												</button>
 												<form action="MainServlet" method="post" class="editform">
-													<input name="operation" value="deletepayment" type="hidden">
-													<input name="financeAgreementNumber"
-														value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-														<input name="date" type="date" class="editdate" value="<%=payment.getDate().toString()%>">
-														<button class="cancelbutton">Cancel</button>
-														<input name="acceptedit" type="submit" value="Accept">
+													<input name="operation" value="updatepayment" type="hidden">
+													<input name="originalPaymentDate" type="hidden" value="<%=payment.getDate()%>">
+													<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
+													<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
+													<button class="editcancel">Cancel</button>
+													<input type="submit" class="editsubmit" value="Save">
 												</form>
 											</div>
 										</div>
