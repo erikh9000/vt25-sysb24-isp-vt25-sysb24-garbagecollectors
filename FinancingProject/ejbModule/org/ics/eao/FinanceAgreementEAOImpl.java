@@ -9,6 +9,7 @@ import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 /**
  * Session Bean implementation class FinanceAgreementEAOImpl
@@ -41,10 +42,13 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
         	FinanceAgreement financeAgreement = em.createNamedQuery("FinanceAgreement.findByNumber", FinanceAgreement.class)
 						.setParameter("number", number)
 						.getSingleResult();
-		return financeAgreement;
+        	return financeAgreement;
     	}
         catch (NoResultException e) {
-            return null; // No matching FinanceAgreement found
+            return null;
+        }
+        catch (NonUniqueResultException e) {
+        	return null;
         }
     }
     

@@ -9,6 +9,7 @@ import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 /**
  * Session Bean implementation class PaymentEAOImpl
@@ -46,7 +47,10 @@ public class PaymentEAOImpl implements PaymentEAOLocal {
             return payment;
         }
         catch (NoResultException e) {
-            return null; // No matching Payment found
+            return null;
+        }
+        catch (NonUniqueResultException e) {
+        	return null;
         }
     }
     

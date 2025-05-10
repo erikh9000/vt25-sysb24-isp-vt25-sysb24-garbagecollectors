@@ -10,6 +10,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.NoResultException;
+import jakarta.persistence.NonUniqueResultException;
 
 /**
  * Session Bean implementation class CustomerEAOImpl
@@ -44,6 +45,9 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
         }
         catch (NoResultException e) {
             return null;
+        }
+        catch (NonUniqueResultException e) {
+        	return null;
         }
     }
     
