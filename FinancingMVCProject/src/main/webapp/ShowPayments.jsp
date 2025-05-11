@@ -55,7 +55,7 @@ if (financeAgreement == null) {
 	</header>
 	<div id="navbar">
 		<ul>
-			<li><a href="index.jsp">Home</a></li>
+			<li><a href="Home.jsp">Home</a></li>
 			<li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
 			<li><a
 				href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
