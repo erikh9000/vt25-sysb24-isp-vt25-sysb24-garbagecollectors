@@ -1,5 +1,6 @@
 package org.ics.eao;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
@@ -17,4 +18,7 @@ public interface FinanceAgreementEAOLocal {
 	public FinanceAgreement updateFinanceAgreement(FinanceAgreement financeAgreement);
 	public void deleteFinanceAgreement(int id);
 	public void deleteFinanceAgreement(String number);
+	public int countAll();
+	public BigDecimal getTotalSum();
+	public BigDecimal getTotalDebt(FinanceAgreement financeAgreement);
 }

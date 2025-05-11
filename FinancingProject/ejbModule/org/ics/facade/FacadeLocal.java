@@ -25,6 +25,10 @@ public interface FacadeLocal {
 	public void deleteCustomerById(int customerId);
 	
 	public void deleteCustomerByNumber(String customerNumber);
+	
+	public String generateNextCustomerNumber();
+	
+	public int countAllCustomers();
 
 	// Payment
 	public void createPayment(Payment payment);
@@ -58,6 +62,10 @@ public interface FacadeLocal {
 	
 	public BigDecimal getTotalDebtForCustomer(String custNo);
 	
-	public String generateNextCustomerNumber();
+	public int countAllFinanceAgreements();
+	
+	public BigDecimal getTotalSumOfFinanceAgreements();
+	
+	public BigDecimal getTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement);
 	
 }

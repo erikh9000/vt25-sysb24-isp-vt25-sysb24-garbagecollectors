@@ -26,7 +26,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 </header>
 <div id="navbar">
 	     <ul>
-	         <li><a href="index.jsp">Home</a></li>
+	         <li><a href="Home.jsp">Home</a></li>
 	         <li><a href="LoginPage.jsp">Payments</a></li>
 	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
 	         <li><a id="selectednav" href="AboutPage.jsp">About</a></li>
