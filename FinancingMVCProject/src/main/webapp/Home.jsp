@@ -10,6 +10,7 @@
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
+<script src="js/home_slideshow.js"></script>
 <link rel="stylesheet" type="text/css" href="css/home-style.css">
 <title>Home | RapidAutos</title>
 </head>
