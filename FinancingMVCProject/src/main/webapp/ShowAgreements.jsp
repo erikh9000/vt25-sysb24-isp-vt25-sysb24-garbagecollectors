@@ -19,11 +19,12 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 <body>
 
 <% Customer customer = (Customer) request.getAttribute("customer");
-	ArrayList<FinanceAgreement> agreements = new ArrayList<FinanceAgreement>();
+	ArrayList<FinanceAgreement> agreements = (ArrayList<FinanceAgreement>) request.getAttribute("financeAgreements");
    if (customer == null) {
         response.sendRedirect("LoginPage.jsp");
         return;
-   } else {
+   } else if (agreements == null || agreements.isEmpty()) {
+       agreements = new ArrayList<FinanceAgreement>();
 	   agreements.addAll(customer.getFinanceAgreements());
    }
 %>
