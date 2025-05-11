@@ -28,7 +28,7 @@ function resetSlideshowInterval() {
 
 function nextSlide() {
 	slideIndex++;
-    if (slideIndex >= $('#slideshowimages img').length) {
+    if (slideIndex >= $("#slideshowimages img").length) {
         slideIndex = 0;
     }
     showSlides(slideIndex);
@@ -37,23 +37,29 @@ function nextSlide() {
 function previousSlide() {
 	slideIndex--;
     if (slideIndex < 0) {
-        slideIndex = $('#slideshowimages img').length - 1;
+        slideIndex = $("#slideshowimages img").length - 1;
     }
     showSlides(slideIndex);
 }
 
 function showSlides(n) {
-	n = n + 1; // Adjust for 1-based index
+	n = n + 1; // Adjust for 1-based index	
 	
-    var i;
-    var slides = $('#slideshowimages img');	
-    for (i = 1; i <= slides.length; i++) {
-		//Hide all images and text:
-        $("#slideshowimage" + i).hide();
-		$("#slideshowtext" + i).hide();
-    }
-
-	//Show the current image and text:
-    $("#slideshowimage" + n).show();
-	$("#slideshowtext" + n).show();    
+	//Current visible image and text:
+	var currentImage = $("#slideshowimages img:visible");
+	var currentText = $(".slideshowtext:visible");
+	
+	//Next image and text:
+	var nextImage = $("#slideshowimage" + n);
+    var nextText = $("#slideshowtext" + n);
+	
+	//Fade out current image and hide text:
+	currentImage.fadeOut(250, function() {
+        currentText.hide();
+		nextText.show();
+		
+		//Fade in next image and show text once the fade out is complete:
+		nextImage.fadeIn(250, function() {
+        });
+    });
 }

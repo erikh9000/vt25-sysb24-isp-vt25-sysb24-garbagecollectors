@@ -28,6 +28,7 @@ body {
 }
 
 #slideshow {
+	background-color: black;
     width: calc(100% - 160px);
 	aspect-ratio: 1.75;
     max-width: 90%;
@@ -96,12 +97,12 @@ body {
     overflow-y: auto;
 }
 
-#slideshowtext1 h2, #slideshowtext2 h2, #slideshowtext3 h2 {
+.slideshowtext h2 {
     margin: 0.5em 0 0.5em 0.1em;
     font-size: 1.8em;
 }
 
-#slideshowtext1 p, #slideshowtext2 p, #slideshowtext3 p {
+.slideshowtext p {
     margin: 0.3em 0 0.4em 0.1em;
     font-size: 1.2em;
 }
