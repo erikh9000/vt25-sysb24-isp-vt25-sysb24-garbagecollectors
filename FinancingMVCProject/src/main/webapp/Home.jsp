@@ -45,10 +45,18 @@
 						<button id="prev" class="slideshowbutton">❮</button>
 						<button id="next" class="slideshowbutton">❯</button>
 					</div>
-					<div id="slideshowtext">
-					<h2>Welcome to RapidAutos</h2>
-					<p>Your trusted partner for fast and automotive financing solutions.</p>
+					<div id="slideshowtext1">
+						<h2>Welcome to RapidAutos</h2>
+						<p>Your trusted partner for fast and automotive financing solutions.</p>
 					</div>
+					<div id="slideshowtext2">
+                        <h2>High-Quality Cars</h2>
+                        <p>We offer a wide range of luxurious top-end cars to suit your needs.</p>
+                    </div>
+                    <div id="slideshowtext3">
+                        <h2>Efficient and Reliable</h2>
+                        <p>Experience fast and reliable financing solutions for your automotive needs.</p>
+                    </div>
 				</div>
 				<div id="slideshowimages">
 					<img id="slideshowimage1" src="images/slideshow_1.png" alt="Car 1">

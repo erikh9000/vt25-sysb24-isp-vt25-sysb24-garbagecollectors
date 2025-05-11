@@ -72,19 +72,36 @@ body {
     border-radius: 4px;
 }
 
-#slideshowtext {
+#slideshowtext1 {
+	display: block;
     background-color: rgba(27, 25, 25, 0.86);
     color: white;
     padding: 16px 24px;
     overflow-y: auto;
 }
 
-#slideshowtext h2 {
+#slideshowtext2 {
+	display: none;
+    background-color: rgba(27, 25, 25, 0.86);
+    color: white;
+    padding: 16px 24px;
+    overflow-y: auto;
+}
+
+#slideshowtext3 {
+	display: none;;
+    background-color: rgba(27, 25, 25, 0.86);
+    color: white;
+    padding: 16px 24px;
+    overflow-y: auto;
+}
+
+#slideshowtext1 h2, #slideshowtext2 h2, #slideshowtext3 h2 {
     margin: 0.5em 0 0.5em 0.1em;
     font-size: 1.8em;
 }
 
-#slideshowtext p {
+#slideshowtext1 p, #slideshowtext2 p, #slideshowtext3 p {
     margin: 0.3em 0 0.4em 0.1em;
     font-size: 1.2em;
 }
