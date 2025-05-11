@@ -60,6 +60,16 @@ public class MainServlet extends HttpServlet {
 		//Handle the request based on operation:
 		String operation = request.getParameter("operation");
 		switch (operation) {
+			case "getstatistics":
+				System.out.println("MainServlet-getstatistics");
+				int customerCount = facade.countAllCustomers();
+				int financeAgreementCount = facade.countAllFinanceAgreements();
+				BigDecimal totalFinancingAmount = facade.getTotalSumOfFinanceAgreements();
+				
+				request.setAttribute("customerCount", customerCount);
+				request.setAttribute("financeAgreementCount", financeAgreementCount);
+				request.setAttribute("totalFinancingAmount", totalFinancingAmount);
+				break;
 			case "searchcustomer":
 				System.out.println("MainServlet-searchcustomer");
 				String customerNumber = request.getParameter("customerNumber");
@@ -161,8 +171,15 @@ public class MainServlet extends HttpServlet {
 				url = "/ErrorPage.jsp";
 		}
 		
-		RequestDispatcher dispatcher = getServletContext().getRequestDispatcher(url);
-		dispatcher.forward(request, response);
+		//Forward to the appropriate JSP page:
+		if (url != null) {
+			RequestDispatcher dispatcher = getServletContext().getRequestDispatcher(url);
+			dispatcher.forward(request, response);
+		} else {
+			response.setContentType("text/plain");
+			response.getWriter().println("Request processed successfully");
+		}
+		
 	}
 
 }
