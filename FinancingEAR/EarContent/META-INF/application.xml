@@ -4,26 +4,16 @@
   <module>
     <ejb>FinancingProject.jar</ejb>
   </module>
-<!--
-  <module>
-    <web>
-      <web-uri>TestClient.war</web-uri>
-      <context-root>TestClient</context-root>
-    </web>
-  </module>
--->
   <module>
     <web>
       <web-uri>FinancingMVCProject.war</web-uri>
       <context-root>FinancingMVCProject</context-root>
     </web>
   </module>
-  
   <module>
     <web>
       <web-uri>RestServerCustomerInfo.war</web-uri>
       <context-root>RestServerCustomerInfo</context-root>
     </web>
-    </module>
-  
+  </module>
 </application>

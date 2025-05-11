@@ -6,12 +6,13 @@
 
 <%
 FinanceAgreement financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
-ArrayList<Payment> payments = new ArrayList<Payment>();
+ArrayList<Payment> payments = (ArrayList<Payment>) request.getAttribute("payments");
 if (financeAgreement == null) {
 	response.sendRedirect("LoginPage.jsp");
 	pageContext.setAttribute("errorMessage", "No finance agreement found.");
 	return;
-} else {
+} else if (payments == null || payments.isEmpty()) {
+	payments = new ArrayList<Payment>();
 	payments.addAll(financeAgreement.getPayments());
 }
 %>
@@ -111,7 +112,7 @@ if (financeAgreement == null) {
 							<form action="MainServlet" method="post" id ="addPaymentForm">
 								<input name="operation" value="createpayment" type="hidden">
 								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-								<label for="amount">Amount</label><br>
+								<label for="amount">Amount ($)</label><br>
 								<input name="paymentAmount" type="text" autocomplete="off"><br>
 								<label for="date">Date</label><br>
 								<input name="paymentDate" type="date"><br>

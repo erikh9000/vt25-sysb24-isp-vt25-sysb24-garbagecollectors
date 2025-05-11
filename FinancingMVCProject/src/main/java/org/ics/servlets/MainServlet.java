@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
@@ -47,7 +48,9 @@ public class MainServlet extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		Customer customer;
 		String financeAgreementNumber;
+		ArrayList<FinanceAgreement> financeAgreements;
 		FinanceAgreement financeAgreement;
+		ArrayList<Payment> payments = new ArrayList<Payment>();
 		Payment payment;
 		BigDecimal paymentAmount;
 		LocalDate paymentDate;
@@ -61,9 +64,11 @@ public class MainServlet extends HttpServlet {
 				System.out.println("MainServlet-searchcustomer");
 				String customerNumber = request.getParameter("customerNumber");
 				customer = facade.getCustomerByNumber(customerNumber);
+				financeAgreements = facade.getFinanceAgreementsByCustomer(customer);
 				
 				if (customer != null) {
 					request.setAttribute("customer", customer);
+					request.setAttribute("financeAgreements", financeAgreements);
 					url = "/ShowAgreements.jsp";
 				} else {
 					request.setAttribute("errorMessage", "&#x26A0 Customer not found!");
@@ -75,9 +80,11 @@ public class MainServlet extends HttpServlet {
 				System.out.println("MainServlet-searchfinanceagreement");
 				financeAgreementNumber = request.getParameter("financeAgreementNumber");
 				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 				
 				if (financeAgreement != null) {
 					request.setAttribute("financeAgreement", financeAgreement);
+					request.setAttribute("payments", payments);
 					url = "/ShowPayments.jsp";
 				} else {
 					request.setAttribute("errorMessage", "Finance Agreement not found");
@@ -112,7 +119,9 @@ public class MainServlet extends HttpServlet {
 
 				//Reload the finance agreement to show updated payments:
 				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 				request.setAttribute("financeAgreement", financeAgreement);
+				request.setAttribute("payments", payments);
 				url = "/ShowPayments.jsp";
 				break;
 				
@@ -142,7 +151,9 @@ public class MainServlet extends HttpServlet {
 
 				//Reload the finance agreement to show updated payments:
 				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 				request.setAttribute("financeAgreement", financeAgreement);
+				request.setAttribute("payments", payments);
 				url = "/ShowPayments.jsp";
 				break;
 				

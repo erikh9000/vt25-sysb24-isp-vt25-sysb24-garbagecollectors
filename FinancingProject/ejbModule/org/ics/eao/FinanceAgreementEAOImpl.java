@@ -28,6 +28,8 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
     
     public FinanceAgreement createFinanceAgreement(FinanceAgreement financeAgreement) {
 		em.persist(financeAgreement);
+		em.flush();
+		em.clear();
 		return financeAgreement;
 		
 	}
@@ -62,6 +64,8 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 	
 	public FinanceAgreement updateFinanceAgreement(FinanceAgreement financeAgreement) {
 		em.merge(financeAgreement);
+		em.flush();
+		em.clear();
 		return financeAgreement;
 	}
 	

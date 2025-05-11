@@ -53,11 +53,15 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
     
     public Customer createCustomer(Customer customer) {
 		em.persist(customer);
+		em.flush();
+		em.clear();
 		return customer;
 	}
     
 	public Customer updateCustomer(Customer customer) {
 		em.merge(customer);
+		em.flush();
+		em.clear();
 		return customer;
 	}
 	
