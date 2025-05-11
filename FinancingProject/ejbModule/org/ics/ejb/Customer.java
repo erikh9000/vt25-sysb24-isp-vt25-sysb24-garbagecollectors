@@ -20,7 +20,8 @@ import jakarta.validation.constraints.NotNull;
 @Entity
 @NamedQueries({
 	@NamedQuery(name="Customer.findByNumber", query="SELECT c FROM Customer c WHERE c.number = :number"),
-	@NamedQuery(name = "Customer.findAll", query = "SELECT c FROM Customer c ORDER BY c.number ASC")
+	@NamedQuery(name = "Customer.findAll", query = "SELECT c FROM Customer c ORDER BY c.number ASC"),
+	@NamedQuery(name="Customer.countAll", query="SELECT COUNT(c) FROM Customer c")
 })
 @Table(name="Customer")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)

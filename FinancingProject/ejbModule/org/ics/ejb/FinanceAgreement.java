@@ -25,7 +25,13 @@ import jakarta.validation.constraints.NotNull;
 	@NamedQuery(name="FinanceAgreement.findByNumber",
 				query="SELECT f FROM FinanceAgreement f WHERE f.number = :number"),
 	@NamedQuery(name="FinanceAgreement.findAllByCustomer",
-				query="SELECT f FROM FinanceAgreement f WHERE f.customer = :customer ORDER BY f.number ASC")
+				query="SELECT f FROM FinanceAgreement f WHERE f.customer = :customer ORDER BY f.number ASC"),
+	@NamedQuery(name="FinanceAgreement.countAll",
+				query="SELECT COUNT(f) FROM FinanceAgreement f"),
+	@NamedQuery(name="FinanceAgreement.getTotalSum",
+				query="SELECT SUM(f.totalPayAmount) FROM FinanceAgreement f"),
+	@NamedQuery(name="FinanceAgreement.getTotalDebtByFinanceAgreement",
+				query="SELECT SUM(f.totalPayAmount) - SUM(p.amount) FROM FinanceAgreement f JOIN f.payments p WHERE f = :financeAgreement"),
 })
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)

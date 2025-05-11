@@ -133,4 +133,20 @@ public class Facade implements FacadeLocal {
 	public String generateNextCustomerNumber() {
 	    return customerEAO.getNextAvailableCustomerNumber();
 	}
+	
+	public int countAllCustomers() {
+		return customerEAO.countAll();
+	}
+	
+	public int countAllFinanceAgreements() {
+		return financeAgreementEAO.countAll();
+	}
+	
+	public BigDecimal getTotalSumOfFinanceAgreements() {
+		return financeAgreementEAO.getTotalSum();
+	}
+	
+	public BigDecimal getTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement) {
+		return financeAgreementEAO.getTotalDebt(financeAgreement);
+	}
 }

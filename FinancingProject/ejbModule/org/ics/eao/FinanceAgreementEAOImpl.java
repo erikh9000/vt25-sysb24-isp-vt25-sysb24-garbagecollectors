@@ -1,5 +1,6 @@
 package org.ics.eao;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
@@ -80,6 +81,35 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 		FinanceAgreement financeAgreement = findByNumber(number);
 		if (financeAgreement != null) {
 			em.remove(financeAgreement);
+		}
+	}
+	
+	public int countAll() {
+		try {
+			Long count = em.createNamedQuery("FinanceAgreement.countAll", Long.class).getSingleResult();
+			return count.intValue();
+		} catch (Exception e) {
+			return 0;
+		}
+	}
+	
+	public BigDecimal getTotalSum() {
+		try {
+			BigDecimal totalAmount = em.createNamedQuery("FinanceAgreement.getTotalSum", BigDecimal.class).getSingleResult();
+			return totalAmount;
+		} catch (Exception e) {
+			return BigDecimal.ZERO;
+		}
+	}
+	
+	public BigDecimal getTotalDebt(FinanceAgreement financeAgreement) {
+		try {
+			BigDecimal totalDebt = em.createNamedQuery("FinanceAgreement.getTotalDebtByFinanceAgreement", BigDecimal.class)
+					.setParameter("financeAgreement", financeAgreement)
+					.getSingleResult();
+			return totalDebt;
+		} catch (Exception e) {
+			return BigDecimal.ZERO;
 		}
 	}
 }

@@ -80,6 +80,15 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
 		
 	}
 	
+	public int countAll() {
+		try {
+			Long count = em.createNamedQuery("Customer.countAll", Long.class).getSingleResult();
+			return count.intValue();
+		} catch (Exception e) {
+			return 0;
+		}
+	}
+	
 	public String getNextAvailableCustomerNumber() {
         List<String> existingNumbers = em.createQuery("SELECT c.number FROM Customer c", String.class).getResultList();
 
