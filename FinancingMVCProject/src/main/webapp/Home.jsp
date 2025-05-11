@@ -40,6 +40,11 @@
 	</div>
 	<div id="main">
 		<div id="section">
+			<div id="statistics">
+                <p>10,000 current customers &check;</p>
+                <p>12,000 agreements signed &check;</p>
+                <p>$1,000,000 in financing &check;</p>
+            </div>
 			<div id="slideshow">
 				<div id="slideshowinterface">
 					<div id="slideshowcontrols">
