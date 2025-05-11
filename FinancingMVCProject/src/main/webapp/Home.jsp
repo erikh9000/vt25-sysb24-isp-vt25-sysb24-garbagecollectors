@@ -11,6 +11,7 @@
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
 <script src="js/home_slideshow.js"></script>
+<script src="js/home_statistics.js"></script>
 <link rel="stylesheet" type="text/css" href="css/home-style.css">
 <title>Home | RapidAutos</title>
 </head>
@@ -41,9 +42,9 @@
 	<div id="main">
 		<div id="section">
 			<div id="statistics">
-                <p>10,000 current customers &check;</p>
-                <p>12,000 agreements signed &check;</p>
-                <p>$1,000,000 in financing &check;</p>
+                <p id="totalcustomers">- current customers &check;</p>
+                <p id="totalagreements">- agreements signed &check;</p>
+                <p id="totalamount">- in financing &check;</p>
             </div>
 			<div id="slideshow">
 				<div id="slideshowinterface">

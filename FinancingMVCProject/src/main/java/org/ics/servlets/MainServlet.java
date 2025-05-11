@@ -23,29 +23,34 @@ import org.ics.facade.FacadeLocal;
 @WebServlet("/MainServlet")
 public class MainServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-	
+
 	@EJB
 	FacadeLocal facade;
-       
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public MainServlet() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
 
 	/**
-	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+	 * @see HttpServlet#HttpServlet()
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		
+	public MainServlet() {
+		super();
+		// TODO Auto-generated constructor stub
 	}
 
 	/**
-	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
+	 *      response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+
+	}
+
+	/**
+	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		String jsonString = null; // Placeholder for JSON response if needed
 		Customer customer;
 		String financeAgreementNumber;
 		ArrayList<FinanceAgreement> financeAgreements;
@@ -56,130 +61,130 @@ public class MainServlet extends HttpServlet {
 		LocalDate paymentDate;
 		LocalDate originalPaymentDate;
 		String url = null;
-		
-		//Handle the request based on operation:
+
+		// Handle the request based on operation:
 		String operation = request.getParameter("operation");
 		switch (operation) {
-			case "getstatistics":
-				System.out.println("MainServlet-getstatistics");
-				int customerCount = facade.countAllCustomers();
-				int financeAgreementCount = facade.countAllFinanceAgreements();
-				BigDecimal totalFinancingAmount = facade.getTotalSumOfFinanceAgreements();
-				
-				request.setAttribute("customerCount", customerCount);
-				request.setAttribute("financeAgreementCount", financeAgreementCount);
-				request.setAttribute("totalFinancingAmount", totalFinancingAmount);
-				break;
-			case "searchcustomer":
-				System.out.println("MainServlet-searchcustomer");
-				String customerNumber = request.getParameter("customerNumber");
-				customer = facade.getCustomerByNumber(customerNumber);
-				financeAgreements = facade.getFinanceAgreementsByCustomer(customer);
-				
-				if (customer != null) {
-					request.setAttribute("customer", customer);
-					request.setAttribute("financeAgreements", financeAgreements);
-					url = "/ShowAgreements.jsp";
-				} else {
-					request.setAttribute("errorMessage", "&#x26A0 Customer not found!");
-					url = "/LoginPage.jsp";
-				}
-				break;
-				
-			case "searchfinanceagreement":
-				System.out.println("MainServlet-searchfinanceagreement");
-				financeAgreementNumber = request.getParameter("financeAgreementNumber");
-				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-				
-				if (financeAgreement != null) {
-					request.setAttribute("financeAgreement", financeAgreement);
-					request.setAttribute("payments", payments);
-					url = "/ShowPayments.jsp";
-				} else {
-					request.setAttribute("errorMessage", "Finance Agreement not found");
-					url = "/ErrorPage.jsp";
-				}
-				break;
-				
-			case "createpayment":
-				System.out.println("MainServlet-createpayment");
-				financeAgreementNumber = request.getParameter("financeAgreementNumber");
-				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
-				
-				if (financeAgreement == null) {
-					request.setAttribute("errorMessage", "Finance Agreement not found");
-				} else {					
-					try {
-						paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
-					} catch (Exception e) {
-						request.setAttribute("errorMessage", "Invalid date format");
-						url = "/ShowPayments.jsp";
-						break;
-					}
-					
-					Payment newPayment = new Payment();
-					newPayment.setFinanceAgreement(financeAgreement);
-					newPayment.setAmount(paymentAmount);
-					newPayment.setDate(paymentDate);			
-					facade.createPayment(newPayment);
-				}				
-				
+		case "getstatistics":
+			System.out.println("MainServlet-getstatistics");
+			int customerCount = facade.countAllCustomers();
+			int financeAgreementCount = facade.countAllFinanceAgreements();
+			BigDecimal totalFinancingAmount = facade.getTotalSumOfFinanceAgreements();
 
-				//Reload the finance agreement to show updated payments:
-				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			//Create JSON response:
+			jsonString = String.format(
+					"{\"customerCount\": %d, \"financeAgreementCount\": %d, \"totalFinancingAmount\": \"%s\"}",
+					customerCount, financeAgreementCount, totalFinancingAmount.toString());
+			break;
+		case "searchcustomer":
+			System.out.println("MainServlet-searchcustomer");
+			String customerNumber = request.getParameter("customerNumber");
+			customer = facade.getCustomerByNumber(customerNumber);
+			financeAgreements = facade.getFinanceAgreementsByCustomer(customer);
+
+			if (customer != null) {
+				request.setAttribute("customer", customer);
+				request.setAttribute("financeAgreements", financeAgreements);
+				url = "/ShowAgreements.jsp";
+			} else {
+				request.setAttribute("errorMessage", "&#x26A0 Customer not found!");
+				url = "/LoginPage.jsp";
+			}
+			break;
+
+		case "searchfinanceagreement":
+			System.out.println("MainServlet-searchfinanceagreement");
+			financeAgreementNumber = request.getParameter("financeAgreementNumber");
+			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+
+			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
 				url = "/ShowPayments.jsp";
-				break;
-				
-			case "updatepayment":
-				System.out.println("MainServlet-updatepayment");
-				financeAgreementNumber = request.getParameter("financeAgreementNumber");
-				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-				
+			} else {
+				request.setAttribute("errorMessage", "Finance Agreement not found");
+				url = "/ErrorPage.jsp";
+			}
+			break;
+
+		case "createpayment":
+			System.out.println("MainServlet-createpayment");
+			financeAgreementNumber = request.getParameter("financeAgreementNumber");
+			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
+
+			if (financeAgreement == null) {
+				request.setAttribute("errorMessage", "Finance Agreement not found");
+			} else {
 				try {
-					originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
-					paymentDate = LocalDate.parse(request.getParameter("date"));
+					paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 				} catch (Exception e) {
 					request.setAttribute("errorMessage", "Invalid date format");
 					url = "/ShowPayments.jsp";
 					break;
 				}
-				
-				payment = facade.getPaymentByFinanceAgreementAndDate(financeAgreement, originalPaymentDate);
-				
-				if (payment == null) {		
-					request.setAttribute("errorMessage", "Payment not found");
-				} else {		
-					payment.setDate(paymentDate);					
-					facade.updatePayment(payment);
-				}
-								
 
-				//Reload the finance agreement to show updated payments:
-				financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-				request.setAttribute("financeAgreement", financeAgreement);
-				request.setAttribute("payments", payments);
+				Payment newPayment = new Payment();
+				newPayment.setFinanceAgreement(financeAgreement);
+				newPayment.setAmount(paymentAmount);
+				newPayment.setDate(paymentDate);
+				facade.createPayment(newPayment);
+			}
+
+			// Reload the finance agreement to show updated payments:
+			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			request.setAttribute("financeAgreement", financeAgreement);
+			request.setAttribute("payments", payments);
+			url = "/ShowPayments.jsp";
+			break;
+
+		case "updatepayment":
+			System.out.println("MainServlet-updatepayment");
+			financeAgreementNumber = request.getParameter("financeAgreementNumber");
+			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+
+			try {
+				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
+				paymentDate = LocalDate.parse(request.getParameter("date"));
+			} catch (Exception e) {
+				request.setAttribute("errorMessage", "Invalid date format");
 				url = "/ShowPayments.jsp";
 				break;
-				
-			default:
-				url = "/ErrorPage.jsp";
+			}
+
+			payment = facade.getPaymentByFinanceAgreementAndDate(financeAgreement, originalPaymentDate);
+
+			if (payment == null) {
+				request.setAttribute("errorMessage", "Payment not found");
+			} else {
+				payment.setDate(paymentDate);
+				facade.updatePayment(payment);
+			}
+
+			// Reload the finance agreement to show updated payments:
+			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			request.setAttribute("financeAgreement", financeAgreement);
+			request.setAttribute("payments", payments);
+			url = "/ShowPayments.jsp";
+			break;
+
+		default:
+			url = "/ErrorPage.jsp";
 		}
-		
-		//Forward to the appropriate JSP page:
+
+		// Forward to the appropriate JSP page:
 		if (url != null) {
 			RequestDispatcher dispatcher = getServletContext().getRequestDispatcher(url);
 			dispatcher.forward(request, response);
 		} else {
-			response.setContentType("text/plain");
-			response.getWriter().println("Request processed successfully");
+			response.setContentType("application/json");
+			response.setCharacterEncoding("UTF-8");
+			response.getWriter().write(jsonString);
 		}
-		
+
 	}
 
 }
