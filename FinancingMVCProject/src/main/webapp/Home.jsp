@@ -71,6 +71,11 @@
 					<img id="slideshowimage3" src="images/slideshow_3.png" alt="Car 3">
 				</div>
 			</div>
+			<div id="sectiontext">
+				<h2>So many possibilities</h2>
+				<p>Check out our services on the website and see how we can help you
+                    get the car of your dreams.</p>
+			</div>
 		</div>
 	</div>
 	<footer>
