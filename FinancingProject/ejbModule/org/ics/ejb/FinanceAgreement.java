@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Set;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -115,11 +116,22 @@ public class FinanceAgreement implements Serializable {
 		this.customer = customer;
 	}
 	
-	@OneToMany(mappedBy="financeAgreement", fetch=FetchType.EAGER)
+	@OneToMany(mappedBy="financeAgreement", fetch=FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
 	public Set<Payment> getPayments() {
 		return payments;
 	}
 	public void setPayments(Set<Payment> payments) {
 		this.payments = payments;
+	}
+	
+	//Function to calculate the remaining amount of the finance agreement based on the payments made:
+	public BigDecimal calculateRemainingAmount() {
+		BigDecimal totalPaid = BigDecimal.ZERO;
+		if (payments != null) {
+			for (Payment payment : payments) {
+				totalPaid = totalPaid.add(payment.getAmount());
+			}
+		}
+		return totalPayAmount.subtract(totalPaid);
 	}
 }

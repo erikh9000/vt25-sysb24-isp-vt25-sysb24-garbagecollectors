@@ -72,8 +72,11 @@ function refreshData(responseHtml) {
 	//Update part of the page with new payments list:
 	const updatedPaymentList = $(responseHtml).find('#innersection').html();
 	const updatedRemainingAmount = $(responseHtml).find('#remainingamount').text();
-	console.log(updatedRemainingAmount);
+	const updatedMonthlyAmount = $(responseHtml).find('#monthlyamount').text();
+	
 	$('#innersection').html(updatedPaymentList);
 	$('#remainingamount').text(updatedRemainingAmount);
+	$('#monthlyamount').text(updatedMonthlyAmount);
+	
 	attachEditListeners();
 }

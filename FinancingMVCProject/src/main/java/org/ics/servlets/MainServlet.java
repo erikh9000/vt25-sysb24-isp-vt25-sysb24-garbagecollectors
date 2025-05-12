@@ -9,7 +9,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
@@ -58,7 +60,8 @@ public class MainServlet extends HttpServlet {
 		ArrayList<Payment> payments = new ArrayList<Payment>();
 		Payment payment;
 		BigDecimal paymentAmount;
-		BigDecimal remainingAmount;
+		long remainingMonths;
+		BigDecimal newMonthlyPayment;
 		LocalDate paymentDate;
 		LocalDate originalPaymentDate;
 		String url = null;
@@ -98,12 +101,10 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
-				request.setAttribute("remainingAmount", remainingAmount);
 				url = "/ShowPayments.jsp";
 			} else {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
@@ -132,23 +133,33 @@ public class MainServlet extends HttpServlet {
 				newPayment.setFinanceAgreement(financeAgreement);
 				newPayment.setAmount(paymentAmount);
 				newPayment.setDate(paymentDate);
-				facade.createPayment(newPayment);
+				
+				financeAgreement.getPayments().add(newPayment);
+				
+				//Calculate a new monthly payment amount based on remaining months:
+				remainingMonths = ChronoUnit.MONTHS.between(LocalDate.now(), financeAgreement.getLastPayDate());
+				
+				//Avoid division by zero:
+				if (remainingMonths <= 0) {
+					remainingMonths = 1;
+				}
+				
+				newMonthlyPayment = financeAgreement.calculateRemainingAmount().divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
+				financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
+				facade.updateFinanceAgreement(financeAgreement);
 			}
 
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
-			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 
 		case "updatepayment":
 			System.out.println("MainServlet-updatepayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
-			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 
 			try {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
@@ -159,7 +170,8 @@ public class MainServlet extends HttpServlet {
 				break;
 			}
 
-			payment = facade.getPaymentByFinanceAgreementAndDate(financeAgreement, originalPaymentDate);
+			payment = facade.getPaymentByFinanceAgreementAndDate(facade.getFinanceAgreementByNumber(financeAgreementNumber),
+						originalPaymentDate);
 
 			if (payment == null) {
 				request.setAttribute("errorMessage", "Payment not found");
@@ -171,10 +183,8 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
-			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 
