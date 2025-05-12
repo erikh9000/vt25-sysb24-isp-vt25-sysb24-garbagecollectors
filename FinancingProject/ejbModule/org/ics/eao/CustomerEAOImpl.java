@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.ics.ejb.Customer;
+import org.ics.interceptors.ClassInterceptor;
 
 import jakarta.ejb.Stateless;
+import jakarta.interceptor.Interceptors;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
@@ -16,6 +18,7 @@ import jakarta.persistence.NonUniqueResultException;
  * Session Bean implementation class CustomerEAOImpl
  */
 @Stateless
+@Interceptors(ClassInterceptor.class)
 public class CustomerEAOImpl implements CustomerEAOLocal {
 	@PersistenceContext(unitName="IspEJBSql")
 	private EntityManager em;
