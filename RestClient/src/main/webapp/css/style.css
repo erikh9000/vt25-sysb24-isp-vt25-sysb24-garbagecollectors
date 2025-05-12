@@ -1,62 +1,109 @@
-@charset "UTF-8";
 body {
-  font-family: Arial, sans-serif;
-  padding: 30px;
-  background-color: #f8f8f8;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #ffffff; /* clean white */
+  color: #1a1a1a;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* Header - Dark Blue */
+.top-header {
+  background-color: #003366; /* dark blue */
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Layout */
+.main-container {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* Sidebar - Light Blue */
+.sidebar {
+  background-color: #e0ecf8; /* light clean blue */
+  width: 150px;
+  padding: 20px;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.home-link {
+  display: block;
+  background-color: #ffffff;
+  color: #003366;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  border: 1px solid #c2d6eb;
+}
+
+.home-link:hover {
+  background-color: #c2d6eb;
+  color: #003366;
+}
+
+/* Main Content Area */
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  padding: 40px;
+}
+
+/* Text + Form */
 h2 {
-  color: #333;
-}
-
-input, select, button {
-  padding: 8px;
-  margin-top: 10px;
-  font-size: 16px;
-  width: 100%;
-  box-sizing: border-box;
+  text-align: center;
+  color: #003366;
 }
 
 label {
+  font-weight: bold;
   display: block;
-  margin-top: 15px;
+  margin-top: 10px;
 }
 
-#formContainer {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  max-width: 450px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-}
-
-.readonly {
-  background-color: #eee;
-}
-
-.button-group {
-  margin-top: 20px;
-  display: flex;
-  justify-content: space-between;
-}
-
+/* Inputs and Buttons */
+select,
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="button"],
 button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  font-size: 16px;
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 0.9em;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+input[type="button"],
+button {
+  background-color: #005580; /* accent blue */
+  color: white;
+  border: none;
   cursor: pointer;
 }
 
-.label-error {
-  color: red;
-  font-weight: bold;
+input[type="button"]:hover,
+button:hover {
+  background-color: #003d66;
 }
 
-.invalid {
-  border: 2px solid red;
+/* Footer - Dark Blue */
+.bottom-footer {
+  background-color: #003366;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
 }
 
-input.invalid::placeholder,
-select.invalid option:first-child {
-  color: red;
-}
