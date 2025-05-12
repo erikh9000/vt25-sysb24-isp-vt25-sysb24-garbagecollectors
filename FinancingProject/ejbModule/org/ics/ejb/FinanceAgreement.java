@@ -31,7 +31,7 @@ import jakarta.validation.constraints.NotNull;
 	@NamedQuery(name="FinanceAgreement.getTotalSum",
 				query="SELECT SUM(f.totalPayAmount) FROM FinanceAgreement f"),
 	@NamedQuery(name="FinanceAgreement.getTotalDebtByFinanceAgreement",
-				query="SELECT SUM(f.totalPayAmount) - SUM(p.amount) FROM FinanceAgreement f JOIN f.payments p WHERE f = :financeAgreement"),
+				query="SELECT f.totalPayAmount - SUM(p.amount) FROM FinanceAgreement f JOIN f.payments p WHERE f = :financeAgreement GROUP BY f.totalPayAmount"),
 })
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)

@@ -58,6 +58,7 @@ public class MainServlet extends HttpServlet {
 		ArrayList<Payment> payments = new ArrayList<Payment>();
 		Payment payment;
 		BigDecimal paymentAmount;
+		BigDecimal remainingAmount;
 		LocalDate paymentDate;
 		LocalDate originalPaymentDate;
 		String url = null;
@@ -97,10 +98,12 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
+				request.setAttribute("remainingAmount", remainingAmount);
 				url = "/ShowPayments.jsp";
 			} else {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
@@ -135,8 +138,10 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
+			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 
@@ -166,8 +171,10 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			remainingAmount = facade.getTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
+			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 

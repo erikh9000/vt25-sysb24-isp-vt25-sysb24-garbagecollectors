@@ -1,3 +1,4 @@
+<%@page import="java.math.BigDecimal"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ page import="java.util.ArrayList"%>
@@ -7,6 +8,7 @@
 <%
 FinanceAgreement financeAgreement = (FinanceAgreement) request.getAttribute("financeAgreement");
 ArrayList<Payment> payments = (ArrayList<Payment>) request.getAttribute("payments");
+BigDecimal remainingAmount = (BigDecimal) request.getAttribute("remainingAmount");
 if (financeAgreement == null) {
 	response.sendRedirect("LoginPage.jsp");
 	pageContext.setAttribute("errorMessage", "No finance agreement found.");
@@ -82,6 +84,11 @@ if (financeAgreement == null) {
 									&#x24;<%=financeAgreement.getTotalPayAmount()%></p>
 							</div>
 							<div class="detailpair">
+								<p class="detailtitle">Remaining Amount</p>
+								<p class="detaildescription" id="remainingamount">
+									&#x24;<%=remainingAmount%></p>
+							</div>
+							<div class="detailpair">
 								<p class="detailtitle">Due Date</p>
 								<p class="detaildescription"><%=financeAgreement.getLastPayDate().toString()%></p>
 							</div>
@@ -94,7 +101,7 @@ if (financeAgreement == null) {
 							<div class="detailpair">
 								<p class="detailtitle">Monthly Amount</p>
 								<p class="detaildescription">
-									&#x24;<%=financeAgreement.getInterestRate()%></p>
+									&#x24;<%=financeAgreement.getMonthlyPayAmount()%></p>
 							</div>
 						</div>
 					</div>

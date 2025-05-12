@@ -68,7 +68,10 @@ function attachEditListeners() {
 
 function refreshData(responseHtml) {
 	//Update part of the page with new payments list:
-	const updatedContent = $(responseHtml).find('#innersection').html();
-	$('#innersection').html(updatedContent);
+	const updatedPaymentList = $(responseHtml).find('#innersection').html();
+	const updatedRemainingAmount = $(responseHtml).find('#remainingamount').text();
+	console.log(updatedRemainingAmount);
+	$('#innersection').html(updatedPaymentList);
+	$('#remainingamount').text(updatedRemainingAmount);
 	attachEditListeners();
 }
