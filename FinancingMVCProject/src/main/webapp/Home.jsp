@@ -34,8 +34,7 @@
 		<ul>
 			<li><a id="selectednav" href="Home.jsp">Home</a></li>
 			<li><a href="LoginPage.jsp">Payments</a></li>
-			<li><a
-				href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+			<li><a href="ContactPage.jsp">Contact</a></li>
 			<li><a href="AboutPage.jsp">About</a></li>
 		</ul>
 	</div>
