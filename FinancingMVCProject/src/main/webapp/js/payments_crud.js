@@ -14,6 +14,8 @@ function attachEditListeners() {
 			data: formData,
 			success: function(responseHtml) {
 				refreshData(responseHtml);
+				$('#addPaymentForm')[0].reset();
+				$('#addbutton').trigger('click');
 			}
 		});
 	});
