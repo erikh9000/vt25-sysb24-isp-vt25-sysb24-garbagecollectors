@@ -1,3 +1,4 @@
+let originalCustomer = null;
 $(document).ready(function() {
 	const path = window.location.pathname;
 
@@ -45,18 +46,15 @@ function fetchCustomers() {
 		dataType: "json",
 		contentType: "application/json; charset=utf-8",
 		success: function(data) {
-			$('#customerSelect').empty();
-			$('#customerSelect').append('<option value="">-- Välj en kund --</option>');
-
+			let optionsHtml = '<option value="">-- Välj en kund --</option>';
 			const customers = data.customers || data;
+
 			$.each(customers, function(i, customer) {
-				$('#customerSelect').append(
-					$('<option>', {
-						value: customer.custNo,
-						text: customer.custNo + " - " + customer.custName
-					})
-				);
+				optionsHtml += `<option value="${customer.custNo}">${customer.custNo} - ${customer.custName}</option>`;
 			});
+
+			$('#customerSelect').html(optionsHtml); 
+		
 		},
 		error: function(xhr, status, error) {
 			console.error("Fel vid hämtning av kunder:", error);
@@ -150,8 +148,25 @@ function updateCustomer() {
 		custPhoneNo: $('#phone').val(),
 		custAge: parseInt($('#age').val()),
 		custSalary: $('#salary').val() ? parseFloat($('#salary').val()) : null,
+		
+		};
+		
+		// Check if changes were made
+			const noChanges =
+				originalCustomer.custId === updatedCustomer.custId &&
+				originalCustomer.custName === updatedCustomer.custName &&
+				originalCustomer.custPhoneNo === updatedCustomer.custPhoneNo &&
+				originalCustomer.custAge === updatedCustomer.custAge &&
+				(
+					(originalCustomer.custSalary === null && updatedCustomer.custSalary === null) ||
+					(parseFloat(originalCustomer.custSalary) === updatedCustomer.custSalary)
+				);
 
-	};
+			if (noChanges) {
+				
+				return;
+			}
+
 
 	$.ajax({
 		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
