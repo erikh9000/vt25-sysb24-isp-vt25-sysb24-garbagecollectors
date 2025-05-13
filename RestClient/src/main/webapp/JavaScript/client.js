@@ -13,17 +13,45 @@ $(document).ready(function() {
 
 function initMainPage() {
 	fetchCustomers();
+	$('#customerSelect').on('change', function() {
+	    if ($(this).val()) {
+	        $(this).removeClass('invalid');
+	    }
+	});
 	$('#AddBtn').click(createCustomer);
 	$('#FindBtn').click(search);
 }
 
 function initUpdatePage() {
+	$('#name').on('input', function () {
+	    if ($(this).val().trim()) {
+	        $(this).removeClass('invalid');
+	    } else {
+	        $(this).addClass('invalid');
+	    }
+	});
+	$('#name, #phone, #salary, #age').on('input change', function () {
+	        $('#updateMessage').text('');
+			$('#deleteMessage').text('');
+	    });
+	generateAgeOptions();
 	fetchCustomerByNo();
 	$('#updateBtn').click(updateCustomer);
 	$('#deleteBtn').click(deleteCustomer);
 }
 
 function initCreatePage() {
+	$('#name').on('input', function () {
+	    if ($(this).val().trim()) {
+	        $(this).removeClass('invalid');
+	    }
+	});
+
+	$('#age').on('change', function () {
+	    if ($(this).val()) {
+	        $(this).removeClass('invalid');
+	    }
+	});
     generateAgeOptions();
     $('#createBtn').click(createNewCustomer);
 }
@@ -95,13 +123,7 @@ function createCustomer() {
 function createNewCustomer() {
     const nameField = $('#name');
     const ageField = $('#age');
-    const nameLabel = $('#label-name');
-    const ageLabel = $('#label-age');
     let valid = true;
-
-    // Återställ färg
-    nameField.removeClass('invalid');
-    ageField.removeClass('invalid');
 
     if (!nameField.val().trim()) {
         nameField.addClass('invalid');
@@ -133,7 +155,9 @@ function createNewCustomer() {
         },
         error: function (xhr) {
             alert("Fel vid skapande av kund.");
+			
         }
+		
     });
 }
 	
@@ -141,31 +165,62 @@ function createNewCustomer() {
 
 
 function updateCustomer() {
-	const customerNo = getQueryParam("custNo");
-	const updatedCustomer = {
-		custId: parseInt($('#custId').val()),
-		custName: $('#name').val(),
-		custPhoneNo: $('#phone').val(),
-		custAge: parseInt($('#age').val()),
-		custSalary: $('#salary').val() ? parseFloat($('#salary').val()) : null,
-		
-		};
-		
-		// Check if changes were made
-			const noChanges =
-				originalCustomer.custId === updatedCustomer.custId &&
-				originalCustomer.custName === updatedCustomer.custName &&
-				originalCustomer.custPhoneNo === updatedCustomer.custPhoneNo &&
-				originalCustomer.custAge === updatedCustomer.custAge &&
-				(
-					(originalCustomer.custSalary === null && updatedCustomer.custSalary === null) ||
-					(parseFloat(originalCustomer.custSalary) === updatedCustomer.custSalary)
-				);
+    const name = $('#name').val().trim();
+    const age = $('#age').val();
+    const updateMsg = $('#updateMessage');
+    let valid = true;
 
-			if (noChanges) {
-				
-				return;
-			}
+
+    // Validering
+    if (!name) {
+        $('#name').addClass('invalid');
+        valid = false;
+    }
+
+    if (!age) {
+        $('#age').addClass('invalid');
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    const updatedCustomer = {
+        custId: parseInt($('#custId').val()),
+        custName: name,
+        custPhoneNo: $('#phone').val(),
+        custAge: parseInt(age),
+        custSalary: $('#salary').val() ? parseFloat($('#salary').val()) : null
+    };
+
+    const noChanges =
+        originalCustomer.custId === updatedCustomer.custId &&
+        originalCustomer.custName === updatedCustomer.custName &&
+        originalCustomer.custPhoneNo === updatedCustomer.custPhoneNo &&
+        originalCustomer.custAge === updatedCustomer.custAge &&
+        (
+            (originalCustomer.custSalary === null && updatedCustomer.custSalary === null) ||
+            (parseFloat(originalCustomer.custSalary) === updatedCustomer.custSalary)
+        );
+
+    if (noChanges) {
+        updateMsg.text("*Inga uppdateringar gjorda");
+        return;
+    }
+
+    // Skicka uppdateringen
+    $.ajax({
+        url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + getQueryParam("custNo"),
+        method: "PUT",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify(updatedCustomer),
+        success: function() {
+            window.location.href = "Main.jsp";
+        },
+        error: function(xhr) {
+            alert("Fel vid uppdatering: " + xhr.responseText);
+        }
+    });
+}
 
 
 	$.ajax({
@@ -177,23 +232,21 @@ function updateCustomer() {
 			window.location.href = "Main.jsp";
 		},
 		error: function(xhr) {
-			alert("Fel vid uppdatering: " + xhr.responseText);
+			return;
 		}
 	});
-}
+
 
 
 function deleteCustomer() {
 	const customerNo = getQueryParam("custNo"); // Hämta kundnummer från URL
 	const totalDebt = parseFloat($('#debt').val());
+	const deleteMsg = $('#deleteMessage');
 	if (totalDebt > 0) {
-		alert("Kunden har en skuld och kan inte tas bort.");
+		deleteMsg.text("*Kund måste återbetalla sin skuld innan den kan tas bort.");
 		return;
 	}
-	if (!customerNo) {
-		alert("Kundnummer saknas.");
-		return;
-	}
+
 
 	$.ajax({
 		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
@@ -209,13 +262,16 @@ function deleteCustomer() {
 
 
 function search() {
-	const customerNo = $('#customerSelect').val();
+	const customerSelect = $('#customerSelect');
+	const customerNo = customerSelect.val();
+
 	if (!customerNo) {
-		alert("Vänligen välj en kund."); //endast test i början, kom ihåg att mats inte gillar alerts!!
+		customerSelect.addClass('invalid');
 		return;
+	} else {
+		customerSelect.removeClass('invalid');
 	}
 
-	// Navigera till update.jsp med kundnummer i query string
 	window.location.href = "Update.jsp?custNo=" + encodeURIComponent(customerNo);
 }
 
