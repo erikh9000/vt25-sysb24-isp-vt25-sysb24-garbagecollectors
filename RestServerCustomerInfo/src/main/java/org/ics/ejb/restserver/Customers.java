@@ -2,8 +2,11 @@ package org.ics.ejb.restserver;
 
 import jakarta.ejb.EJB;
 import jakarta.json.Json;
+import jakarta.json.JsonArrayBuilder;
 import jakarta.json.JsonObject;
+import jakarta.json.JsonObjectBuilder;
 import jakarta.json.JsonReader;
+import jakarta.json.JsonValue;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -84,9 +87,13 @@ public class Customers extends HttpServlet {
 				c.setNumber(custNo);
 				c = facade.createCustomer(c);
 			} catch (Exception e) {
-				System.out.println("duplicate key");
+	            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Kunde inte skapa kund: " + e.getMessage());
+	            return;
 			}
 			sendAsJson(response, c);
+		} else {
+			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Felaktig URL.");
+			return;
 		}
 	}
 
@@ -172,45 +179,51 @@ public class Customers extends HttpServlet {
 	}
 
 	private void sendAsJson(HttpServletResponse response, Object object) throws IOException {
-		response.setContentType("application/json; charset=UTF-8");
-		response.setCharacterEncoding("UTF-8");
-		PrintWriter out = response.getWriter();
+	    response.setContentType("application/json; charset=UTF-8");
+	    response.setCharacterEncoding("UTF-8");
+	    PrintWriter out = response.getWriter();
 
-		if (object instanceof Customer customer) {
-			BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
-			out.print("{");
-			out.print("\"custId\":" + customer.getId() + ",");
-			out.print("\"custNo\":\"" + customer.getNumber() + "\",");
-			out.print("\"custName\":\"" + customer.getName() + "\",");
-			out.print("\"custPhoneNo\":\"" + customer.getPhoneNumber() + "\",");
-			out.print("\"custSalary\":" + customer.getSalary() + ",");
-			out.print("\"custAge\":" + customer.getAge() + ",");
-			out.print("\"custTotalDebt\":" + totalDebt);
+	    if (object instanceof Customer customer) {
+	        BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
 
-			out.print("}");
-		} else if (object instanceof List<?> list) {
-			out.print("{\"customers\":[");
-			for (int i = 0; i < list.size(); i++) {
-				Customer c = (Customer) list.get(i);
-				BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
+	        JsonObjectBuilder builder = Json.createObjectBuilder()
+	            .add("custId", customer.getId())
+	            .add("custNo", customer.getNumber())
+	            .add("custName", customer.getName())
+	            .add("custPhoneNo", customer.getPhoneNumber())
+	            .add("custSalary", customer.getSalary() != null ? (JsonValue) customer.getSalary() : JsonValue.NULL)
+	            .add("custAge", customer.getAge())
+	            .add("custTotalDebt", totalDebt != null ? (JsonValue) totalDebt : JsonValue.NULL);
 
-				out.print("{");
-				out.print("\"custId\":" + c.getId() + ",");
-				out.print("\"custNo\":\"" + c.getNumber() + "\",");
-				out.print("\"custName\":\"" + c.getName() + "\",");
-				out.print("\"custPhoneNo\":\"" + c.getPhoneNumber() + "\",");
-				out.print("\"custSalary\":" + c.getSalary() + ",");
-				out.print("\"custAge\":" + c.getAge() + ",");
-				out.print("\"custTotalDebt\":" + totalDebt);
-				out.print("}");
+	        out.print(builder.build().toString());
 
-				if (i < list.size() - 1) {
-					out.print(",");
-				}
-			}
-			out.print("]}");
+	    } else if (object instanceof List<?> list) {
+	        JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
 
-		}
+	        for (Object obj : list) {
+	            if (obj instanceof Customer c) {
+	                BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
+
+	                JsonObject customerJson = Json.createObjectBuilder()
+	                    .add("custId", c.getId())
+	                    .add("custNo", c.getNumber())
+	                    .add("custName", c.getName())
+	                    .add("custPhoneNo", c.getPhoneNumber())
+	                    .add("custSalary", c.getSalary() != null ? (JsonValue) c.getSalary() : JsonValue.NULL)
+	                    .add("custAge", c.getAge())
+	                    .add("custTotalDebt", totalDebt != null ? (JsonValue) totalDebt : JsonValue.NULL)
+	                    .build();
+
+	                arrayBuilder.add(customerJson);
+	            }
+	        }
+
+	        JsonObject result = Json.createObjectBuilder()
+	            .add("customers", arrayBuilder)
+	            .build();
+
+	        out.print(result.toString());
+	    }
 	}
 
 	private Customer parseJsonCustomer(BufferedReader br) {

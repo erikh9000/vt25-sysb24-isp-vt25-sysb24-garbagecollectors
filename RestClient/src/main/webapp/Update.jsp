@@ -24,7 +24,7 @@
 	<div class="main-container">
 
 		<aside class="sidebar">
-			<a href="Main.jsp" class="home-link">🏠 Start</a>
+			<a href="Main.jsp" class="home-link">Start</a>
 		</aside>
 
 		<section class="content">

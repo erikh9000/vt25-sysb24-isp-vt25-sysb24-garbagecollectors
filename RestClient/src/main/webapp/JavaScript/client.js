@@ -223,20 +223,6 @@ function updateCustomer() {
 }
 
 
-	$.ajax({
-		url: "http://localhost:8080/RestServerCustomerInfo/Customers/" + customerNo,
-		method: "PUT",
-		contentType: "application/json; charset=utf-8",
-		data: JSON.stringify(updatedCustomer),
-		success: function() {
-			window.location.href = "Main.jsp";
-		},
-		error: function(xhr) {
-			return;
-		}
-	});
-
-
 
 function deleteCustomer() {
 	const customerNo = getQueryParam("custNo"); // Hämta kundnummer från URL
