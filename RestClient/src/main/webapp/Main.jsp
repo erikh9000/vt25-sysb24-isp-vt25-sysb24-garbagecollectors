@@ -11,8 +11,14 @@
 <body>
 
   <header class="top-header">
-    <h1>Admin Group</h1>
-  </header>
+  <div class="header-left">
+    <img src="Images/logo.png" alt="Logotyp" class="logo">
+  </div>
+  <div class="header-text">
+    <h1>Customer Management</h1>
+    <p class="subtitle">Effektiv hantering av kunddata</p>
+  </div>
+</header>
 
   <div class="main-container">
     
@@ -37,9 +43,16 @@
 
   </div>
 
-  <footer class="bottom-footer">
-    ©GarbageCollectors
-  </footer>
+ <footer class="bottom-footer">
+  <div class="footer-content">
+    <div>
+      © 2025 GarbageCollectors | Adminsystem v1.0
+    </div>
+    <div>
+      Kontakt: <a href="mailto:support@garbagecollectors.se">support@garbagecollectors.se</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

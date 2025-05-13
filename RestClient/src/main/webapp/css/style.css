@@ -1,19 +1,62 @@
-body {
+html, body {
+  height: 100%;
   margin: 0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #ffffff; /* clean white */
+  background-color: #ffffff;
   color: #1a1a1a;
-  height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden; /* Förhindra global scroll */
 }
 
-/* Header - Dark Blue */
+body {
+  flex: 1;
+}
+
 .top-header {
-  background-color: #003366; /* dark blue */
+  background-color: #153c6e;
   color: #fff;
-  text-align: center;
-  padding: 20px;
+  padding: 10px 40px;
+  display: flex;
+  align-items: center;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.header-left {
+  width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.logo {
+  height: 35px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-left: -25px;
+}
+
+.header-text {
+  display: flex;
+  margin-left: 20px;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 1.6em;
+  font-weight: bold;
+}
+
+.header-text .subtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.95em;
+  color: #c0e0ff;
 }
 
 /* Layout */
@@ -21,14 +64,18 @@ body {
   flex: 1;
   display: flex;
   min-height: 0;
+  overflow: hidden;
 }
 
-/* Sidebar - Light Blue */
+/* Sidebar - scrollbar vid behov */
 .sidebar {
-  background-color: #e0ecf8; /* light clean blue */
+  background-color: #e0ecf8;
   width: 150px;
+  min-width: 150px;
   padding: 20px;
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .home-link {
@@ -48,13 +95,18 @@ body {
   color: #003366;
 }
 
-/* Main Content Area */
+/* Main Content Area - scrollbar vid behov */
 .content {
   flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px;
+  box-sizing: border-box;
   display: flex;
+  flex-direction: column;
   justify-content: start;
   align-items: start;
-  padding: 40px;
+  min-width: 0;
 }
 
 /* Text + Form */
@@ -87,7 +139,7 @@ button {
 
 input[type="button"],
 button {
-  background-color: #005580; /* accent blue */
+  background-color: #005580;
   color: white;
   border: none;
   cursor: pointer;
@@ -98,12 +150,48 @@ button:hover {
   background-color: #003d66;
 }
 
-/* Footer - Dark Blue */
+/* Footer - synlig alltid */
 .bottom-footer {
-  background-color: #003366;
-  color: #fff;
+  background-color: #1c3b6e;
+  padding: 20px;
+  color: white;
+  font-size: 0.85em;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
   text-align: center;
-  padding: 15px;
-  font-size: 0.9em;
 }
 
+.bottom-footer a {
+  color: #c0e0ff;
+  text-decoration: underline;
+}
+
+/* Felmeddelanden */
+input.invalid, select.invalid {
+  border: 2px solid red !important;
+  background-color: #fff0f0;
+}
+
+.button-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.button-container button {
+  width: 100%;
+}
+
+.msg-absolute {
+  position: absolute;
+  left: 105%;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cc0000;
+  font-size: 0.85em;
+  font-weight: normal;
+  white-space: nowrap;
+}
