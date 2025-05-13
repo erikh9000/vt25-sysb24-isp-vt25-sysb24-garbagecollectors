@@ -4,8 +4,11 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import org.ics.listeners.PaymentListener;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,6 +22,7 @@ import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@EntityListeners(PaymentListener.class)
 @NamedQueries({
 	@NamedQuery(name="Payment.findByAgreementAndDate",
 				query="SELECT p FROM Payment p WHERE p.financeAgreement = :financeAgreement AND p.date = :date"),

@@ -4,8 +4,11 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Set;
 
+import org.ics.listeners.CustomerListener;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,6 +21,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@EntityListeners(CustomerListener.class)
 @NamedQueries({
 	@NamedQuery(name="Customer.findByNumber", query="SELECT c FROM Customer c WHERE c.number = :number"),
 	@NamedQuery(name = "Customer.findAll", query = "SELECT c FROM Customer c ORDER BY c.number ASC"),
