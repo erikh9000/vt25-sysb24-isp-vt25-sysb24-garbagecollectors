@@ -10,7 +10,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
 <link rel="stylesheet" type="text/css" href="css/about-style.css">
-<title>About</title>
+<title>About | RapidAutos</title>
 </head>
 <body>
 <!-- Header and navigation bar -->
@@ -28,7 +28,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 	     <ul>
 	         <li><a href="Home.jsp">Home</a></li>
 	         <li><a href="LoginPage.jsp">Payments</a></li>
-	         <li><a href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+	         <li><a href="ContactPage.jsp">Contact</a></li>
 	         <li><a id="selectednav" href="AboutPage.jsp">About</a></li>
 	     </ul>
 </div>

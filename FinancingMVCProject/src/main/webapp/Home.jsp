@@ -34,8 +34,7 @@
 		<ul>
 			<li><a id="selectednav" href="Home.jsp">Home</a></li>
 			<li><a href="LoginPage.jsp">Payments</a></li>
-			<li><a
-				href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+			<li><a href="ContactPage.jsp">Contact</a></li>
 			<li><a href="AboutPage.jsp">About</a></li>
 		</ul>
 	</div>
@@ -71,6 +70,7 @@
 					<img id="slideshowimage3" src="images/slideshow_3.png" alt="Car 3">
 				</div>
 			</div>
+			<hr class="horizontaldivider">			
 			<div id="sectiontext">
 				<h2>So many possibilities</h2>
 				<p>Check out our services on the website and see how we can help you

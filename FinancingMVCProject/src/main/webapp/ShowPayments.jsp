@@ -1,3 +1,4 @@
+<%@page import="java.math.BigDecimal"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ page import="java.util.ArrayList"%>
@@ -57,8 +58,7 @@ if (financeAgreement == null) {
 		<ul>
 			<li><a href="Home.jsp">Home</a></li>
 			<li><a id="selectednav" href="LoginPage.jsp">Payments</a></li>
-			<li><a
-				href="FinancingMVCProject/MainServlet?operation=addcustomer">Contact</a></li>
+			<li><a href="ContactPage.jsp">Contact</a></li>
 			<li><a href="AboutPage.jsp">About</a></li>
 		</ul>
 	</div>
@@ -83,6 +83,11 @@ if (financeAgreement == null) {
 									&#x24;<%=financeAgreement.getTotalPayAmount()%></p>
 							</div>
 							<div class="detailpair">
+								<p class="detailtitle">Remaining Amount</p>
+								<p class="detaildescription" id="remainingamount">
+									&#x24;<%=financeAgreement.calculateRemainingAmount()%></p>
+							</div>
+							<div class="detailpair">
 								<p class="detailtitle">Due Date</p>
 								<p class="detaildescription"><%=financeAgreement.getLastPayDate().toString()%></p>
 							</div>
@@ -94,8 +99,8 @@ if (financeAgreement == null) {
 							</div>
 							<div class="detailpair">
 								<p class="detailtitle">Monthly Amount</p>
-								<p class="detaildescription">
-									&#x24;<%=financeAgreement.getInterestRate()%></p>
+								<p class="detaildescription" id="monthlyamount">
+									&#x24;<%=financeAgreement.getMonthlyPayAmount()%></p>
 							</div>
 						</div>
 					</div>

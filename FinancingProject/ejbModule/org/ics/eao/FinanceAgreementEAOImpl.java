@@ -5,8 +5,10 @@ import java.util.ArrayList;
 
 import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
+import org.ics.interceptors.ClassInterceptor;
 
 import jakarta.ejb.Stateless;
+import jakarta.interceptor.Interceptors;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.NoResultException;
@@ -16,6 +18,7 @@ import jakarta.persistence.NonUniqueResultException;
  * Session Bean implementation class FinanceAgreementEAOImpl
  */
 @Stateless
+@Interceptors(ClassInterceptor.class)
 public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 	@PersistenceContext(unitName="IspEJBSql")
 	private EntityManager em;

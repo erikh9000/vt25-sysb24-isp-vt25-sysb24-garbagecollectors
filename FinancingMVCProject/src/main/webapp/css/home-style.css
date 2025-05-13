@@ -149,8 +149,16 @@ body {
     display: none;
 }
 
+.horizontaldivider {
+	display: block;
+    width: 90%;
+    height: 1px;
+    background-color: rgb(205, 205, 205);
+    margin: 40px auto 0 auto;
+}
+
 #sectiontext {
-	margin: 65px auto 10px auto;
+	margin: 25px auto 10px auto;
 	max-width: 95%;
 }
 

@@ -2,7 +2,7 @@ $(document).ready(attachEditListeners);
 
 function attachEditListeners() {
 	//Listner submitting the "Add Payment" form:
-	$('#addPaymentForm').on('submit', function(e) {
+	$('#addPaymentForm').off('submit').on('submit', function(e) {
 		//Prevent the default form submission:
 		e.preventDefault();
 
@@ -14,12 +14,14 @@ function attachEditListeners() {
 			data: formData,
 			success: function(responseHtml) {
 				refreshData(responseHtml);
+				$('#addPaymentForm')[0].reset();
+				$('#addbutton').trigger('click');
 			}
 		});
 	});
 
     //Listner submitting the "Edit Payment" form:
-	$('.editform').on('submit', function(e) {
+	$('.editform').off('submit').on('submit', function(e) {
 		//Prevent the default form submission:
 		e.preventDefault();
 
@@ -36,7 +38,7 @@ function attachEditListeners() {
 	});
 	
 	//Listner for the "Edit" button:
-	$(".editbutton").on("click", function() {
+	$(".editbutton").off('click').on("click", function() {
 		//Find all elements:
 		const $button = $(this);
 		const $paymentDateDetail = $button.closest(".paymentrow").find(".paymentdatedetail");
@@ -51,7 +53,7 @@ function attachEditListeners() {
     });
 	
 	//Listner for the "Cancel" button:
-	$(".editcancel").on("click", function(e) {		
+	$(".editcancel").off('click').on("click", function(e) {		
         //Find all elements:
 		const $form = $(this).closest(".editform");
         const $button = $form.closest(".paymentrow").find(".editbutton");
@@ -68,7 +70,13 @@ function attachEditListeners() {
 
 function refreshData(responseHtml) {
 	//Update part of the page with new payments list:
-	const updatedContent = $(responseHtml).find('#innersection').html();
-	$('#innersection').html(updatedContent);
+	const updatedPaymentList = $(responseHtml).find('#innersection').html();
+	const updatedRemainingAmount = $(responseHtml).find('#remainingamount').text();
+	const updatedMonthlyAmount = $(responseHtml).find('#monthlyamount').text();
+	
+	$('#innersection').html(updatedPaymentList);
+	$('#remainingamount').text(updatedRemainingAmount);
+	$('#monthlyamount').text(updatedMonthlyAmount);
+	
 	attachEditListeners();
 }

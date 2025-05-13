@@ -10,14 +10,17 @@ import org.ics.eao.PaymentEAOLocal;
 import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
 import org.ics.ejb.Payment;
+import org.ics.interceptors.ClassInterceptor;
 
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
+import jakarta.interceptor.Interceptors;
 
 /**
  * Session Bean implementation class Facade
  */
 @Stateless
+@Interceptors(ClassInterceptor.class)
 public class Facade implements FacadeLocal {
 	@EJB
 	CustomerEAOLocal customerEAO;

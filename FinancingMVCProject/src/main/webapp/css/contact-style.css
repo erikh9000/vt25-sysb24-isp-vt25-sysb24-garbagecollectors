@@ -1,0 +1,260 @@
+@charset "UTF-8";
+
+/* CSS Document */
+body {
+    background-color: rgb(205, 205, 205);
+    background-position: center;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    color: white;
+    padding: 0px;
+    margin: 0px;
+    min-height: 100vh;
+}
+
+#section {
+    background: rgb(251, 251, 251);
+    color: black;
+    box-shadow: 0px 0px 10px 0px black;
+    width: 1394px;
+    min-width: 60%;
+    max-width: calc(96vw - 44px);
+    padding: 0 0 22px 0;
+  	margin-left: auto;
+  	margin-right: auto;
+  	margin-top: 50px;
+  	margin-bottom: 30px;
+  	border-radius: 8px;
+}
+
+#section h1 {
+	display: inline-block;
+	width: calc(100% - 2em);
+    font-size: 2.8em;
+    text-align: left;
+    margin: 0.3em 0 0.6em 0;
+    padding: 0.075em 1em;
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+#infocontainer {
+	width: 100%;
+	display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-around;;
+    align-items: stretch;
+    gap: 0;
+    margin: 10px 0 5px 0;
+}
+
+.infosection {
+	overflow: hidden;
+	width: 42%;
+    text-align: center;
+}
+
+#postsection p {
+    font-size: 1.2em;
+    margin: 0.1em 0 0 0.1em;
+    word-break: break-word;
+}
+
+.infosection h2 {
+	font-weight: normal;
+	text-decoration: underline;
+    font-size: 2em;
+    margin: 0.1em 0 0.3em 0.1em;
+}
+
+.infotext {
+	overflow: hidden;
+	width: fit-content;
+	margin: 0 auto;
+}
+
+.infosymbol {
+	float: left;
+    font-size: 1.8em;
+    margin: 0 0.2em 0 0;
+}
+
+.infolink {
+	float: left;
+    font-size: 1.2em;
+    margin: 0.3em 0;
+}
+
+.verticaldivider {
+	display: block;
+    width: 1px;
+    background-color: rgb(205, 205, 205);
+    margin: 0px 10px 0px 10px;
+}
+
+.horizontaldivider {
+	display: none;
+    width: 90%;
+    height: 1px;
+    background-color: rgb(205, 205, 205);
+    margin: 0 auto;
+}
+
+header {
+	height: fit-content;
+	display: flex;
+	flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0;
+	background-color: rgb(252, 252, 249);
+	color: black;
+}
+
+#logo {
+    width: fit-content;
+}
+
+#logo img {
+    width: 24em;
+    height: auto;
+    max-width: calc(100% - 20px);
+    max-height: 100%;
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+#weather {
+	height: 100%;
+	max-width: 19.4em;
+	padding: 0 10px 0 10px;
+	background-color: rgba(255, 255, 255, 0.4);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 0 10px;
+}
+
+#weathericon {
+	opacity: 0;
+    width: 4.7em;
+    grid-row: 1 / span 2;
+}
+
+#weathername {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 0 10px 0 0;
+}
+
+#weatherdescription {
+    font-size: 1.4em;
+    margin: auto 0 0 0;
+}
+
+#weatherlocation {
+    font-size: 1.2em;
+    margin: 1px 0 auto 0;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+#navbar {
+    background-color: rgb(74, 12, 107);
+    color: white;
+    padding: 0px;
+    height: fit-content;
+}
+
+#navbar ul {
+    list-style-type: none;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    max-width: fit-content;
+  	margin-left: auto;
+  	margin-right: auto;
+}
+
+#navbar li {
+    float: left;
+}
+
+#navbar li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 1.15em;
+    text-decoration: none;
+}
+
+#selectednav {
+    background-color: rgb(116, 18, 169);
+}
+
+#navbar li a:hover {
+    background-color: #111;
+}
+
+footer {
+    background-color: rgb(74, 12, 107);
+    color: white;
+    text-align: center;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.footercolumn {
+    padding: 10px;
+    margin: 0px;
+    text-align: center;
+    font-size: 1em;
+}
+
+@media (max-width: 640px) {
+	.verticaldivider {
+        display: none;
+    }
+    
+    .horizontaldivider {
+        display: block;
+    }
+	
+	#section {
+	    width: 1394px;
+		padding: 0 0 22px 0;
+	}
+	
+	#infocontainer {
+        flex-direction: column;
+        margin: 0 0 5px 0;
+    }
+    
+    .infotext {
+    	display: flex;
+    	justify-content: center;
+    	flex-direction: column;
+    	align-items: center;
+    }
+    
+    .infolink, #postsection p {
+    	word-break: break-all;
+    }
+    
+    .infosection {
+        width: 90%;
+        margin: 20px auto 20px auto;
+    }
+    
+    #section h1 {
+    	margin: 0em 0 0.2em 0;
+    	padding: 0.3em 0;	
+    	width: 100%;
+    	text-align: center;
+    	font-size: 3em;
+    	word-break: break-all;
+    }
+}
