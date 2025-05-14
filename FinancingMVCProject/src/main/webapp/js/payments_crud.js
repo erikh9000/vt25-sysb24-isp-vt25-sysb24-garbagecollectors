@@ -3,8 +3,40 @@ $(document).ready(attachEditListeners);
 function attachEditListeners() {
 	//Listner submitting the "Add Payment" form:
 	$('#addPaymentForm').off('submit').on('submit', function(e) {
+		var amountError = false;
+		var dateError = false;
+		$('#amounterror').text("");
+		$('#dateerror').text("");
+		$('#paymentamountinput').css('border', '2px solid rgb(29, 29, 29)');
+		$('#paymentdateinput').css('border', '2px solid rgb(29, 29, 29)');
+		
 		//Prevent the default form submission:
 		e.preventDefault();
+		
+		//Validate form fields:
+		const amount = $('#paymentamountinput').val();
+		const date = $('#paymentdateinput').val();
+		
+		if (amount === "" || isNaN(amount)) {
+			$('#amounterror').text("Enter a payment amount.");
+			$('#paymentamountinput').css('border', '2px solid red');
+            amountError = true;
+        } else if (amount <= 0) {
+            $('#amounterror').text("Enter a positive amount.");
+			$('#paymentamountinput').css('border', '2px solid red');
+            amountError = true;
+        }
+		
+		if (date === "") {
+			$('#dateerror').text("Enter a date.");
+			$('#paymentdateinput').css('border', '2px solid red');
+            dateError = true;
+        }
+		
+		if 	(amountError || dateError) {
+            //If there are errors, return early:
+            return false;
+        }
 
 		const formData = $(this).serialize();
 
@@ -16,6 +48,18 @@ function attachEditListeners() {
 				refreshData(responseHtml);
 				$('#addPaymentForm')[0].reset();
 				$('#addbutton').trigger('click');
+			},
+			error: function(xhr) {
+				//Assume non-unique date caused failure:
+				const responseText = xhr.responseText;
+				
+				//Check if this is caused by a UQ key violation:
+				if (responseText.includes("duplicate key")) {
+					$('#dateerror').text("Choose a unique date.");
+					$('#paymentdateinput').css('border', '2px solid red');
+				} else {
+					alert("An unexpected error occurred.");
+				}
 			}
 		});
 	});
@@ -26,6 +70,16 @@ function attachEditListeners() {
 		e.preventDefault();
 
 		const formData = $(this).serialize();
+		
+		//Validate form fields:
+		const date = $(this).find('.editdate').val();
+		
+		if (date === "") {
+			$(this).find('.editdateerror').text("Enter a date.");
+			$(this).find('.editdate').css('border-color', 'red');
+			$(this).find('.editdate').css('border-style', 'solid');
+			return false;
+        }
 
 		$.ajax({
 			url: 'MainServlet',
@@ -58,6 +112,15 @@ function attachEditListeners() {
 		const $form = $(this).closest(".editform");
         const $button = $form.closest(".paymentrow").find(".editbutton");
         const $paymentDateDetail = $form.closest(".paymentrow").find(".paymentdatedetail");
+		
+		//Clear any error messages:
+	    $form.find('.editdateerror').text("");
+		$form.find('.editdate').css('border-color', 'black');
+		$form.find('.editdate').css('border-style', 'inset');
+		
+		//Reset to the orginal date (originalPaymentDate):
+	    const originalPaymentDate = $form.find('.originalpaymentdate').val();
+		$form.find('.editdate').val(originalPaymentDate);
         
         //Set display: block for the edit button and payment date detail:
         $button.show();

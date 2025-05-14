@@ -118,7 +118,7 @@ public class MainServlet extends HttpServlet {
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 
-			if (financeAgreement == null) {
+			if (financeAgreement == null || paymentAmount == null) {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
 			} else {
 				try {
