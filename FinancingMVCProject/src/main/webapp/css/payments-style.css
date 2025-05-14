@@ -2,7 +2,7 @@
 
 /* CSS Document */
 body {
-	background-color: rgb(205, 205, 205);
+    background-color: rgb(205, 205, 205);
     background-position: center;
     display: grid;
     grid-template-rows: auto auto 1fr auto;
@@ -13,8 +13,9 @@ body {
 }
 
 #titlebar {
-    background-color: rgb(65, 65, 65);
-    color: white;
+    background: rgb(240, 240, 240);
+    color: black;
+    box-shadow: 0px 0px 10px 0px black;
     width: calc(100% - 340px);
     min-width: 80%;
     max-width: 2300px;
@@ -54,7 +55,9 @@ body {
 }
 
 #paymentslistitem {
-    background-color: rgb(65, 65, 65);
+    background: rgb(251, 251, 251);
+    color: black;
+    box-shadow: 0px 0px 10px 0px black;
     box-sizing: border-box;
     width: 610px;
     min-width: 47vw;
@@ -66,7 +69,9 @@ body {
 }
 
 #detailslistitem {
-    background-color: rgb(65, 65, 65);
+    background: rgb(251, 251, 251);
+    color: black;
+    box-shadow: 0px 0px 10px 0px black;
     box-sizing: border-box;
     width: 400px;
     min-width: 30vw;
@@ -94,7 +99,7 @@ body {
 }
 
 .divider {
-	border-top: 0.125em solid white;
+	border-top: 0.125em solid rgb(92, 92, 92);
     margin: 0.2em 0 1em 0;
 }
 
@@ -113,13 +118,13 @@ body {
     margin: 0px;
     padding: 0px;
     font-size: 1.4em;
-    color: white;
+    color: black;
     font-weight: bold;
 }
 
 .detaildescription {
     font-size: 1.3em;
-    color: white;
+    color: black;
 	margin: 0 0 0 0;
 }
 
@@ -134,6 +139,7 @@ body {
 }
 
 #innersection {
+	background-color: rgb(235, 235, 235);
 	display: flex;
 	flex-direction: column;
     flex: 1;
@@ -142,7 +148,7 @@ body {
     width: calc(100% - 80px);
     min-width: 106px;
     margin: 0 auto 20px auto;
-    border: 0.15em solid white;
+    border: 0.2em solid rgb(92, 92, 92);
     border-radius: 8px;
 }
 
@@ -167,13 +173,14 @@ body {
     flex-direction: column;
     position: relative;
     width: 100%;
-    background: rgb(96, 96, 96);
+    background-color: white;;
     max-width: 94vw;
     margin: 0 auto 0 auto;
     border-radius: 8px;
     box-sizing: border-box;
     overflow: hidden;
     padding: 28px 20px 28px 20px;
+    border: 2px solid black;
 }
 
 .paymentrow {
@@ -209,7 +216,7 @@ body {
     max-width: calc(100% - 0.5em);
 	height: 0;
 	width: 300px;
-	background-color: rgb(206, 194, 235);
+	background-color: rgb(228, 221, 243);
 	border-left: 3px solid rgb(74, 12, 107);
 	border-right: 3px solid rgb(74, 12, 107);
 	border-bottom: 0;
@@ -223,13 +230,13 @@ body {
 #addpaymentcontainer label {
     font-size: 1.4em;
     margin: 0.5em 0 0 0;
-    text-shadow: 1px 1px 4px black;
+    text-shadow: 0px 0px 4px white;
 }
 
 #addpaymentcontainer input, #submitbutton {
 	width: 160px;
 	max-width: calc(100% - 0.5em);
-    margin: 0px 0px 20px 0px;
+    margin: 0px 0px 4px 0px;
     border: 2px solid rgb(29, 29, 29);
     border-radius: 5px;
     font-size: 1.6em;
@@ -240,11 +247,22 @@ body {
     color: white;
     width: fit-content;
     padding: 7px 30px;
-	margin: 25px 0 0 0;
+	margin: 10px 0 0 0;
     border: none;
     border-radius: 5px;
     font-size: 1.3em;
     cursor: pointer;
+}
+
+#amounterror, #dateerror {
+    color: rgb(255, 0, 0);
+    width: 100%;
+    padding: 0;
+    margin: 0 0 3px 0;
+    border-radius: 5px;
+    font-size: 1.3em;
+    height: 1.2em;
+    word-break: break-word;
 }
 
 .paymentamounttitle {
@@ -302,7 +320,7 @@ body {
 .editdate {
 	float: left;
     font-size: 1.4em;
-    margin: 11px 20px 0 0;
+    margin: 11px 8px 0 0;
     padding: 0px;
     text-align: center;
 }
@@ -331,6 +349,16 @@ body {
     border-radius: 5px;
     font-size: 1.1em;
     cursor: pointer;
+}
+
+.editdateerror {
+	float: left;
+    color: rgb(255, 0, 0);
+    padding: 0;
+    margin: 11px 12px 0 0;
+    border-radius: 5px;
+    font-size: 1.4em;
+    word-break: break-word;
 }
 
 #errorMessage {
@@ -505,6 +533,10 @@ footer {
 	.editcancel {
         margin: 10px 6px 0 0;
     }
+    
+    .editdateerror {
+        margin-top: 14.1px;
+    }
 }
 
 @media (max-width: 430px) {
@@ -548,5 +580,9 @@ footer {
     
     .editsubmit {
         font-size: 0.75em;
+    }
+    
+    .editdateerror {
+        font-size: 1em;
     }
 }

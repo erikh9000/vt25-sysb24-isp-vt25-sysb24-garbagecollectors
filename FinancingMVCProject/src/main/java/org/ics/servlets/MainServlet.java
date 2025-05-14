@@ -107,8 +107,8 @@ public class MainServlet extends HttpServlet {
 				request.setAttribute("payments", payments);
 				url = "/ShowPayments.jsp";
 			} else {
-				request.setAttribute("errorMessage", "Finance Agreement not found");
-				url = "/ErrorPage.jsp";
+				request.setAttribute("errorMessage", "Something went wrong!");
+				url = "/LoginPage.jsp";
 			}
 			break;
 
@@ -118,13 +118,12 @@ public class MainServlet extends HttpServlet {
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 
-			if (financeAgreement == null) {
+			if (financeAgreement == null || paymentAmount == null) {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
 			} else {
 				try {
 					paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 				} catch (Exception e) {
-					request.setAttribute("errorMessage", "Invalid date format");
 					url = "/ShowPayments.jsp";
 					break;
 				}
@@ -165,7 +164,6 @@ public class MainServlet extends HttpServlet {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
 				paymentDate = LocalDate.parse(request.getParameter("date"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "Invalid date format");
 				url = "/ShowPayments.jsp";
 				break;
 			}
@@ -173,9 +171,7 @@ public class MainServlet extends HttpServlet {
 			payment = facade.getPaymentByFinanceAgreementAndDate(facade.getFinanceAgreementByNumber(financeAgreementNumber),
 						originalPaymentDate);
 
-			if (payment == null) {
-				request.setAttribute("errorMessage", "Payment not found");
-			} else {
+			if (payment != null) {
 				payment.setDate(paymentDate);
 				facade.updatePayment(payment);
 			}
@@ -189,7 +185,7 @@ public class MainServlet extends HttpServlet {
 			break;
 
 		default:
-			url = "/ErrorPage.jsp";
+			url = "/LoginPage.jsp";
 		}
 
 		// Forward to the appropriate JSP page:
