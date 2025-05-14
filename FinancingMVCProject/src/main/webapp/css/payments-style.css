@@ -236,7 +236,7 @@ body {
 #addpaymentcontainer input, #submitbutton {
 	width: 160px;
 	max-width: calc(100% - 0.5em);
-    margin: 0px 0px 20px 0px;
+    margin: 0px 0px 4px 0px;
     border: 2px solid rgb(29, 29, 29);
     border-radius: 5px;
     font-size: 1.6em;
@@ -247,11 +247,22 @@ body {
     color: white;
     width: fit-content;
     padding: 7px 30px;
-	margin: 25px 0 0 0;
+	margin: 10px 0 0 0;
     border: none;
     border-radius: 5px;
     font-size: 1.3em;
     cursor: pointer;
+}
+
+#amounterror, #dateerror {
+    color: rgb(255, 0, 0);
+    width: 100%;
+    padding: 0;
+    margin: 0 0 3px 0;
+    border-radius: 5px;
+    font-size: 1.3em;
+    height: 1.2em;
+    word-break: break-word;
 }
 
 .paymentamounttitle {
