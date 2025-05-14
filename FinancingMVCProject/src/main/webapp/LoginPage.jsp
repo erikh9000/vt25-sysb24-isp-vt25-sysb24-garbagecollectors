@@ -9,6 +9,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
+<script src="js/login_validation.js"></script>
 <link rel="stylesheet" type="text/css" href="css/login-style.css">
 <title>Sign in</title>
 </head>
@@ -38,7 +39,7 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
 <div id="main">
 	<div id="logincontainer">
 	    <h1>Sign in</h1>
-	    <form action="/FinancingMVCProject/MainServlet" method="post">
+	    <form action="/FinancingMVCProject/MainServlet" method="post" id="loginform">
 				<label for="customernumber" id="customernumberlabel">Customer
 					Number</label>
 				<div class="input-wrapper">
