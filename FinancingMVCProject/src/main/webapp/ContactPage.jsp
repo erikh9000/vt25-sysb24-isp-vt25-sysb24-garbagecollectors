@@ -13,6 +13,7 @@
 <script src="js/header_sizing.js"></script>
 <link rel="stylesheet" type="text/css" href="css/contact-style.css">
 <title>Contact | RapidAutos</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 	<!-- Header and navigation bar -->

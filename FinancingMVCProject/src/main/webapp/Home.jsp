@@ -15,6 +15,7 @@
 <script src="js/home_statistics.js"></script>
 <link rel="stylesheet" type="text/css" href="css/home-style.css">
 <title>Home | RapidAutos</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 	<!-- Header and navigation bar -->

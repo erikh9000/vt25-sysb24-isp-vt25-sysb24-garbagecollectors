@@ -37,6 +37,7 @@ if (financeAgreement == null) {
 	out.print(financeAgreement.getNumber());
 	%> Details | RapidAutos
 </title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 

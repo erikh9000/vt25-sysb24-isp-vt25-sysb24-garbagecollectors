@@ -16,7 +16,8 @@
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
 <link rel="stylesheet" type="text/css" href="css/agreements-style.css">
-<title>Select Agreement</title>
+<title>Select Agreement | RapidAutos</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 

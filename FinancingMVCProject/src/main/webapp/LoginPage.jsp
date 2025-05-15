@@ -13,7 +13,8 @@
 <script src="js/header_sizing.js"></script>
 <script src="js/login_validation.js"></script>
 <link rel="stylesheet" type="text/css" href="css/login-style.css">
-<title>Sign in</title>
+<title>Sign in | RapidAutos</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 
