@@ -4,8 +4,10 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<script
-src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+<script 
+	src="https://code.jquery.com/jquery-3.7.1.min.js"
+	integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+	crossorigin="anonymous">
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
