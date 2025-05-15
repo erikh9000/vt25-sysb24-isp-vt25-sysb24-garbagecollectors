@@ -36,6 +36,7 @@
 <header>
 	<div id="logo">
 	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+		<a href="Home.jsp"></a>
 	</div>
 	<div id="weather">
         <img id="weathericon" src="images/weather_icon.png" alt="Weather Icon">
