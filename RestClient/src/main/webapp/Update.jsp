@@ -25,6 +25,7 @@
 
 		<aside class="sidebar">
 			<a href="Main.jsp" class="home-link">Start</a>
+      		<a href="About.jsp" class="home-link">Om klienten</a>
 		</aside>
 
 		<section class="content">
