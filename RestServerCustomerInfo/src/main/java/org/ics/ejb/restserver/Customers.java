@@ -177,53 +177,47 @@ public class Customers extends HttpServlet {
 					"Kunde inte ta bort kund: " + e.getMessage());
 		}
 	}
-
 	private void sendAsJson(HttpServletResponse response, Object object) throws IOException {
-	    response.setContentType("application/json; charset=UTF-8");
-	    response.setCharacterEncoding("UTF-8");
-	    PrintWriter out = response.getWriter();
+		response.setContentType("application/json");
+		response.setCharacterEncoding("UTF-8");
 
-	    if (object instanceof Customer customer) {
-	        BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
+		PrintWriter out = response.getWriter();
 
-	        JsonObjectBuilder builder = Json.createObjectBuilder()
-	            .add("custId", customer.getId())
-	            .add("custNo", customer.getNumber())
-	            .add("custName", customer.getName())
-	            .add("custPhoneNo", customer.getPhoneNumber())
-	            .add("custSalary", customer.getSalary() != null ? (JsonValue) customer.getSalary() : JsonValue.NULL)
-	            .add("custAge", customer.getAge())
-	            .add("custTotalDebt", totalDebt != null ? (JsonValue) totalDebt : JsonValue.NULL);
+		if (object instanceof Customer customer) {
+			BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
+			out.print("{");
+			out.print("\"custId\":" + customer.getId() + ",");
+			out.print("\"custNo\":\"" + customer.getNumber() + "\",");
+			out.print("\"custName\":\"" + customer.getName() + "\",");
+			out.print("\"custPhoneNo\":\"" + customer.getPhoneNumber() + "\",");
+			out.print("\"custSalary\":" + customer.getSalary() + ",");
+			out.print("\"custAge\":" + customer.getAge() + ",");
+			out.print("\"custTotalDebt\":" + totalDebt);
 
-	        out.print(builder.build().toString());
+			out.print("}");
+		} else if (object instanceof List<?> list) {
+			out.print("{\"customers\":[");
+			for (int i = 0; i < list.size(); i++) {
+				Customer c = (Customer) list.get(i);
+				BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
 
-	    } else if (object instanceof List<?> list) {
-	        JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
+				out.print("{");
+				out.print("\"custId\":" + c.getId() + ",");
+				out.print("\"custNo\":\"" + c.getNumber() + "\",");
+				out.print("\"custName\":\"" + c.getName() + "\",");
+				out.print("\"custPhoneNo\":\"" + c.getPhoneNumber() + "\",");
+				out.print("\"custSalary\":" + c.getSalary() + ",");
+				out.print("\"custAge\":" + c.getAge() + ",");
+				out.print("\"custTotalDebt\":" + totalDebt);
+				out.print("}");
 
-	        for (Object obj : list) {
-	            if (obj instanceof Customer c) {
-	                BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
+				if (i < list.size() - 1) {
+					out.print(",");
+				}
+			}
+			out.print("]}");
 
-	                JsonObject customerJson = Json.createObjectBuilder()
-	                    .add("custId", c.getId())
-	                    .add("custNo", c.getNumber())
-	                    .add("custName", c.getName())
-	                    .add("custPhoneNo", c.getPhoneNumber())
-	                    .add("custSalary", c.getSalary() != null ? (JsonValue) c.getSalary() : JsonValue.NULL)
-	                    .add("custAge", c.getAge())
-	                    .add("custTotalDebt", totalDebt != null ? (JsonValue) totalDebt : JsonValue.NULL)
-	                    .build();
-
-	                arrayBuilder.add(customerJson);
-	            }
-	        }
-
-	        JsonObject result = Json.createObjectBuilder()
-	            .add("customers", arrayBuilder)
-	            .build();
-
-	        out.print(result.toString());
-	    }
+		}
 	}
 
 	private Customer parseJsonCustomer(BufferedReader br) {
@@ -246,6 +240,7 @@ public class Customers extends HttpServlet {
 		c.setAge(jsonRoot.getInt("custAge"));
 		c.setName(jsonRoot.getString("custName"));
 		c.setPhoneNumber(jsonRoot.getString("custPhoneNo"));
+
 
 		return c;
 	}
