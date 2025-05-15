@@ -2,9 +2,11 @@ package org.ics.eao;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Set;
 
 import org.ics.ejb.Customer;
 import org.ics.ejb.FinanceAgreement;
+import org.ics.ejb.Payment;
 import org.ics.interceptors.ClassInterceptor;
 
 import jakarta.ejb.Stateless;
@@ -114,5 +116,30 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 		} catch (Exception e) {
 			return BigDecimal.ZERO;
 		}
+		
 	}
+	
+	public BigDecimal calculateRemainingAmount(String financeAgreementNumber) {
+	    FinanceAgreement fa = findByNumber(financeAgreementNumber);
+
+	    if (fa == null) {
+	        return BigDecimal.ZERO;
+	    }
+
+	    BigDecimal totalPaid = BigDecimal.ZERO;
+	    Set<Payment> payments = fa.getPayments();
+	    BigDecimal interestRate = fa.getInterestRate();
+	    if (payments != null) {
+	        for (Payment p : payments) {
+	            if (p.getAmount() != null) {
+	                totalPaid = totalPaid.add(p.getAmount());
+	            }
+	        }
+	    }
+
+	    return fa.getTotalPayAmount().subtract(totalPaid);
+	}
+	
+	
+	
 }

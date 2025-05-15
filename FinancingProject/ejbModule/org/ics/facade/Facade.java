@@ -152,4 +152,10 @@ public class Facade implements FacadeLocal {
 	public BigDecimal getTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement) {
 		return financeAgreementEAO.getTotalDebt(financeAgreement);
 	}
+	
+	
+	public BigDecimal calculateRemainingAmount(String financeAgreementNumber) {
+	    return financeAgreementEAO.calculateRemainingAmount(financeAgreementNumber);
+	}
+
 }

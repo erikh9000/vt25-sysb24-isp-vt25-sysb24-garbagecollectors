@@ -74,6 +74,8 @@ public class MainServlet extends HttpServlet {
 			int customerCount = facade.countAllCustomers();
 			int financeAgreementCount = facade.countAllFinanceAgreements();
 			BigDecimal totalFinancingAmount = facade.getTotalSumOfFinanceAgreements();
+			
+			
 
 			//Create JSON response:
 			jsonString = String.format(
@@ -101,10 +103,12 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			BigDecimal remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
+				request.setAttribute("remainingAmount", remainingAmount);
 				url = "/ShowPayments.jsp";
 			} else {
 				request.setAttribute("errorMessage", "Something went wrong!");
@@ -117,6 +121,7 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			if (financeAgreement == null || paymentAmount == null) {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
@@ -143,7 +148,8 @@ public class MainServlet extends HttpServlet {
 					remainingMonths = 1;
 				}
 				
-				newMonthlyPayment = financeAgreement.calculateRemainingAmount().divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
+				remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+				newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 				financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
 				facade.updateFinanceAgreement(financeAgreement);
 			}
@@ -153,12 +159,14 @@ public class MainServlet extends HttpServlet {
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
+			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 
 		case "updatepayment":
 			System.out.println("MainServlet-updatepayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			try {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
@@ -181,6 +189,7 @@ public class MainServlet extends HttpServlet {
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
+			request.setAttribute("remainingAmount", remainingAmount);
 			url = "/ShowPayments.jsp";
 			break;
 
