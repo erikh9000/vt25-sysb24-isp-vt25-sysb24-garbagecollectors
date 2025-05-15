@@ -84,6 +84,7 @@ body {
   color: #003366;
   text-decoration: none;
   padding: 10px;
+  margin-bottom: 12px;
   border-radius: 8px;
   text-align: center;
   font-weight: bold;
@@ -113,6 +114,10 @@ body {
 h2 {
   text-align: center;
   color: #003366;
+}
+
+#text-box h2 {
+	text-align: left;
 }
 
 label {
