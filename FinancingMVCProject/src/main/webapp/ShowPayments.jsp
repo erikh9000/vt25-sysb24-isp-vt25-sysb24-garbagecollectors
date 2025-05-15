@@ -84,7 +84,7 @@ if (financeAgreement == null) {
 							<div class="detailpair">
 								<p class="detailtitle">Remaining Amount</p>
 								<p class="detaildescription" id="remainingamount">
-									&#x24;<%=financeAgreement.calculateRemainingAmount()%></p>
+									&#x24;<%= request.getAttribute("remainingAmount")%></p>
 							</div>
 							<div class="detailpair">
 								<p class="detailtitle">Due Date</p>

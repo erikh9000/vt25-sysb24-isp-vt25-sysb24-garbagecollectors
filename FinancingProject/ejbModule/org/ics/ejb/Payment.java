@@ -32,6 +32,7 @@ import jakarta.validation.constraints.NotNull;
 @Table(name="Payment", uniqueConstraints = {@UniqueConstraint(columnNames = {"PayDate", "FinanceAgreementID"})})
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
 public class Payment implements Serializable {
+	private static final long serialVersionUID = 1L;
 	//Variables from the database:
 	private int id;
 	private LocalDate date;

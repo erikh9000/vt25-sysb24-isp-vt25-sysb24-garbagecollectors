@@ -68,4 +68,6 @@ public interface FacadeLocal {
 	
 	public BigDecimal getTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement);
 	
+	public BigDecimal calculateRemainingAmount(String financeAgreementNumber);
+	
 }

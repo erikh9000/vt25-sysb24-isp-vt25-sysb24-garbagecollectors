@@ -41,6 +41,7 @@ import jakarta.validation.constraints.NotNull;
 @Table(name="FinanceAgreement")
 @SequenceGenerator(name="ID_SEQ", allocationSize=1)
 public class FinanceAgreement implements Serializable {
+	private static final long serialVersionUID = 1L;
 	//Variables from the database:
 	private int id;
 	private String number;
@@ -128,14 +129,4 @@ public class FinanceAgreement implements Serializable {
 		this.payments = payments;
 	}
 	
-	//Function to calculate the remaining amount of the finance agreement based on the payments made:
-	public BigDecimal calculateRemainingAmount() {
-		BigDecimal totalPaid = BigDecimal.ZERO;
-		if (payments != null) {
-			for (Payment payment : payments) {
-				totalPaid = totalPaid.add(payment.getAmount());
-			}
-		}
-		return totalPayAmount.subtract(totalPaid);
-	}
 }

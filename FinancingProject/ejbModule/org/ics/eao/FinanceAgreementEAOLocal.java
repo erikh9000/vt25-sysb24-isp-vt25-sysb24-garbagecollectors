@@ -21,4 +21,5 @@ public interface FinanceAgreementEAOLocal {
 	public int countAll();
 	public BigDecimal getTotalSum();
 	public BigDecimal getTotalDebt(FinanceAgreement financeAgreement);
+	public BigDecimal calculateRemainingAmount(String financeAgreementNumber);
 }
