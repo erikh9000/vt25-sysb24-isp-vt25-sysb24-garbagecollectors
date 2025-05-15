@@ -4,19 +4,23 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<script
-src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+<script 
+	src="https://code.jquery.com/jquery-3.7.1.min.js"
+	integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+	crossorigin="anonymous">
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
 <link rel="stylesheet" type="text/css" href="css/about-style.css">
 <title>About | RapidAutos</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 <!-- Header and navigation bar -->
 <header>
 	<div id="logo">
 	    <img src="images/logo_white.png" alt="RapidAutos Logo">
+			<a href="Home.jsp"></a>
 	</div>
 	<div id="weather">
         <img id="weathericon" src="images/weather_icon.png" alt="Weather Icon">

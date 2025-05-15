@@ -22,9 +22,10 @@ if (financeAgreement == null) {
 <html>
 <head>
 <meta charset="UTF-8">
-<script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
-	
+<script 
+	src="https://code.jquery.com/jquery-3.7.1.min.js"
+	integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+	crossorigin="anonymous">
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
@@ -36,6 +37,7 @@ if (financeAgreement == null) {
 	out.print(financeAgreement.getNumber());
 	%> Details | RapidAutos
 </title>
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
 
@@ -43,6 +45,7 @@ if (financeAgreement == null) {
 	<header>
 		<div id="logo">
 			<img src="images/logo_white.png" alt="RapidAutos Logo">
+			<a href="Home.jsp"></a>
 		</div>
 		<div id="weather">
 			<img id="weathericon" src="images/weather_icon.png"
@@ -130,36 +133,38 @@ if (financeAgreement == null) {
 						%>
 						<div id="innersection">
 							<table>
-								<%
-								for (int i = 0; i < payments.size(); i++) {
-									Payment payment = payments.get(i);
-								%>
-								<tr>
-									<td>
-										<div class="paymentcontainer">
-											<p class="paymentamounttitle">
-												&#x24;<%=payment.getAmount()%></p>
-											<div class="paymentrow">
-												<p class="paymentdatedetail"><%=payment.getDate().toString()%></p>
-												<button class="editbutton" type="button">
-													<img src="images/edit_icon.png" alt="Edit Button">
-												</button>
-												<form action="MainServlet" method="post" class="editform">
-													<input name="operation" value="updatepayment" type="hidden">
-													<input name="originalPaymentDate" class="originalpaymentdate" type="hidden" value="<%=payment.getDate()%>">
-													<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-													<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
-													<p class="editdateerror"></p>
-													<button type="button" class="editcancel">Cancel</button>
-													<input type="submit" class="editsubmit" value="Save">
-												</form>
+								<tbody>
+									<%
+									for (int i = 0; i < payments.size(); i++) {
+										Payment payment = payments.get(i);
+									%>
+									<tr>
+										<td>
+											<div class="paymentcontainer">
+												<p class="paymentamounttitle">
+													&#x24;<%=payment.getAmount()%></p>
+												<div class="paymentrow">
+													<p class="paymentdatedetail"><%=payment.getDate().toString()%></p>
+													<button class="editbutton" type="button">
+														<img src="images/edit_icon.png" alt="Edit Button">
+													</button>
+													<form action="MainServlet" method="post" class="editform">
+														<input name="operation" value="updatepayment" type="hidden">
+														<input name="originalPaymentDate" class="originalpaymentdate" type="hidden" value="<%=payment.getDate()%>">
+														<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
+														<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
+														<p class="editdateerror"></p>
+														<button type="button" class="editcancel">Cancel</button>
+														<input type="submit" class="editsubmit" value="Save">
+													</form>
+												</div>
 											</div>
-										</div>
-									</td>
-								</tr>
-								<%
-								}
-								%>
+										</td>
+									</tr>
+									<%
+									}
+									%>
+								</tbody>
 							</table>
 						</div>
 						<%
