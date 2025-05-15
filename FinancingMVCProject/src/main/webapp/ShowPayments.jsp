@@ -130,36 +130,38 @@ if (financeAgreement == null) {
 						%>
 						<div id="innersection">
 							<table>
-								<%
-								for (int i = 0; i < payments.size(); i++) {
-									Payment payment = payments.get(i);
-								%>
-								<tr>
-									<td>
-										<div class="paymentcontainer">
-											<p class="paymentamounttitle">
-												&#x24;<%=payment.getAmount()%></p>
-											<div class="paymentrow">
-												<p class="paymentdatedetail"><%=payment.getDate().toString()%></p>
-												<button class="editbutton" type="button">
-													<img src="images/edit_icon.png" alt="Edit Button">
-												</button>
-												<form action="MainServlet" method="post" class="editform">
-													<input name="operation" value="updatepayment" type="hidden">
-													<input name="originalPaymentDate" class="originalpaymentdate" type="hidden" value="<%=payment.getDate()%>">
-													<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-													<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
-													<p class="editdateerror"></p>
-													<button type="button" class="editcancel">Cancel</button>
-													<input type="submit" class="editsubmit" value="Save">
-												</form>
+								<tbody>
+									<%
+									for (int i = 0; i < payments.size(); i++) {
+										Payment payment = payments.get(i);
+									%>
+									<tr>
+										<td>
+											<div class="paymentcontainer">
+												<p class="paymentamounttitle">
+													&#x24;<%=payment.getAmount()%></p>
+												<div class="paymentrow">
+													<p class="paymentdatedetail"><%=payment.getDate().toString()%></p>
+													<button class="editbutton" type="button">
+														<img src="images/edit_icon.png" alt="Edit Button">
+													</button>
+													<form action="MainServlet" method="post" class="editform">
+														<input name="operation" value="updatepayment" type="hidden">
+														<input name="originalPaymentDate" class="originalpaymentdate" type="hidden" value="<%=payment.getDate()%>">
+														<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
+														<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
+														<p class="editdateerror"></p>
+														<button type="button" class="editcancel">Cancel</button>
+														<input type="submit" class="editsubmit" value="Save">
+													</form>
+												</div>
 											</div>
-										</div>
-									</td>
-								</tr>
-								<%
-								}
-								%>
+										</td>
+									</tr>
+									<%
+									}
+									%>
+								</tbody>
 							</table>
 						</div>
 						<%
