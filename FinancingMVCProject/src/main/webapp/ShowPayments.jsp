@@ -23,9 +23,7 @@ if (financeAgreement == null) {
 <head>
 <meta charset="UTF-8">
 <script 
-	src="https://code.jquery.com/jquery-3.7.1.min.js"
-	integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
-	crossorigin="anonymous">
+	src="https://code.jquery.com/jquery-3.7.1.min.js">
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
@@ -120,7 +118,8 @@ if (financeAgreement == null) {
 								<input name="operation" value="createpayment" type="hidden">
 								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
 								<label for="amount">Amount ($)</label><br>
-								<input name="paymentAmount" id="paymentamountinput" type="text" autocomplete="off"><br>
+								<input name="paymentAmount" id="paymentamountinput" type="text" autocomplete="off"
+								"><br>
 								<p id="amounterror"></p>
 								<label for="date">Date</label><br>
 								<input name="paymentDate" id="paymentdateinput" type="date">

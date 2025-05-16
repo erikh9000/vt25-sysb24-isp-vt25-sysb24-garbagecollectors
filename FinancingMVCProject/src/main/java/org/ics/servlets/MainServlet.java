@@ -129,7 +129,7 @@ public class MainServlet extends HttpServlet {
 				try {
 					paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 				} catch (Exception e) {
-					url = "/ShowPayments.jsp";
+					url = "/PaymentsResourcePage.jsp";
 					break;
 				}
 
@@ -161,7 +161,7 @@ public class MainServlet extends HttpServlet {
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
-			url = "/ShowPayments.jsp";
+			url = "/PaymentsResourcePage.jsp";
 			break;
 
 		case "updatepayment":
@@ -172,7 +172,7 @@ public class MainServlet extends HttpServlet {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
 				paymentDate = LocalDate.parse(request.getParameter("date"));
 			} catch (Exception e) {
-				url = "/ShowPayments.jsp";
+				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
 
@@ -191,7 +191,7 @@ public class MainServlet extends HttpServlet {
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
-			url = "/ShowPayments.jsp";
+			url = "/PaymentsResourcePage.jsp";
 			break;
 
 		default:
