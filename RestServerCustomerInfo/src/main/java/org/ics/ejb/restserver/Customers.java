@@ -232,6 +232,7 @@ public class Customers extends HttpServlet {
 	        }
 
 	        out.print(builder.build().toString());
+	        out.flush();
 
 	    } else if (object instanceof List<?> list) {
 	        JsonArrayBuilder arrayBuilder = Json.createArrayBuilder();
@@ -268,6 +269,7 @@ public class Customers extends HttpServlet {
 	            .build();
 
 	        out.print(result.toString());
+	        out.flush();
 	    }
 	}
 	
