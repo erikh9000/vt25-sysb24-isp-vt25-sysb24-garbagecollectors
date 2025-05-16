@@ -25,7 +25,7 @@ if (payments == null || payments.isEmpty()) {
 </head>
 <body>
 	<p class="detaildescription" id="remainingamount">
-		&#x24;<%=financeAgreement.calculateRemainingAmount()%></p>
+		&#x24;<%=request.getAttribute("remainingAmount")%></p>
 
 	<p class="detaildescription" id="monthlyamount">
 		&#x24;<%=financeAgreement.getMonthlyPayAmount()%></p>
