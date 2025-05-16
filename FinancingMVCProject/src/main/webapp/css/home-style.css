@@ -2,7 +2,7 @@
 
 /* CSS Document */
 body {
-    background-color: rgb(205, 205, 205);
+    background-color: rgb(230, 230, 230);
     background-position: center;
     display: grid;
     grid-template-rows: auto auto 1fr auto;
