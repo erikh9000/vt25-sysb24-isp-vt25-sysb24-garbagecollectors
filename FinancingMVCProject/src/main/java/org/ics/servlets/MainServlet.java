@@ -60,6 +60,7 @@ public class MainServlet extends HttpServlet {
 		ArrayList<Payment> payments = new ArrayList<Payment>();
 		Payment payment;
 		BigDecimal paymentAmount;
+		BigDecimal remainingAmount; 
 		long remainingMonths;
 		BigDecimal newMonthlyPayment;
 		LocalDate paymentDate;
@@ -103,7 +104,7 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			BigDecimal remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
@@ -121,7 +122,6 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			if (financeAgreement == null || paymentAmount == null) {
 				request.setAttribute("errorMessage", "Finance Agreement not found");
@@ -157,6 +157,7 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
@@ -166,7 +167,6 @@ public class MainServlet extends HttpServlet {
 		case "updatepayment":
 			System.out.println("MainServlet-updatepayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 
 			try {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
@@ -187,6 +187,7 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
