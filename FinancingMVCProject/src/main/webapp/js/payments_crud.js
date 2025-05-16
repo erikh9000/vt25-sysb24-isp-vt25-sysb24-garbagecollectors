@@ -13,19 +13,28 @@ function attachEditListeners() {
 		//Prevent the default form submission:
 		e.preventDefault();
 		
-		//Validate form fields:
-		const amount = $('#paymentamountinput').val();
+		const amount = parseFloat($('#paymentamountinput').val());
 		const date = $('#paymentdateinput').val();
-		
-		if (amount === "" || isNaN(amount)) {
-			$('#amounterror').text("Enter a payment amount.");
-			$('#paymentamountinput').css('border', '2px solid red');
-            amountError = true;
-        } else if (amount <= 0) {
-            $('#amounterror').text("Enter a positive amount.");
-			$('#paymentamountinput').css('border', '2px solid red');
-            amountError = true;
-        }
+		const monthly = parseFloat($('#paymentamountinput').data('monthly'));
+		const remaining = parseFloat($('#paymentamountinput').data('remaining'));
+
+		// Reset error
+		$('#amounterror').text("");
+		$('#paymentamountinput').css('border', '2px solid rgb(29, 29, 29)');
+
+		if (isNaN(amount)) {
+		    $('#amounterror').text("Enter a valid number.");
+		    $('#paymentamountinput').css('border', '2px solid red');
+		    amountError = true;
+		} else if (amount < monthly) {
+		    $('#amounterror').text("Amount must be at least $" + monthly.toFixed(2));
+		    $('#paymentamountinput').css('border', '2px solid red');
+		    amountError = true;
+		} else if (amount > remaining) {
+		    $('#amounterror').text("Amount must be less than the debt");	
+		    $('#paymentamountinput').css('border', '2px solid red');
+		    amountError = true;
+		}
 		
 		if (date === "") {
 			$('#dateerror').text("Enter a date.");

@@ -121,40 +121,62 @@ public class MainServlet extends HttpServlet {
 			System.out.println("MainServlet-createpayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-			paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 
-			if (financeAgreement == null || paymentAmount == null) {
-				request.setAttribute("errorMessage", "Finance Agreement not found");
-			} else {
-				try {
-					paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
-				} catch (Exception e) {
-					url = "/PaymentsResourcePage.jsp";
-					break;
-				}
-
-				Payment newPayment = new Payment();
-				newPayment.setFinanceAgreement(financeAgreement);
-				newPayment.setAmount(paymentAmount);
-				newPayment.setDate(paymentDate);
-				
-				financeAgreement.getPayments().add(newPayment);
-				
-				//Calculate a new monthly payment amount based on remaining months:
-				remainingMonths = ChronoUnit.MONTHS.between(LocalDate.now(), financeAgreement.getLastPayDate());
-				
-				//Avoid division by zero:
-				if (remainingMonths <= 0) {
-					remainingMonths = 1;
-				}
-				
-				remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
-				newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
-				financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
-				facade.updateFinanceAgreement(financeAgreement);
+			// Parse payment amount safely
+			try {
+				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
+			} catch (NumberFormatException e) {
+				request.setAttribute("errorMessage", "⚠ Invalid payment amount.");
+				url = "/PaymentsResourcePage.jsp";
+				break;
 			}
 
-			// Reload the finance agreement to show updated payments:
+			if (financeAgreement == null) {
+				request.setAttribute("errorMessage", "Finance Agreement not found.");
+				url = "/PaymentsResourcePage.jsp";
+				break;
+			}
+
+			try {
+				paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
+			} catch (Exception e) {
+				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
+				url = "/PaymentsResourcePage.jsp";
+				break;
+			}
+
+			// Server-side validation: Compare against monthly and remaining
+			BigDecimal monthlyAmount = financeAgreement.getMonthlyPayAmount();
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+
+			if (paymentAmount.compareTo(monthlyAmount) < 0) {
+				request.setAttribute("errorMessage", "⚠ Payment must be at least $" + monthlyAmount);
+				url = "/PaymentsResourcePage.jsp";
+				break;
+			}
+			if (paymentAmount.compareTo(remainingAmount) > 0) {
+				request.setAttribute("errorMessage", "⚠ Payment exceeds remaining balance of $" + remainingAmount);
+				url = "/PaymentsResourcePage.jsp";
+				break;
+			}
+
+			// Create and attach the new payment
+			Payment newPayment = new Payment();
+			newPayment.setFinanceAgreement(financeAgreement);
+			newPayment.setAmount(paymentAmount);
+			newPayment.setDate(paymentDate);
+			financeAgreement.getPayments().add(newPayment);
+
+			// Calculate a new monthly payment amount based on remaining months:
+			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.now(), financeAgreement.getLastPayDate());
+			if (remainingMonths <= 0) remainingMonths = 1;
+
+			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
+			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
+			facade.updateFinanceAgreement(financeAgreement);
+
+			// Reload updated data
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
 			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);

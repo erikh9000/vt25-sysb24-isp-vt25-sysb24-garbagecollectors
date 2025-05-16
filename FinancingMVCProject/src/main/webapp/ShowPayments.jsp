@@ -22,8 +22,8 @@ if (financeAgreement == null) {
 <html>
 <head>
 <meta charset="UTF-8">
-<script 
-	src="https://code.jquery.com/jquery-3.7.1.min.js">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js">
+	
 </script>
 <script src="js/weather.js"></script>
 <script src="js/header_sizing.js"></script>
@@ -42,8 +42,8 @@ if (financeAgreement == null) {
 	<!-- Header and navigation bar -->
 	<header>
 		<div id="logo">
-			<img src="images/logo_white.png" alt="RapidAutos Logo">
-			<a href="Home.jsp"></a>
+			<img src="images/logo_white.png" alt="RapidAutos Logo"> <a
+				href="Home.jsp"></a>
 		</div>
 		<div id="weather">
 			<img id="weathericon" src="images/weather_icon.png"
@@ -85,7 +85,7 @@ if (financeAgreement == null) {
 							<div class="detailpair">
 								<p class="detailtitle">Remaining Amount</p>
 								<p class="detaildescription" id="remainingamount">
-									&#x24;<%= request.getAttribute("remainingAmount")%></p>
+									&#x24;<%=request.getAttribute("remainingAmount")%></p>
 							</div>
 							<div class="detailpair">
 								<p class="detailtitle">Due Date</p>
@@ -114,15 +114,20 @@ if (financeAgreement == null) {
 							<p id="collapsiblestatus">+</p>
 						</button>
 						<div id="addpaymentcontainer">
-							<form action="MainServlet" method="post" id ="addPaymentForm">
+							<form action="MainServlet" method="post" id="addPaymentForm">
 								<input name="operation" value="createpayment" type="hidden">
-								<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-								<label for="amount">Amount ($)</label><br>
-								<input name="paymentAmount" id="paymentamountinput" type="text" autocomplete="off"
-								"><br>
+								<input name="financeAgreementNumber"
+									value="<%out.print(financeAgreement.getNumber());%>"
+									type="hidden"> <label for="amount">Amount ($)</label><br>
+								<input name="paymentAmount" id="paymentamountinput" type="text"
+									autocomplete="off"
+									value="<%=financeAgreement.getMonthlyPayAmount()%>"
+									data-monthly="<%=financeAgreement.getMonthlyPayAmount()%>"
+									data-remaining="<%=request.getAttribute("remainingAmount")%>">
+								<br>
 								<p id="amounterror"></p>
-								<label for="date">Date</label><br>
-								<input name="paymentDate" id="paymentdateinput" type="date">
+								<label for="date">Date</label><br> <input
+									name="paymentDate" id="paymentdateinput" type="date">
 								<p id="dateerror"></p>
 								<button id="submitbutton">Add</button>
 							</form>
@@ -148,10 +153,14 @@ if (financeAgreement == null) {
 														<img src="images/edit_icon.png" alt="Edit Button">
 													</button>
 													<form action="MainServlet" method="post" class="editform">
-														<input name="operation" value="updatepayment" type="hidden">
-														<input name="originalPaymentDate" class="originalpaymentdate" type="hidden" value="<%=payment.getDate()%>">
-														<input name="financeAgreementNumber" value="<%out.print(financeAgreement.getNumber());%>" type="hidden">
-														<input name="date" type="date" class="editdate" value="<%=payment.getDate()%>">
+														<input name="operation" value="updatepayment"
+															type="hidden"> <input name="originalPaymentDate"
+															class="originalpaymentdate" type="hidden"
+															value="<%=payment.getDate()%>"> <input
+															name="financeAgreementNumber"
+															value="<%out.print(financeAgreement.getNumber());%>"
+															type="hidden"> <input name="date" type="date"
+															class="editdate" value="<%=payment.getDate()%>">
 														<p class="editdateerror"></p>
 														<button type="button" class="editcancel">Cancel</button>
 														<input type="submit" class="editsubmit" value="Save">
