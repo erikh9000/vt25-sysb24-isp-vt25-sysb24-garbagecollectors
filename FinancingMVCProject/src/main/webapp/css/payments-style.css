@@ -59,7 +59,7 @@ body {
     color: black;
     box-shadow: 0px 0px 10px 0px black;
     box-sizing: border-box;
-    width: 610px;
+    width: 600px;
     min-width: 47vw;
     max-width: 90vw;
     height: 40em;
@@ -73,7 +73,7 @@ body {
     color: black;
     box-shadow: 0px 0px 10px 0px black;
     box-sizing: border-box;
-    width: 400px;
+    width: 395px;
     min-width: 30vw;
     max-width: 90vw;
     height: 40em;
@@ -305,7 +305,7 @@ body {
 }
 
 .editform {
-	padding: 0px 25px 0px 25px;
+	padding: 0px 0 0px 25px;
     display: none;
     width: fit-content;
 }
