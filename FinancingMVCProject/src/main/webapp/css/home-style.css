@@ -2,7 +2,7 @@
 
 /* CSS Document */
 body {
-    background-color: rgb(205, 205, 205);
+    background-color: rgb(230, 230, 230);
     background-position: center;
     display: grid;
     grid-template-rows: auto auto 1fr auto;
@@ -16,13 +16,13 @@ body {
     background: rgb(251, 251, 251);
     color: black;
     box-shadow: 0px 0px 10px 0px black;
-    width: 1350px;;
-    min-width: 60%;
+    width: 1000px;
+    min-width: 45%;
     max-width: calc(96vw - 44px);
     padding: 3px 22px 22px 22px;
   	margin-left: auto;
   	margin-right: auto;
-  	margin-top: 50px;
+  	margin-top: 20px;
   	margin-bottom: 30px;
   	border-radius: 8px;
 }

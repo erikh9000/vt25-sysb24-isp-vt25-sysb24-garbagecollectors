@@ -46,7 +46,7 @@ function attachEditListeners() {
 			data: formData,
 			success: function(responseHtml) {
 				refreshData(responseHtml);
-				$('#addPaymentForm')[0].reset();
+				$('#paymentdateinput').val("");
 				$('#addbutton').trigger('click');
 			},
 			error: function(xhr) {
@@ -134,10 +134,12 @@ function attachEditListeners() {
 function refreshData(responseHtml) {
 	//Update part of the page with new payments list:
 	const updatedPaymentList = $(responseHtml).find('#innersection').html();
+	const updatedAmountInputValue = $(responseHtml).find('#paymentamountinput').val();
 	const updatedRemainingAmount = $(responseHtml).find('#remainingamount').text();
 	const updatedMonthlyAmount = $(responseHtml).find('#monthlyamount').text();
 	
 	$('#innersection').html(updatedPaymentList);
+	$('#paymentamountinput').val(updatedAmountInputValue);
 	$('#remainingamount').text(updatedRemainingAmount);
 	$('#monthlyamount').text(updatedMonthlyAmount);
 	
