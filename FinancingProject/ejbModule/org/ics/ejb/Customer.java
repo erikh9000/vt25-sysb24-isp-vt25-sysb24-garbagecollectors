@@ -6,6 +6,7 @@ import java.util.Set;
 
 import org.ics.listeners.CustomerListener;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
@@ -95,7 +96,7 @@ public class Customer implements Serializable {
 		this.salary = salary;
 	}
 	
-	@OneToMany(mappedBy="customer", fetch=FetchType.EAGER)
+	@OneToMany(mappedBy="customer", fetch=FetchType.EAGER, cascade=CascadeType.REMOVE)
 	public Set<FinanceAgreement> getFinanceAgreements() {
 		return financeAgreements;
 	}

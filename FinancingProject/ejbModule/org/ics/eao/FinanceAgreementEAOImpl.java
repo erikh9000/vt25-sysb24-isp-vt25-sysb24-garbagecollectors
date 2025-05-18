@@ -105,41 +105,5 @@ public class FinanceAgreementEAOImpl implements FinanceAgreementEAOLocal {
 		} catch (Exception e) {
 			return BigDecimal.ZERO;
 		}
-	}
-	
-	public BigDecimal getTotalDebt(FinanceAgreement financeAgreement) {
-		try {
-			BigDecimal totalDebt = em.createNamedQuery("FinanceAgreement.getTotalDebtByFinanceAgreement", BigDecimal.class)
-					.setParameter("financeAgreement", financeAgreement)
-					.getSingleResult();
-			return totalDebt;
-		} catch (Exception e) {
-			return BigDecimal.ZERO;
-		}
-		
-	}
-	
-	public BigDecimal calculateRemainingAmount(String financeAgreementNumber) {
-	    FinanceAgreement fa = findByNumber(financeAgreementNumber);
-
-	    if (fa == null) {
-	        return BigDecimal.ZERO;
-	    }
-
-	    BigDecimal totalPaid = BigDecimal.ZERO;
-	    Set<Payment> payments = fa.getPayments();
-	    BigDecimal interestRate = fa.getInterestRate();
-	    if (payments != null) {
-	        for (Payment p : payments) {
-	            if (p.getAmount() != null) {
-	                totalPaid = totalPaid.add(p.getAmount());
-	            }
-	        }
-	    }
-
-	    return fa.getTotalPayAmount().subtract(totalPaid);
-	}
-	
-	
-	
+	}	
 }

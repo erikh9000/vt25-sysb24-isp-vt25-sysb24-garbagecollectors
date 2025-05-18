@@ -146,11 +146,13 @@ function refreshData(responseHtml) {
 	const updatedAmountInputValue = $(responseHtml).find('#paymentamountinput').val();
 	const updatedRemainingAmount = $(responseHtml).find('#remainingamount').text();
 	const updatedMonthlyAmount = $(responseHtml).find('#monthlyamount').text();
+	const updatedErrorMessage = $(responseHtml).find('#errormessage').text();
 	
 	$('#innersection').html(updatedPaymentList);
 	$('#paymentamountinput').val(updatedAmountInputValue);
 	$('#remainingamount').text(updatedRemainingAmount);
 	$('#monthlyamount').text(updatedMonthlyAmount);
+	$('#errormessage').text(updatedErrorMessage);
 	
 	attachEditListeners();
 }

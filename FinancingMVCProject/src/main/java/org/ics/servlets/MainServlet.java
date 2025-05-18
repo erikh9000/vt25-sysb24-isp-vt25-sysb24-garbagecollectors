@@ -64,6 +64,7 @@ public class MainServlet extends HttpServlet {
 		BigDecimal paymentAmount;
 		BigDecimal remainingAmount; 
 		long remainingMonths;
+		BigDecimal monthlyAmount;
 		BigDecimal newMonthlyPayment;
 		LocalDate paymentDate;
 		LocalDate originalPaymentDate;
@@ -102,7 +103,7 @@ public class MainServlet extends HttpServlet {
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (financeAgreement != null) {
 				request.setAttribute("financeAgreement", financeAgreement);
@@ -144,8 +145,8 @@ public class MainServlet extends HttpServlet {
 			}
 
 			// Server-side validation: Compare against monthly and remaining
-			BigDecimal monthlyAmount = financeAgreement.getMonthlyPayAmount();
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			monthlyAmount = financeAgreement.getMonthlyPayAmount();
+			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
 				request.setAttribute("errorMessage", "⚠ Payment must be at least $" + monthlyAmount);
@@ -165,19 +166,22 @@ public class MainServlet extends HttpServlet {
 			newPayment.setDate(paymentDate);
 			financeAgreement.getPayments().add(newPayment);
 
-			// Calculate a new monthly payment amount based on remaining months:
-			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.now(), financeAgreement.getLastPayDate());
-			if (remainingMonths <= 0) remainingMonths = 1;
-
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			// Calculate a new monthly payment amount based on remaining calendar months,
+			//just as done in the MAUI program:
+			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.of(LocalDate.now().getYear(), LocalDate.now().getMonth(), 1),
+					LocalDate.of(financeAgreement.getLastPayDate().getYear(), financeAgreement.getLastPayDate().getMonth(), 2));
+			if (remainingMonths <= 0) remainingMonths = 1; // Avoid division by zero
+			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
+			
+			//Merge the new payment into the database:
 			facade.updateFinanceAgreement(financeAgreement);
 
 			// Reload updated data
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
@@ -207,7 +211,7 @@ public class MainServlet extends HttpServlet {
 			// Reload the finance agreement to show updated payments:
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
 			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = facade.calculateRemainingAmount(financeAgreementNumber);
+			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			request.setAttribute("financeAgreement", financeAgreement);
 			request.setAttribute("payments", payments);
 			request.setAttribute("remainingAmount", remainingAmount);
@@ -225,7 +229,7 @@ public class MainServlet extends HttpServlet {
 		}
 	}
 	
-	public void sendAsJson(HttpServletResponse response, int customerCount, int financeAgreementCount,
+	private void sendAsJson(HttpServletResponse response, int customerCount, int financeAgreementCount,
 			BigDecimal totalFinancingAmount) throws IOException {
 		response.setContentType("application/json");
 		response.setCharacterEncoding("UTF-8");
@@ -239,5 +243,17 @@ public class MainServlet extends HttpServlet {
 		
 		out.print(builder.build().toString());
 		out.flush();
+	}
+	
+	private BigDecimal calculateTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement) {
+		BigDecimal totalDebt = financeAgreement.getTotalPayAmount();
+
+		for (Payment payment : financeAgreement.getPayments()) {
+			if (payment.getAmount() != null) {
+				totalDebt = totalDebt.subtract(payment.getAmount());
+			}
+		}
+		
+		return totalDebt;
 	}
 }

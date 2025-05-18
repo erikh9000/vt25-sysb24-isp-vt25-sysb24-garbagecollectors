@@ -85,6 +85,14 @@ if (payments == null || payments.isEmpty()) {
 		<%
 		}
 		%>
+		<p id="errormessage">
+			<%
+			String errorMessage = (String) request.getAttribute("errorMessage");
+			if (errorMessage != null) {
+				out.print(errorMessage);
+			}
+			%>
+		</p>
 	</div>
 </body>
 </html>

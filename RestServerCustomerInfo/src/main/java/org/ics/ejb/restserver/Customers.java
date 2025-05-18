@@ -20,6 +20,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import org.ics.ejb.Customer;
+import org.ics.ejb.FinanceAgreement;
+import org.ics.ejb.Payment;
 import org.ics.facade.FacadeLocal;
 
 /**
@@ -163,7 +165,7 @@ public class Customers extends HttpServlet {
 			return;
 		}
 
-		BigDecimal totalDebt = facade.getTotalDebtForCustomer(custNo);
+		BigDecimal totalDebt = calculateTotalDebtForCustomer(customer);
 		if (totalDebt != null && totalDebt.compareTo(BigDecimal.ZERO) > 0) {
 			response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Kunden har en utestående skuld.");
 			return;
@@ -224,7 +226,7 @@ public class Customers extends HttpServlet {
 	            builder.add("custSalary", JsonValue.NULL);
 	        }
 
-	        BigDecimal totalDebt = facade.getTotalDebtForCustomer(customer.getNumber());
+	        BigDecimal totalDebt = calculateTotalDebtForCustomer(customer);
 	        if (totalDebt != null) {
 	            builder.add("custTotalDebt", totalDebt);
 	        } else {
@@ -253,7 +255,7 @@ public class Customers extends HttpServlet {
 	                    custBuilder.add("custSalary", JsonValue.NULL);
 	                }
 
-	                BigDecimal totalDebt = facade.getTotalDebtForCustomer(c.getNumber());
+	                BigDecimal totalDebt = calculateTotalDebtForCustomer(c);
 	                if (totalDebt != null) {
 	                    custBuilder.add("custTotalDebt", totalDebt);
 	                } else {
@@ -271,6 +273,24 @@ public class Customers extends HttpServlet {
 	        out.print(result.toString());
 	        out.flush();
 	    }
+	}
+	
+	private BigDecimal calculateTotalDebtForCustomer(Customer customer) {
+		if (customer == null) return BigDecimal.ZERO;
+		BigDecimal totalDebt = BigDecimal.ZERO;
+
+	    for (FinanceAgreement fa : customer.getFinanceAgreements()) {
+	    	BigDecimal outstandingAmount = fa.getTotalPayAmount();
+	    	
+	    	for (Payment p : fa.getPayments()) {
+	    		if (p.getAmount() != null) {
+	    			outstandingAmount = outstandingAmount.subtract(p.getAmount());
+	    		}
+	    	}
+	    	
+	    	totalDebt = totalDebt.add(outstandingAmount);
+	    }
+	    return totalDebt;
 	}
 	
 }
