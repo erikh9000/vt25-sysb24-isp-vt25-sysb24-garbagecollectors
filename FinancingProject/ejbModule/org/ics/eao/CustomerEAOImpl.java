@@ -79,8 +79,7 @@ public class CustomerEAOImpl implements CustomerEAOLocal {
 		Customer customer = findByNumber(number);
 		if (customer != null) {
 			em.remove(customer);
-		}
-		
+		}		
 	}
 	
 	public int countAll() {

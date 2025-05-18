@@ -121,7 +121,7 @@ public class FinanceAgreement implements Serializable {
 		this.customer = customer;
 	}
 	
-	@OneToMany(mappedBy="financeAgreement", fetch=FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+	@OneToMany(mappedBy="financeAgreement", fetch=FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE})
 	public Set<Payment> getPayments() {
 		return payments;
 	}
