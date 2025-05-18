@@ -20,6 +20,4 @@ public interface FinanceAgreementEAOLocal {
 	public void deleteFinanceAgreement(String number);
 	public int countAll();
 	public BigDecimal getTotalSum();
-	public BigDecimal getTotalDebt(FinanceAgreement financeAgreement);
-	public BigDecimal calculateRemainingAmount(String financeAgreementNumber);
 }
