@@ -166,14 +166,18 @@ public class MainServlet extends HttpServlet {
 			newPayment.setDate(paymentDate);
 			financeAgreement.getPayments().add(newPayment);
 
-			// Calculate a new monthly payment amount based on remaining months:
-			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.now(), financeAgreement.getLastPayDate());			
+			// Calculate a new monthly payment amount based on remaining calendar months,
+			//just as done in the MAUI program:
+			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.of(LocalDate.now().getYear(), LocalDate.now().getMonth(), 1),
+					LocalDate.of(financeAgreement.getLastPayDate().getYear(), financeAgreement.getLastPayDate().getMonth(), 2));
 			if (remainingMonths <= 0) {
 				remainingMonths = 1;
 			}
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
+			
+			//Merge the new payment into the database:
 			facade.updateFinanceAgreement(financeAgreement);
 
 			// Reload updated data
