@@ -60,8 +60,6 @@ public interface FacadeLocal {
 	
 	public void deleteFinanceAgreementByNumber(String number);
 	
-	public BigDecimal getTotalDebtForCustomer(String custNo);
-	
 	public int countAllFinanceAgreements();
 	
 	public BigDecimal getTotalSumOfFinanceAgreements();

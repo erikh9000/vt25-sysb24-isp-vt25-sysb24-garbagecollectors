@@ -170,9 +170,7 @@ public class MainServlet extends HttpServlet {
 			//just as done in the MAUI program:
 			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.of(LocalDate.now().getYear(), LocalDate.now().getMonth(), 1),
 					LocalDate.of(financeAgreement.getLastPayDate().getYear(), financeAgreement.getLastPayDate().getMonth(), 2));
-			if (remainingMonths <= 0) {
-				remainingMonths = 1;
-			}
+			if (remainingMonths <= 0) remainingMonths = 1; // Avoid division by zero
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
@@ -250,11 +248,9 @@ public class MainServlet extends HttpServlet {
 	private BigDecimal calculateTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement) {
 		BigDecimal totalDebt = financeAgreement.getTotalPayAmount();
 
-		if (financeAgreement.getPayments() != null) {
-			for (Payment payment : financeAgreement.getPayments()) {
-				if (payment.getAmount() != null) {
-					totalDebt = totalDebt.subtract(payment.getAmount());
-				}
+		for (Payment payment : financeAgreement.getPayments()) {
+			if (payment.getAmount() != null) {
+				totalDebt = totalDebt.subtract(payment.getAmount());
 			}
 		}
 		
