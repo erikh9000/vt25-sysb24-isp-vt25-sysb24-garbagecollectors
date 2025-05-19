@@ -126,12 +126,14 @@ public class MainServlet extends HttpServlet {
 				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 			} catch (NumberFormatException e) {
 				request.setAttribute("errorMessage", "⚠ Invalid payment amount.");
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
 
 			if (financeAgreement == null) {
-				request.setAttribute("errorMessage", "Finance Agreement not found.");
+				request.setAttribute("errorMessage", "⚠ Finance Agreement not found.");
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
@@ -140,6 +142,7 @@ public class MainServlet extends HttpServlet {
 				paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 			} catch (Exception e) {
 				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
@@ -150,11 +153,13 @@ public class MainServlet extends HttpServlet {
 
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
 				request.setAttribute("errorMessage", "⚠ Payment must be at least $" + monthlyAmount);
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
 			if (paymentAmount.compareTo(remainingAmount) > 0) {
 				request.setAttribute("errorMessage", "⚠ Payment exceeds remaining balance of $" + remainingAmount);
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
@@ -179,12 +184,7 @@ public class MainServlet extends HttpServlet {
 			facade.updateFinanceAgreement(financeAgreement);
 
 			// Reload updated data
-			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
-			request.setAttribute("financeAgreement", financeAgreement);
-			request.setAttribute("payments", payments);
-			request.setAttribute("remainingAmount", remainingAmount);
+			setResourcePageAttributes(request, financeAgreementNumber);
 			url = "/PaymentsResourcePage.jsp";
 			break;
 
@@ -196,6 +196,8 @@ public class MainServlet extends HttpServlet {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
 				paymentDate = LocalDate.parse(request.getParameter("date"));
 			} catch (Exception e) {
+				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
+				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
@@ -209,12 +211,7 @@ public class MainServlet extends HttpServlet {
 			}
 
 			// Reload the finance agreement to show updated payments:
-			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
-			request.setAttribute("financeAgreement", financeAgreement);
-			request.setAttribute("payments", payments);
-			request.setAttribute("remainingAmount", remainingAmount);
+			setResourcePageAttributes(request, financeAgreementNumber);
 			url = "/PaymentsResourcePage.jsp";
 			break;
 
@@ -227,6 +224,15 @@ public class MainServlet extends HttpServlet {
 			RequestDispatcher dispatcher = getServletContext().getRequestDispatcher(url);
 			dispatcher.forward(request, response);
 		}
+	}
+	
+	private void setResourcePageAttributes(HttpServletRequest request, String financeAgreementNumber) {
+		FinanceAgreement financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
+		ArrayList<Payment> payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+		BigDecimal remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
+		request.setAttribute("financeAgreement", financeAgreement);
+		request.setAttribute("payments", payments);
+		request.setAttribute("remainingAmount", remainingAmount);
 	}
 	
 	private void sendAsJson(HttpServletResponse response, int customerCount, int financeAgreementCount,
