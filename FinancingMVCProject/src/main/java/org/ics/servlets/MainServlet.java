@@ -133,6 +133,10 @@ public class MainServlet extends HttpServlet {
 			monthlyAmount = financeAgreement.getMonthlyPayAmount();
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
+			if (remainingAmount.compareTo(BigDecimal.ZERO) <= 0) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Agreement is already paid off");
+				break;
+			}
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
 				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Payment must be at least $" + monthlyAmount);
 				break;
