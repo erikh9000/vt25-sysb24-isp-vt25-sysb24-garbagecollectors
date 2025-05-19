@@ -90,16 +90,16 @@ public class MainServlet extends HttpServlet {
 			System.out.println("MainServlet-searchfinanceagreement");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (financeAgreement != null) {
+				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+				remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
 				request.setAttribute("remainingAmount", remainingAmount);
 				url = "/ShowPayments.jsp";
 			} else {
-				request.setAttribute("errorMessage", "Something went wrong!");
+				request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
 				url = "/LoginPage.jsp";
 			}
 			break;
@@ -113,23 +113,22 @@ public class MainServlet extends HttpServlet {
 			try {
 				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 			} catch (NumberFormatException e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment amount.");
+				request.setAttribute("errorMessage", "&#x26A0 Invalid payment amount.");
 				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
 
 			if (financeAgreement == null) {
-				request.setAttribute("errorMessage", "⚠ Finance Agreement not found.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
+				url = "/LoginPage.jsp";
 				break;
 			}
 
 			try {
 				paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
+				request.setAttribute("errorMessage", "&#x26A0 Invalid payment date.");
 				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
@@ -140,13 +139,13 @@ public class MainServlet extends HttpServlet {
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
-				request.setAttribute("errorMessage", "⚠ Payment must be at least $" + monthlyAmount);
+				request.setAttribute("errorMessage", "&#x26A0 Payment must be at least $" + monthlyAmount);
 				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
 			}
 			if (paymentAmount.compareTo(remainingAmount) > 0) {
-				request.setAttribute("errorMessage", "⚠ Payment exceeds remaining balance of $" + remainingAmount);
+				request.setAttribute("errorMessage", "&#x26A0 Payment exceeds remaining balance of $" + remainingAmount);
 				setResourcePageAttributes(request, financeAgreementNumber);
 				url = "/PaymentsResourcePage.jsp";
 				break;
@@ -180,22 +179,34 @@ public class MainServlet extends HttpServlet {
 			System.out.println("MainServlet-updatepayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 
+			//Parse the new payment date safely:
 			try {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
 				paymentDate = LocalDate.parse(request.getParameter("date"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				paymentDate = null;
 				break;
 			}
 
+			//Find the payment to update:
 			payment = facade.getPaymentByFinanceAgreementAndDate(facade.getFinanceAgreementByNumber(financeAgreementNumber),
 						originalPaymentDate);
 
+			//If the payment is found, update it:
 			if (payment != null) {
 				payment.setDate(paymentDate);
 				facade.updatePayment(payment);
+			} else {
+				//If the payment is not found, show an error message depending on the
+				//reason: either the finance agreement has been deleted or the payment
+				//date or payment it self is invalid:
+				if (facade.getFinanceAgreementByNumber(financeAgreementNumber) == null) {
+					request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
+					url = "/LoginPage.jsp";
+					break;
+				} else {
+					request.setAttribute("errorMessage", "&#x26A0 Payment could not be updated!");
+				}
 			}
 
 			// Reload the finance agreement to show updated payments:
