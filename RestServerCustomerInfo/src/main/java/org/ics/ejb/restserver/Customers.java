@@ -196,11 +196,16 @@ public class Customers extends HttpServlet {
 		if (jsonRoot.containsKey("custId")) {
 			c.setId(jsonRoot.getInt("custId"));
 		}
-
+		
 		c.setAge(jsonRoot.getInt("custAge"));
-		c.setName(jsonRoot.getString("custName"));
-		c.setPhoneNumber(jsonRoot.getString("custPhoneNo"));
-
+		c.setName(jsonRoot.getString("custName"));		
+		String phoneNumber = jsonRoot.getString("custPhoneNo");
+		
+		if (phoneNumber != null && !phoneNumber.isEmpty()) {
+			c.setPhoneNumber(phoneNumber);
+		} else {
+			c.setPhoneNumber(null);
+		}
 
 		return c;
 	}
