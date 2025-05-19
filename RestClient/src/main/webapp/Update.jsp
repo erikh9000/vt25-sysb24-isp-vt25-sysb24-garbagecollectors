@@ -47,7 +47,7 @@
 					<option value="">Välj ålder</option>
 				</select> 
 				
-				<label for="debt">Aktuell skuld (kr):</label> 
+				<label for="debt">Aktuell skuld ($):</label> 
 				<input type="text" id="debt" disabled class="readonly"> 
 				<input type="hidden" id="custId" />
 
