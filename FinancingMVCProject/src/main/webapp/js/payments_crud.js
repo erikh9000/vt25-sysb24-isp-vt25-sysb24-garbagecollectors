@@ -26,6 +26,10 @@ function attachEditListeners() {
 		    $('#amounterror').text("Enter a valid number.");
 		    $('#paymentamountinput').css('border', '2px solid red');
 		    amountError = true;
+		} else if (remaining === 0) {
+            $('#amounterror').text("Agreement is already paid off.");
+            $('#paymentamountinput').css('border', '2px solid red');
+            amountError = true;
 		} else if (amount < monthly) {
 		    $('#amounterror').text("Amount must be at least $" + monthly.toFixed(2));
 		    $('#paymentamountinput').css('border', '2px solid red');
