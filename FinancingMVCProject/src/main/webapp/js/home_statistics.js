@@ -1,13 +1,13 @@
 $(document).ready(function() {
 	$.ajax({
-		url: 'MainServlet',
-		method: 'POST',
-		data: { operation: 'getstatistics' },
+		url: 'http://localhost:8080/RestServerCustomerInfo/Statistics/',
+		method: 'GET',
 		dataType: 'json',
+		contentType: "application/json; charset=utf-8",
 		success: function(responseData) {
 			updateStatistics(responseData);
 		},
-		error: function(xhr, status, error) {
+		error: function() {
             hideStatistics();
         }
 	});
