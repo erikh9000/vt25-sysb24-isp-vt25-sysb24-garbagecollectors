@@ -11,21 +11,21 @@
 </head>
 <body>
 
-	 <header class="top-header">
-  <div class="header-left">
-    <img src="Images/logo.png" alt="Logotyp" class="logo">
-  </div>
-  <div class="header-text">
-    <h1>Customer Management</h1>
-    <p class="subtitle">Effektiv hantering av kunddata</p>
-  </div>
-</header>
+	<header class="top-header">
+		<div class="header-left">
+			<img src="Images/logo.png" alt="Logotyp" class="logo">
+		</div>
+		<div class="header-text">
+			<h1>Customer Management</h1>
+			<p class="subtitle">Effektiv hantering av kunddata</p>
+		</div>
+	</header>
 
 	<div class="main-container">
 
 		<aside class="sidebar">
-			<a href="Main.jsp" class="home-link">Start</a>
-      		<a href="About.jsp" class="home-link">Om klienten</a>
+			<a href="Main.jsp" class="home-link">Start</a> <a href="About.jsp"
+				class="home-link">Om klienten</a>
 		</aside>
 
 		<section class="content">
@@ -33,18 +33,23 @@
 				<h2>
 					KundInfo – ID: <span id="displayCustomerId"></span>
 				</h2>
-				<label for="name">Namn:</label> <input type="text" id="name">
+				<label for="name">Namn:</label>
+				<input type="text" id="name">
 
-				<label for="phone">Telefonnummer:</label> <input type="tel"
-					id="phone"> <label for="salary">Lön:</label> <input
-					type="number" id="salary" placeholder="Ex: 35000" min="0">
+				<label for="phone">Telefonnummer:</label>
+				<input type="tel" id="phone"> 
+				
+				<label for="salary">Lön:</label> 
+				<input type="number" id="salary" placeholder="Ex: 35000" min="0">
 
-				<label for="age">Ålder: <span class="required">*</span></label> <select
-					id="age" name="age">
+				<label for="age">Ålder: <span class="required">*</span></label> 
+				<select id="age" name="age">
 					<option value="">Välj ålder</option>
-				</select> <label for="debt">Aktuell skuld (kr):</label> <input type="text"
-					id="debt" disabled class="readonly"> <input type="hidden"
-					id="custId" />
+				</select> 
+				
+				<label for="debt">Aktuell skuld (kr):</label> 
+				<input type="text" id="debt" disabled class="readonly"> 
+				<input type="hidden" id="custId" />
 
 				<div class="button-group">
 
