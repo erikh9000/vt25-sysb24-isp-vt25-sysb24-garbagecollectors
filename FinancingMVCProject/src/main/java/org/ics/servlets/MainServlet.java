@@ -113,9 +113,7 @@ public class MainServlet extends HttpServlet {
 			try {
 				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 			} catch (NumberFormatException e) {
-				request.setAttribute("errorMessage", "&#x26A0 Invalid payment amount.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid payment amount");
 				break;
 			}
 
@@ -127,9 +125,7 @@ public class MainServlet extends HttpServlet {
 			try {
 				paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "&#x26A0 Invalid payment date.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid payment date");
 				break;
 			}
 
@@ -138,15 +134,11 @@ public class MainServlet extends HttpServlet {
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
-				request.setAttribute("errorMessage", "&#x26A0 Payment must be at least $" + monthlyAmount);
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Payment must be at least $" + monthlyAmount);
 				break;
 			}
 			if (paymentAmount.compareTo(remainingAmount) > 0) {
-				request.setAttribute("errorMessage", "&#x26A0 Payment exceeds remaining balance of $" + remainingAmount);
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Payment exceeds remaining balance of $" + remainingAmount);
 				break;
 			}
 
@@ -161,7 +153,9 @@ public class MainServlet extends HttpServlet {
 			//just as done in the MAUI program:
 			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.of(LocalDate.now().getYear(), LocalDate.now().getMonth(), 1),
 					LocalDate.of(financeAgreement.getLastPayDate().getYear(), financeAgreement.getLastPayDate().getMonth(), 2));
+			
 			if (remainingMonths <= 0) remainingMonths = 1; // Avoid division by zero
+			
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
