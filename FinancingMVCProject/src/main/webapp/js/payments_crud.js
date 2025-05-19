@@ -107,8 +107,12 @@ function attachEditListeners() {
 				//Check if this is caused by a UQ key violation:
 				if (responseText.includes("duplicate key")) {
 					$(self).find('.editdateerror').text("Choose a unique date.");
+					$(self).find('.editdate').css('border-color', 'red');
+					$(self).find('.editdate').css('border-style', 'solid');
 				} else {
 					$(self).find('.editdateerror').html("&#x26A0 " + responseText + "!");
+					$(self).find('.editdate').css('border-color', 'red');
+					$(self).find('.editdate').css('border-style', 'solid');
 				}
 			}
 		});
