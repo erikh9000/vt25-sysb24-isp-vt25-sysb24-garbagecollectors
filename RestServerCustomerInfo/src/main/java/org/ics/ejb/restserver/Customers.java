@@ -17,6 +17,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
 
 import org.ics.ejb.Customer;
@@ -186,7 +187,6 @@ public class Customers extends HttpServlet {
 		System.out.println("JsonRoot: " + jsonRoot);
 
 		Customer c = new Customer();
-		
 		if (jsonRoot.containsKey("custSalary") && !jsonRoot.isNull("custSalary")) {
 			    c.setSalary(jsonRoot.getJsonNumber("custSalary").bigDecimalValue());
 			} else {
@@ -196,11 +196,16 @@ public class Customers extends HttpServlet {
 		if (jsonRoot.containsKey("custId")) {
 			c.setId(jsonRoot.getInt("custId"));
 		}
-
+		
 		c.setAge(jsonRoot.getInt("custAge"));
-		c.setName(jsonRoot.getString("custName"));
-		c.setPhoneNumber(jsonRoot.getString("custPhoneNo"));
-
+		c.setName(jsonRoot.getString("custName"));		
+		String phoneNumber = jsonRoot.getString("custPhoneNo");
+		
+		if (phoneNumber != null && !phoneNumber.isEmpty()) {
+			c.setPhoneNumber(phoneNumber);
+		} else {
+			c.setPhoneNumber(null);
+		}
 
 		return c;
 	}
@@ -276,21 +281,23 @@ public class Customers extends HttpServlet {
 	}
 	
 	private BigDecimal calculateTotalDebtForCustomer(Customer customer) {
-		if (customer == null) return BigDecimal.ZERO;
+		if (customer == null)
+			return BigDecimal.ZERO;
 		BigDecimal totalDebt = BigDecimal.ZERO;
 
-	    for (FinanceAgreement fa : customer.getFinanceAgreements()) {
-	    	BigDecimal outstandingAmount = fa.getTotalPayAmount();
-	    	
-	    	for (Payment p : fa.getPayments()) {
-	    		if (p.getAmount() != null) {
-	    			outstandingAmount = outstandingAmount.subtract(p.getAmount());
-	    		}
-	    	}
-	    	
-	    	totalDebt = totalDebt.add(outstandingAmount);
-	    }
-	    return totalDebt;
-	}
-	
+		if (customer.getFinanceAgreements() != null) {
+			for (FinanceAgreement fa : customer.getFinanceAgreements()) {
+				BigDecimal outstandingAmount = fa.getTotalPayAmount();
+
+				for (Payment p : fa.getPayments()) {
+					if (p.getAmount() != null) {
+						outstandingAmount = outstandingAmount.subtract(p.getAmount());
+					}
+				}
+
+				totalDebt = totalDebt.add(outstandingAmount);
+			}
+		}
+		return totalDebt;
+	}	
 }
