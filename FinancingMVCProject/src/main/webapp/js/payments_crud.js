@@ -15,8 +15,8 @@ function attachEditListeners() {
 		
 		const amount = parseFloat($('#paymentamountinput').val());
 		const date = $('#paymentdateinput').val();
-		const monthly = parseFloat($('#paymentamountinput').data('monthly'));
-		const remaining = parseFloat($('#paymentamountinput').data('remaining'));
+		const monthly = parseFloat($('#monthlyamount').text().replace("$", ""));
+		const remaining = parseFloat($('#remainingamount').text().replace("$", ""));
 
 		// Reset error
 		$('#amounterror').text("");
