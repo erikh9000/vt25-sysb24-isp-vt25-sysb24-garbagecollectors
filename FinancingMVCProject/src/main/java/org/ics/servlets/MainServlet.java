@@ -90,16 +90,16 @@ public class MainServlet extends HttpServlet {
 			System.out.println("MainServlet-searchfinanceagreement");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 			financeAgreement = facade.getFinanceAgreementByNumber(financeAgreementNumber);
-			payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
-			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
 			if (financeAgreement != null) {
+				payments = facade.getPaymentsByFinanceAgreement(financeAgreement);
+				remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 				request.setAttribute("financeAgreement", financeAgreement);
 				request.setAttribute("payments", payments);
 				request.setAttribute("remainingAmount", remainingAmount);
 				url = "/ShowPayments.jsp";
 			} else {
-				request.setAttribute("errorMessage", "Something went wrong!");
+				request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
 				url = "/LoginPage.jsp";
 			}
 			break;
@@ -113,25 +113,19 @@ public class MainServlet extends HttpServlet {
 			try {
 				paymentAmount = new BigDecimal(request.getParameter("paymentAmount"));
 			} catch (NumberFormatException e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment amount.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid payment amount");
 				break;
 			}
 
 			if (financeAgreement == null) {
-				request.setAttribute("errorMessage", "⚠ Finance Agreement not found.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Something went wrong");
 				break;
 			}
 
 			try {
 				paymentDate = LocalDate.parse(request.getParameter("paymentDate"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid payment date");
 				break;
 			}
 
@@ -139,16 +133,16 @@ public class MainServlet extends HttpServlet {
 			monthlyAmount = financeAgreement.getMonthlyPayAmount();
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 
+			if (remainingAmount.compareTo(BigDecimal.ZERO) <= 0) {
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Agreement is already paid off");
+				break;
+			}
 			if (paymentAmount.compareTo(monthlyAmount) < 0) {
-				request.setAttribute("errorMessage", "⚠ Payment must be at least $" + monthlyAmount);
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Payment must be at least $" + monthlyAmount);
 				break;
 			}
 			if (paymentAmount.compareTo(remainingAmount) > 0) {
-				request.setAttribute("errorMessage", "⚠ Payment exceeds remaining balance of $" + remainingAmount);
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Payment exceeds remaining balance of $" + remainingAmount);
 				break;
 			}
 
@@ -163,7 +157,9 @@ public class MainServlet extends HttpServlet {
 			//just as done in the MAUI program:
 			remainingMonths = ChronoUnit.MONTHS.between(LocalDate.of(LocalDate.now().getYear(), LocalDate.now().getMonth(), 1),
 					LocalDate.of(financeAgreement.getLastPayDate().getYear(), financeAgreement.getLastPayDate().getMonth(), 2));
+			
 			if (remainingMonths <= 0) remainingMonths = 1; // Avoid division by zero
+			
 			remainingAmount = calculateTotalDebtForFinanceAgreement(financeAgreement);
 			newMonthlyPayment = remainingAmount.divide(new BigDecimal(remainingMonths), 2, RoundingMode.HALF_UP);
 			financeAgreement.setMonthlyPayAmount(newMonthlyPayment);
@@ -180,22 +176,34 @@ public class MainServlet extends HttpServlet {
 			System.out.println("MainServlet-updatepayment");
 			financeAgreementNumber = request.getParameter("financeAgreementNumber");
 
+			//Parse the new payment date safely:
 			try {
 				originalPaymentDate = LocalDate.parse(request.getParameter("originalPaymentDate"));
 				paymentDate = LocalDate.parse(request.getParameter("date"));
 			} catch (Exception e) {
-				request.setAttribute("errorMessage", "⚠ Invalid payment date.");
-				setResourcePageAttributes(request, financeAgreementNumber);
-				url = "/PaymentsResourcePage.jsp";
+				paymentDate = null;
 				break;
 			}
 
+			//Find the payment to update:
 			payment = facade.getPaymentByFinanceAgreementAndDate(facade.getFinanceAgreementByNumber(financeAgreementNumber),
 						originalPaymentDate);
 
+			//If the payment is found, update it:
 			if (payment != null) {
 				payment.setDate(paymentDate);
 				facade.updatePayment(payment);
+			} else {
+				//If the payment is not found, show an error message depending on the
+				//reason: either the finance agreement has been deleted or the payment
+				//date or payment it self is invalid:
+				if (facade.getFinanceAgreementByNumber(financeAgreementNumber) == null) {
+					response.sendError(HttpServletResponse.SC_NOT_FOUND, "Something went wrong");
+					break;
+				} else {
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Update failed");
+					break;
+				}
 			}
 
 			// Reload the finance agreement to show updated payments:

@@ -26,6 +26,10 @@ function attachEditListeners() {
 		    $('#amounterror').text("Enter a valid number.");
 		    $('#paymentamountinput').css('border', '2px solid red');
 		    amountError = true;
+		} else if (remaining === 0) {
+            $('#amounterror').text("Agreement is already paid off.");
+            $('#paymentamountinput').css('border', '2px solid red');
+            amountError = true;
 		} else if (amount < monthly) {
 		    $('#amounterror').text("Amount must be at least $" + monthly.toFixed(2));
 		    $('#paymentamountinput').css('border', '2px solid red');
@@ -67,7 +71,9 @@ function attachEditListeners() {
 					$('#dateerror').text("Choose a unique date.");
 					$('#paymentdateinput').css('border', '2px solid red');
 				} else {
-					alert("An unexpected error occurred.");
+					$('#dateerror').html("&#x26A0 " + responseText + "!");
+					$('#paymentdateinput').css('border', '2px solid red');
+					$('#paymentamountinput').css('border', '2px solid red');
 				}
 			}
 		});
@@ -77,6 +83,7 @@ function attachEditListeners() {
 	$('.editform').off('submit').on('submit', function(e) {
 		//Prevent the default form submission:
 		e.preventDefault();
+		const self = this;
 
 		const formData = $(this).serialize();
 		
@@ -96,6 +103,21 @@ function attachEditListeners() {
 			data: formData,
 			success: function(responseHtml) {
 				refreshData(responseHtml);
+			},
+			error: function(xhr) {
+				//Assume non-unique date caused failure:
+				const responseText = xhr.responseText;
+
+				//Check if this is caused by a UQ key violation:
+				if (responseText.includes("duplicate key")) {
+					$(self).find('.editdateerror').text("Choose a unique date.");
+					$(self).find('.editdate').css('border-color', 'red');
+					$(self).find('.editdate').css('border-style', 'solid');
+				} else {
+					$(self).find('.editdateerror').html("&#x26A0 " + responseText + "!");
+					$(self).find('.editdate').css('border-color', 'red');
+					$(self).find('.editdate').css('border-style', 'solid');
+				}
 			}
 		});
 	});
