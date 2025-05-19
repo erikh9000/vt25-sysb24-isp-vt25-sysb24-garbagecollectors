@@ -1,8 +1,6 @@
 package org.ics.servlets;
 
 import jakarta.ejb.EJB;
-import jakarta.json.Json;
-import jakarta.json.JsonObjectBuilder;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -10,7 +8,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -73,15 +70,6 @@ public class MainServlet extends HttpServlet {
 		// Handle the request based on operation:
 		String operation = request.getParameter("operation");
 		switch (operation) {
-		case "getstatistics":
-			System.out.println("MainServlet-getstatistics");
-			int customerCount = facade.countAllCustomers();
-			int financeAgreementCount = facade.countAllFinanceAgreements();
-			BigDecimal totalFinancingAmount = facade.getTotalSumOfFinanceAgreements();
-
-			//Send JSON response:
-			sendAsJson(response, customerCount, financeAgreementCount, totalFinancingAmount);
-			break;
 		case "searchcustomer":
 			System.out.println("MainServlet-searchcustomer");
 			String customerNumber = request.getParameter("customerNumber");
@@ -233,22 +221,6 @@ public class MainServlet extends HttpServlet {
 		request.setAttribute("financeAgreement", financeAgreement);
 		request.setAttribute("payments", payments);
 		request.setAttribute("remainingAmount", remainingAmount);
-	}
-	
-	private void sendAsJson(HttpServletResponse response, int customerCount, int financeAgreementCount,
-			BigDecimal totalFinancingAmount) throws IOException {
-		response.setContentType("application/json");
-		response.setCharacterEncoding("UTF-8");
-
-		PrintWriter out = response.getWriter();
-
-		JsonObjectBuilder builder = Json.createObjectBuilder()
-				.add("customerCount", customerCount)
-				.add("financeAgreementCount", financeAgreementCount)
-				.add("totalFinancingAmount", totalFinancingAmount);
-		
-		out.print(builder.build().toString());
-		out.flush();
 	}
 	
 	private BigDecimal calculateTotalDebtForFinanceAgreement(FinanceAgreement financeAgreement) {
