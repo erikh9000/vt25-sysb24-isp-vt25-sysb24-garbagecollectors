@@ -120,8 +120,7 @@ public class MainServlet extends HttpServlet {
 			}
 
 			if (financeAgreement == null) {
-				request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
-				url = "/LoginPage.jsp";
+				response.sendError(HttpServletResponse.SC_NOT_FOUND, "Something went wrong");
 				break;
 			}
 
@@ -201,11 +200,11 @@ public class MainServlet extends HttpServlet {
 				//reason: either the finance agreement has been deleted or the payment
 				//date or payment it self is invalid:
 				if (facade.getFinanceAgreementByNumber(financeAgreementNumber) == null) {
-					request.setAttribute("errorMessage", "&#x26A0 Something went wrong!");
-					url = "/LoginPage.jsp";
+					response.sendError(HttpServletResponse.SC_NOT_FOUND, "Something went wrong");
 					break;
 				} else {
-					request.setAttribute("errorMessage", "&#x26A0 Payment could not be updated!");
+					response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Update failed");
+					break;
 				}
 			}
 
