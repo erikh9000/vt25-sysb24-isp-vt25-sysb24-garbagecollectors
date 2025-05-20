@@ -82,7 +82,7 @@
         <% } else { %>
         <h1 id="noagreementstitle">No finance agreements found</h1>
         <div id="innersection">
-            <p id="noagreementsparagraph">There are no finance agreements for customer. Please contact a support technician if this is incorrect.</p>
+            <p id="noagreementsparagraph">There are no finance agreements for customer. Please contact a sales representative if this is incorrect.</p>
         </div>
         <button id="backbutton" onclick="window.location.href='LoginPage.jsp'">Back</button>
         <% } %>
