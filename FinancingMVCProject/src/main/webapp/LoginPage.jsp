@@ -13,7 +13,7 @@
 <script src="js/header_sizing.js"></script>
 <script src="js/login_validation.js"></script>
 <link rel="stylesheet" type="text/css" href="css/login-style.css">
-<title>Search customer | RapidAutos</title>
+<title>Sign in | RapidAutos</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
 <body>
@@ -42,7 +42,7 @@
 </div>
 <div id="main">
 	<div id="logincontainer">
-	    <h1>Search customer</h1>
+	    <h1>Sign in</h1>
 	    <form action="/FinancingMVCProject/MainServlet" method="post" id="loginform">
 				<label for="customernumber" id="customernumberlabel">Customer
 					Number</label>
