@@ -39,7 +39,7 @@
 				<label for="phone">Telefonnummer:</label>
 				<input type="tel" id="phone" placeholder="0701234567"> 
 				
-				<label for="salary">Lön:</label> 
+				<label for="salary">Lön ($):</label> 
 				<input type="number" id="salary" placeholder="Ex: 35000" min="0">
 
 				<label for="age">Ålder: <span class="required">*</span></label> 
