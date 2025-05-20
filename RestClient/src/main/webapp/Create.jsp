@@ -42,7 +42,7 @@
           <option value="">Välj ålder</option>
         </select>
 
-        <label for="salary">Lön:</label>
+        <label for="salary">Lön ($):</label>
         <input type="number" id="salary" name="salary" placeholder="Ex: 35000" min="0">
 
         <button type="button" id="createBtn">Skapa kund</button>
